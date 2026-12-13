@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import dynamic from 'next/dynamic';
+import { motion, useScroll, useSpring, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
   ArrowUp,
@@ -26,8 +27,8 @@ import {
   Terminal,
   User
 } from 'lucide-react';
-import HeroScene from './components/HeroScene';
 import Preloader from './components/Preloader';
+const HeroScene = dynamic(() => import('./components/HeroScene'), { ssr: false });
 import FeaturedSystemsStack from './components/FeaturedSystemsStack';
 import FeaturedJourneyStack from './components/FeaturedJourneyStack';
 import HackathonGallery from './components/HackathonGallery';
@@ -36,9 +37,11 @@ import HolographicCard from './components/HolographicCard';
 import CustomCursor from './components/CustomCursor';
 import ContactForm from './components/ContactForm';
 import { sound } from './components/AudioEngine';
+import { navigateToSection } from './lib/navigation';
 import {
   RESUME_PATH,
   PROFILE_PATH,
+  PROFILE_SM_PATH,
   additionalProjects,
   hackathons,
   certifications,
@@ -53,16 +56,19 @@ const Reveal = ({
   children: React.ReactNode;
   delay?: number;
   y?: number;
-}) => (
-  <motion.div
-    initial={{ opacity: 0, y }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.1 }}
-    transition={{ duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }}
-  >
-    {children}
-  </motion.div>
-);
+}) => {
+  const prefersReducedMotion = useReducedMotion();
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 interface NavDropdownItem {
   label: string;
@@ -82,39 +88,29 @@ interface NavCategory {
 }
 
 export default function Portfolio() {
+  const prefersReducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [audioActive, setAudioActive] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const mobileMenuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const mobileCloseBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setAudioActive(sound.isEnabled());
 
+    const handleHashNavigation = () => {
+      if (window.location.hash) {
+        navigateToSection(window.location.hash, false);
+      }
+    };
+
     if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      requestAnimationFrame(handleHashNavigation);
     }
 
-    const cleanHash = () => {
-      if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    };
-
-    window.addEventListener('beforeunload', cleanHash);
-    window.addEventListener('pagehide', cleanHash);
-
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        document.title = 'Bounty Rising... 👀';
-      } else {
-        document.title = 'Rafi.S.B.M | Code Navigator';
-      }
-    };
-
-    document.title = 'Rafi.S.B.M | Code Navigator';
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.title = 'Shaik Balaji Mahammad Rafi | Founding AI Engineer';
 
     const handleScroll = () => {
       const heroEl = document.getElementById('top') || document.querySelector('.edition-hero');
@@ -124,21 +120,61 @@ export default function Portfolio() {
       } else {
         setShowBackToTop(window.scrollY > 600);
       }
-      if (window.scrollY < 80 && window.location.hash) {
-        cleanHash();
+    };
+
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setMenuOpen(false);
       }
     };
 
+    window.addEventListener('hashchange', handleHashNavigation);
+    window.addEventListener('popstate', handleHashNavigation);
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleGlobalKeyDown);
     handleScroll();
 
     return () => {
-      window.removeEventListener('beforeunload', cleanHash);
-      window.removeEventListener('pagehide', cleanHash);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('hashchange', handleHashNavigation);
+      window.removeEventListener('popstate', handleHashNavigation);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleGlobalKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusTimer = setTimeout(() => {
+      mobileCloseBtnRef.current?.focus();
+    }, 30);
+
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [menuOpen]);
+
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMenu = false
+  ) => {
+    sound.click();
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    setOpenDropdown(null);
+    if (closeMenu) {
+      setMenuOpen(false);
+      setTimeout(() => {
+        navigateToSection(href, true);
+      }, 45);
+    } else {
+      navigateToSection(href, true);
+    }
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
@@ -186,9 +222,9 @@ export default function Portfolio() {
           iconColor: '#38bdf8'
         },
         {
-          label: 'Interactive Developer Tools',
+          label: 'Production & Open Source',
           href: '#tools',
-          desc: 'Shortcut Sensei, PySan AST & Memo no Sekai CLI',
+          desc: 'Jaithraya, PraKul, Vaidyam, Memo no Sekai & PySan',
           icon: <Terminal size={17} />,
           gradient: 'linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.15))',
           iconColor: '#fbbf24'
@@ -244,7 +280,7 @@ export default function Portfolio() {
   ];
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#content">
         Skip to main content
       </a>
@@ -257,7 +293,7 @@ export default function Portfolio() {
         <a
           href="#top"
           className="edition-logo"
-          onClick={() => sound.click()}
+          onClick={(e) => handleAnchorClick(e, '#top')}
           onMouseEnter={() => sound.hover()}
         >
           <span className="logo-box">R</span>
@@ -317,10 +353,7 @@ export default function Portfolio() {
                             key={item.label}
                             href={item.href}
                             className="nav-dropdown-item"
-                            onClick={() => {
-                              sound.click();
-                              setOpenDropdown(null);
-                            }}
+                            onClick={(e) => handleAnchorClick(e, item.href)}
                           >
                             <div
                               className="nav-item-icon-box"
@@ -354,7 +387,7 @@ export default function Portfolio() {
           <a
             href="#contact"
             className="nav-category-trigger"
-            onClick={() => sound.click()}
+            onClick={(e) => handleAnchorClick(e, '#contact')}
             onMouseEnter={() => sound.hover()}
           >
             <span>Contact</span>
@@ -365,6 +398,7 @@ export default function Portfolio() {
           <CommandPalette />
 
           <button
+            type="button"
             className="audio-toggle-btn"
             onClick={toggleAudio}
             title={audioActive ? 'Mute audio feedback' : 'Enable haptic audio feedback'}
@@ -384,7 +418,11 @@ export default function Portfolio() {
           </a>
 
           <button
+            ref={mobileMenuBtnRef}
+            type="button"
             className="mobile-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => {
               sound.click();
               setMenuOpen(!menuOpen);
@@ -398,12 +436,32 @@ export default function Portfolio() {
         <AnimatePresence>
           {menuOpen && (
             <motion.div
+              id="mobile-navigation"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
               className="mobile-nav-drawer"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
             >
+              <div className="mobile-drawer-topbar">
+                <span className="mobile-nav-group-title">NAVIGATION</span>
+                <button
+                  ref={mobileCloseBtnRef}
+                  type="button"
+                  className="mobile-drawer-close-btn"
+                  onClick={() => {
+                    sound.click();
+                    setMenuOpen(false);
+                    mobileMenuBtnRef.current?.focus();
+                  }}
+                  aria-label="Close Navigation Menu"
+                >
+                  <X size={18} />
+                </button>
+              </div>
               <nav className="mobile-nav-categories" aria-label="Mobile Navigation">
                 {navCategories.map((cat) => (
                   <div key={cat.id} className="mobile-nav-group">
@@ -413,10 +471,7 @@ export default function Portfolio() {
                         key={item.label}
                         href={item.href}
                         className="mobile-nav-item"
-                        onClick={() => {
-                          sound.click();
-                          setMenuOpen(false);
-                        }}
+                        onClick={(e) => handleAnchorClick(e, item.href, true)}
                       >
                         <div
                           className="mobile-nav-item-icon"
@@ -446,10 +501,7 @@ export default function Portfolio() {
                   <a
                     href="#contact"
                     className="mobile-nav-item"
-                    onClick={() => {
-                      sound.click();
-                      setMenuOpen(false);
-                    }}
+                    onClick={(e) => handleAnchorClick(e, '#contact', true)}
                   >
                     <div className="mobile-nav-item-icon">
                       <Sparkles size={16} />
@@ -491,35 +543,35 @@ export default function Portfolio() {
           <div className="hero-monumental-stage">
             <motion.h1
               className="hero-monumental-heading"
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             >
-              Chasing Dreams
+              Building Today.
               <br />
-              Across <span className="hero-gradient-text">Horizons.</span>
+              Researching <span className="hero-gradient-text">Tomorrow.</span>
             </motion.h1>
 
             <motion.p
               className="hero-monumental-subtitle"
-              initial={{ opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.4 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.85, delay: 0.4 }}
             >
-              <strong>Shaik Balaji Mahammad Rafi</strong> - Engineering production-grade multi-agent
-              systems, verifiable GraphRAG memory architectures, and lifelong digital immortality substrates.
+              <strong>Shaik Balaji Mahammad Rafi</strong> — Founding AI Engineer at <strong>Jaithraya</strong>.
+              Architecting distributed PostgreSQL &amp; Redis workers, production multi-agent systems,
+              and long-horizon personal memory &amp; digital immortality research.
             </motion.p>
 
             <motion.div
               className="hero-action-cluster"
-              initial={{ opacity: 0, y: 16 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.55 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.75, delay: 0.55 }}
             >
               <a
                 href="#mission"
                 className="hero-primary-btn"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#mission')}
                 onMouseEnter={() => sound.hover()}
               >
                 The Lifelong Mission <Infinity size={15} />
@@ -528,7 +580,7 @@ export default function Portfolio() {
               <a
                 href="#systems"
                 className="hero-secondary-btn"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#systems')}
                 onMouseEnter={() => sound.hover()}
               >
                 Explore Systems <ArrowUpRight size={15} />
@@ -544,55 +596,59 @@ export default function Portfolio() {
                 <Download size={15} /> Resume PDF
               </a>
             </motion.div>
+
+            <p className="hero-resume-note">
+              Résumé PDF reflects the April 2026 baseline prior to joining Jaithraya.
+            </p>
           </div>
 
           <div className="hero-bottom-bar">
             <div className="hero-statement">
               <p>
-                <strong>Featured System Architectures</strong> - Autonomous agent orchestration,
-                speech intelligence, and verifiable graph memory.
+                <strong>Featured System Architectures</strong> — Production workers at Jaithraya &amp;
+                Kerala Ayurveda alongside open multi-agent research prototypes.
               </p>
             </div>
 
             <div className="hero-system-index">
               <a
                 href="#about"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#about')}
                 onMouseEnter={() => sound.hover()}
               >
                 <b>00</b> Profile &amp; Background
               </a>
               <a
                 href="#mission"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#mission')}
                 onMouseEnter={() => sound.hover()}
               >
                 <b>01</b> Lifelong Mission
               </a>
               <a
                 href="#capabilities"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#capabilities')}
                 onMouseEnter={() => sound.hover()}
               >
                 <b>02</b> Capabilities Radar
               </a>
               <a
                 href="#certifications"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#certifications')}
                 onMouseEnter={() => sound.hover()}
               >
                 <b>03</b> Verified Credentials
               </a>
               <a
                 href="#journey"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#journey')}
                 onMouseEnter={() => sound.hover()}
               >
                 <b>04</b> Work Experience
               </a>
               <a
                 href="#hackathons"
-                onClick={() => sound.click()}
+                onClick={(e) => handleAnchorClick(e, '#hackathons')}
                 onMouseEnter={() => sound.hover()}
               >
                 <b>05</b> Global Hackathons
@@ -615,6 +671,8 @@ export default function Portfolio() {
                 <div className="profile-img-frame">
                   <img
                     src={PROFILE_PATH}
+                    srcSet={`${PROFILE_SM_PATH} 480w, ${PROFILE_PATH} 1200w`}
+                    sizes="(max-width: 768px) 92vw, 380px"
                     alt="Shaik Balaji Mahammad Rafi"
                     className="profile-img"
                   />
@@ -622,40 +680,46 @@ export default function Portfolio() {
 
                 <div className="profile-name-block">
                   <h3>Shaik Balaji Mahammad Rafi</h3>
-                  <p>AI Engineer &amp; Full-Stack Systems Developer</p>
+                  <p>Founding AI Engineer at Jaithraya · B.Tech CSE &apos;26</p>
                 </div>
               </div>
 
               <div className="about-bio-column">
                 <div className="about-bio-text">
                   <p>
-                    I'm <strong>Shaik Balaji Mahammad Rafi</strong>, an AI Engineer and Full-Stack Developer
-                    with an intense focus on building production-grade agentic workflows, high-throughput
-                    data pipelines, and reliable autonomous software systems.
+                    I&apos;m <strong>Shaik Balaji Mahammad Rafi</strong>, Founding AI Engineer at{' '}
+                    <strong className="text-highlight">Jaithraya</strong> and a 2026 Computer Science
+                    graduate (B.Tech, VVIT, <strong>8.97 CGPA</strong>). My engineering focuses on
+                    distributed job discovery pipelines, structured LLM document generation, and reliable
+                    PostgreSQL + Redis + BullMQ systems.
                   </p>
                   <p>
-                    My work combines rapid prototyping with rigorous engineering standards - from competing as a{' '}
-                    <strong className="text-highlight">Grand Finalist at the Google Cloud Agentic AI Day</strong> (57,000+
-                    participants) to building speech-to-poll real-time platforms at <strong className="text-highlight">IIT Ropar</strong> and
-                    wellness recommendation systems at <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>
+                    Before leading platform architecture at Jaithraya, I shipped the zero-to-launch{' '}
+                    <strong className="text-highlight">Vaidyam</strong> storefront and Ayurvedic Agentic RAG at{' '}
+                    <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>, engineered a real-time
+                    speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>,
+                    co-authored <strong className="text-highlight">PraKul</strong>, and competed in
+                    Bengaluru as a <strong className="text-highlight">Google Cloud Agentic AI Day Grand Finalist</strong>.
                   </p>
                   <p>
-                    I also practice the Japanese philosophy of <em>Kaizen</em> (continuous incremental improvement), holding an{' '}
-                    <strong>Elite Silver Medal (Top 5 in India)</strong> in Business Japanese from NPTEL &amp; IIT Madras.
+                    Guided by <em>Kaizen</em> (continuous incremental improvement), I study Japanese alongside
+                    engineering — earning an <strong>Elite Silver Medal (Top 5 in India)</strong> in Business
+                    Japanese from NPTEL &amp; IIT Madras — while dedicating my long-term research curiosity
+                    to human memory preservation and digital continuity.
                   </p>
                 </div>
 
                 <div className="about-metrics-grid">
                   <div className="metric-cell">
-                    <b>8.92</b>
-                    <span>CGPA · VVIT Computer Science</span>
+                    <b>8.97</b>
+                    <span>CGPA · B.Tech CSE, VVIT &apos;26</span>
                   </div>
                   <div className="metric-cell">
                     <b>57K+</b>
                     <span>Competitors · Google Finalist</span>
                   </div>
                   <div className="metric-cell">
-                    <b>15+</b>
+                    <b>16</b>
                     <span>Verified Certifications</span>
                   </div>
                   <div className="metric-cell">
@@ -676,7 +740,9 @@ export default function Portfolio() {
               <span className="hero-gradient-text">Digital Immortality.</span>
             </h2>
             <p className="mission-lead-manifesto">
-              Engineering the decentralized computational substrate to capture, verify, and animate human consciousness into permanent, interactive Mindfiles.
+              A lifelong applied research direction exploring how multimodal archives, verifiable personal
+              knowledge graphs, and ethical cognitive models might preserve human memory and intellectual
+              continuity across decades.
             </p>
 
             <div className="mission-pillars-grid">
@@ -684,13 +750,13 @@ export default function Portfolio() {
                 <div className="mission-card-icon">
                   <Database size={22} className="text-cyan" />
                 </div>
-                <h3 className="mission-card-title">Pillar 01: Multimodal Mindfiles</h3>
+                <h3 className="mission-card-title">Pillar 01: Multimodal Archives</h3>
                 <p className="mission-card-desc">
-                  Zero-loss capture of lifelong memories, oral histories, and belief systems structured into encrypted, queryable personal knowledge graphs.
+                  High-integrity capture of oral histories, personal writings, and lived context organized into encrypted, verifiable knowledge graphs with explicit consent boundaries.
                 </p>
                 <div className="mission-card-meta">
                   <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Know Your Parents GraphRAG</span>
+                  <span className="meta-val">Know Your Parents Prototype</span>
                 </div>
               </div>
 
@@ -698,13 +764,13 @@ export default function Portfolio() {
                 <div className="mission-card-icon">
                   <Brain size={22} className="text-purple" />
                 </div>
-                <h3 className="mission-card-title">Pillar 02: Persona Synthesis</h3>
+                <h3 className="mission-card-title">Pillar 02: Cognitive Modeling</h3>
                 <p className="mission-card-desc">
-                  Multi-agent cognitive loops preserving an individual&apos;s unique Socratic reasoning heuristics, nuance, and conversational presence.
+                  Studying persona representation as faithful retrieval over an individual&apos;s grounded reasoning style and values — distinct from consciousness transfer itself.
                 </p>
                 <div className="mission-card-meta">
                   <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Project Chimera Swarms</span>
+                  <span className="meta-val">Project Chimera Prototypes</span>
                 </div>
               </div>
 
@@ -714,18 +780,18 @@ export default function Portfolio() {
                 </div>
                 <h3 className="mission-card-title">Pillar 03: Longevity Substrate</h3>
                 <p className="mission-card-desc">
-                  Self-healing, immutable storage runtimes engineered to survive decadal infrastructure shifts with zero downtime.
+                  Resilient, format-agnostic storage architectures designed so personal archives remain readable and verifiable across shifting compute and storage generations.
                 </p>
                 <div className="mission-card-meta">
                   <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Project Phoenix Self-Repair</span>
+                  <span className="meta-val">Project Phoenix Prototype</span>
                 </div>
               </div>
             </div>
 
             <div className="mission-quote-box">
               <p className="mission-quote-text">
-                &ldquo;Death is an engineering problem. When identity is structured into mathematical representations, human existence transitions from biological vulnerability to permanent digital continuity.&rdquo;
+                &ldquo;Memory preservation is an engineering discipline: building ethical, verifiable digital archives so lived wisdom endures beyond biological fragility — while remaining honest about the philosophical boundary between identity, memory, and consciousness.&rdquo;
               </p>
               <div className="mission-lineage-tags">
                 <span className="lineage-label">INTELLECTUAL LINEAGE:</span>
@@ -752,7 +818,7 @@ export default function Portfolio() {
               Engineered for impact.
             </h2>
             <p className="section-sub">
-              Gamified learning engines, in-browser AST static analyzers, encrypted note-taking PWAs, and decentralized tools.
+              Production platforms, gamified learning apps, in-browser AST static analyzers, and developer tools.
             </p>
 
             <div className="tools-grid">
@@ -897,7 +963,7 @@ export default function Portfolio() {
               accredited standards.
             </h2>
             <p className="section-sub">
-              15 verified professional credentials and competitive academic awards across cloud architecture, AI, and languages.
+              16 verified professional credentials and competitive academic awards across AI safety, cloud architecture, and languages.
             </p>
 
             <div className="certs-grid">
@@ -989,9 +1055,12 @@ export default function Portfolio() {
                     onClick={() => sound.click()}
                     onMouseEnter={() => sound.hover()}
                   >
-                    <Download size={15} /> Resume PDF
+                    <Download size={15} /> Resume PDF (Apr 2026)
                   </a>
                 </div>
+                <p className="contact-resume-note">
+                  Note: downloadable PDF reflects the April 2026 baseline prior to joining Jaithraya; latest experience is up to date on this page.
+                </p>
               </div>
 
               <div className="contact-right-col">
@@ -1004,6 +1073,7 @@ export default function Portfolio() {
         <AnimatePresence>
           {showBackToTop && (
             <motion.button
+              type="button"
               initial={{ opacity: 0, scale: 0.7, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.7, y: 15 }}
@@ -1024,9 +1094,9 @@ export default function Portfolio() {
       <footer className="edition-colophon">
         <div className="colophon-left">
           <span>© 2026 SHAIK BALAJI MAHAMMAD RAFI</span>
-          <span>// ALL RIGHTS RESERVED</span>
+          <span>{'// ALL RIGHTS RESERVED'}</span>
         </div>
       </footer>
-    </>
+    </MotionConfig>
   );
 }

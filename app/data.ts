@@ -3,7 +3,8 @@ export const BASE_PATH = isProd ? '/my-portfolio' : '';
 export const getAsset = (path: string) => `${BASE_PATH}${path.startsWith('/') ? path : '/' + path}`;
 
 export const RESUME_PATH = getAsset('/Resume_Rafi.S.B.M.pdf');
-export const PROFILE_PATH = getAsset('/Profile_Rafi.S.B.M.png');
+export const PROFILE_PATH = getAsset('/media/profile-rafi.webp');
+export const PROFILE_SM_PATH = getAsset('/media/profile-rafi-sm.webp');
 
 export interface FeaturedSystem {
   index: string;
@@ -25,11 +26,11 @@ export const featured: FeaturedSystem[] = [
     title: 'Project Chimera',
     summary:
       'A 5-agent LangGraph orchestration platform that autonomously synthesizes spaceflight-induced radiation risks, mitochondrial oxidative stress, and cellular senescence across 18+ PubMed genomic datasets.',
-    status: 'ACTIVE RUNTIME',
+    status: 'RESEARCH PROJECT',
     stats: [
       { label: 'Agent Topology', val: '5 Autonomous Roles' },
       { label: 'Corpus Coverage', val: '18+ PubMed Studies' },
-      { label: 'Deterministic Score', val: '99.4% Grounded' }
+      { label: 'Validation Approach', val: 'Source Review' }
     ],
     details: [
       'LangGraph deterministic state machines with Socratic verification loops',
@@ -46,11 +47,11 @@ export const featured: FeaturedSystem[] = [
     title: 'Know Your Parents',
     summary:
       'A privacy-first GraphRAG desktop engine that ingests oral histories, voice recordings, and family archives into a structured, queryable knowledge graph with strict boundary guardrails.',
-    status: 'LOCAL RUNTIME',
+    status: 'RESEARCH PROTOTYPE',
     stats: [
       { label: 'Architecture', val: 'Zero-Cloud GraphRAG' },
       { label: 'Privacy Standard', val: '100% On-Device' },
-      { label: 'Refusal Latency', val: '< 180ms Guardrail' }
+      { label: 'Safety Design', val: 'Query Boundaries' }
     ],
     details: [
       'Whisper transcription pipeline extracting timestamped episodic quotes',
@@ -67,7 +68,7 @@ export const featured: FeaturedSystem[] = [
     title: 'Live Poll Automation Platform',
     summary:
       'A full-stack meeting intelligence pipeline that listens to streaming audio, transcribes speaker dialogues via Whisper, and triggers contextual real-time audience polls with zero manual intervention.',
-    status: 'PRODUCTION DEPLOYED',
+    status: 'RESEARCH INTERNSHIP',
     stats: [
       { label: 'Pipeline Throughput', val: 'Sub-second Streaming' },
       { label: 'Protocol Stack', val: 'Bidirectional WS' },
@@ -87,12 +88,12 @@ export const featured: FeaturedSystem[] = [
     eyebrow: 'AUTONOMOUS SOFTWARE RUNTIME // RESILIENCE',
     title: 'Project Phoenix',
     summary:
-      'An experimental self-repairing execution engine that intercepts uncaught runtime exceptions, inspects AST stack traces, and synthesizes verified hot-patches without process restarts.',
-    status: 'EXPERIMENTAL ENGINE',
+      'An experimental self-repairing execution engine that intercepts uncaught runtime exceptions, inspects AST stack traces, and synthesizes verified hot-patches with the goal of reducing process restarts.',
+    status: 'EXPERIMENTAL PROTOTYPE',
     stats: [
-      { label: 'Recovery Rate', val: '94.2% Synthesized' },
+      { label: 'Approach', val: 'AST Repair' },
       { label: 'Patch Verification', val: 'Isolated Sandbox' },
-      { label: 'Runtime Impact', val: 'Zero Downtime' }
+      { label: 'Research Goal', val: 'Runtime Recovery' }
     ],
     details: [
       'Dynamic AST mutation parsing runtime call sites and dependency errors',
@@ -116,15 +117,39 @@ export interface ProjectTool {
 
 export const additionalProjects: ProjectTool[] = [
   {
-    name: 'Edge CDN MP3 Streaming',
-    tagline: 'Automated, zero-cost text-to-speech narration pipeline converting long-form articles into streaming audio with instantaneous edge CDN playback.',
-    highlight: '0₹ API Expense · Audio Streaming',
-    tech: ['Vercel Serverless', 'Edge CDN', 'Web Audio API', 'MP3 Chunking'],
-    github: 'https://github.com/sbmrafi-kal/tts-blogs'
+    name: 'Jaithraya',
+    tagline:
+      'Career technology platform combining job discovery, visa eligibility screening, LLM-tailored résumés, distributed BullMQ job pipelines, and human-assisted application tracking.',
+    highlight: 'Current Role · Founding AI Engineer',
+    tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ'],
+    url: 'https://www.jaithraya.com/'
+  },
+  {
+    name: 'PraKul',
+    tagline:
+      'AI-assisted BAMS Ayurveda medical learning platform integrating NCISM curriculum notes, Sanskrit shloka breakdowns, and active study suites. Co-authored with Prof. (Dr.) Prasanna Kulkarni, Dr. Jyoti Kulkarni, Pranjali K, and Rafi S.B.M.',
+    highlight: 'Co-Author · Education Technology',
+    tech: ['Next.js', 'TypeScript', 'Applied AI', 'Curriculum RAG'],
+    url: 'https://prakul.co.in/'
+  },
+  {
+    name: 'Vaidyam',
+    tagline:
+      'Production Shopify storefront architected from zero to launch during my Kerala Ayurveda internship, covering custom Liquid sections, merchandising, and release execution.',
+    highlight: 'Zero-to-Launch Commerce Build',
+    tech: ['Shopify', 'Liquid', 'JavaScript', 'CSS']
+  },
+  {
+    name: 'Edge CDN MP3 Streaming (tts-blogs)',
+    tagline:
+      'Serverless article-to-audio narration pipeline converting long-form editorial articles into cached MP3 streams across Vercel Edge CDN with synchronized reading playback.',
+    highlight: 'Three-Tier Edge Audio Caching',
+    tech: ['Vercel Serverless', 'Edge CDN', 'Web Audio API', 'MP3 Chunking']
   },
   {
     name: 'Shortcut Sensei',
-    tagline: 'Gamified interactive platform to master productivity shortcuts with 2,300+ shortcuts, leaderboards, quizzes, and live performance analytics.',
+    tagline:
+      'Gamified interactive platform to master productivity shortcuts with 2,300+ shortcuts, leaderboards, quizzes, and live performance analytics.',
     highlight: '2,300+ Shortcuts · Gamified Engine',
     tech: ['React', 'Firebase', 'HTML/CSS', 'Node.js'],
     url: 'https://shortcut-sensei-1305f.web.app/pages/user/login_page_firebase.html',
@@ -132,7 +157,8 @@ export const additionalProjects: ProjectTool[] = [
   },
   {
     name: 'PySan',
-    tagline: '100% client-side in-browser static analysis visualizer for Python package dependencies, bloat analysis, and security removal recommendations.',
+    tagline:
+      '100% client-side in-browser static analysis visualizer for Python package dependencies, bloat analysis, and security removal recommendations.',
     highlight: '100% In-Browser AST Parser',
     tech: ['React 19', 'TypeScript', 'Vite', 'TailwindCSS'],
     url: 'https://rafi-sbm.github.io/PySan',
@@ -140,10 +166,11 @@ export const additionalProjects: ProjectTool[] = [
   },
   {
     name: 'Memo no Sekai (メモの世界)',
-    tagline: 'Secure, distraction-free note-taking application engineered with end-to-end AES encryption and offline-first PWA local storage.',
-    highlight: 'End-to-End AES Encryption · Offline PWA',
+    tagline:
+      'Secure, distraction-free note-taking application engineered with client-side AES encryption and offline-first PWA local storage.',
+    highlight: 'Client-Side AES Encryption · Offline PWA',
     tech: ['JavaScript', 'AES Encryption', 'PWA', 'Local Storage'],
-    github: 'https://github.com/Rafi-SBM/Memo-no-Sekai'
+    github: 'https://github.com/Rafi-SBM/Memo_no_Sekai'
   }
 ];
 
@@ -251,41 +278,39 @@ export const kalProjects: KalProjectItem[] = [
       }
     ],
     tech: ['FastAPI', 'Python 3.11', 'Upstash Vector', 'BM25 Sparse Index', 'Reciprocal Rank Fusion', 'OpenRouter', 'Opik Tracing', 'SearXNG'],
-    link: 'https://gpt-two-sooty.vercel.app/',
-    linkText: 'Open AI Assistant Playground',
     isFlagship: true
   },
   {
     id: 'shopify-pdp',
     num: '03',
     title: 'Shopify Flagship Product Detail Page (PDP) Architecture',
-    tagline: 'High-Conversion Modular Liquid PDP Architecture Generating 53% of Company Revenue in Q3 2026',
-    category: 'High-Revenue E-Commerce Architecture',
-    badge: '53% Q3 Revenue Impact • Production PDP',
+    tagline: 'Modular Shopify Liquid PDP & Vaidyam Zero-to-Launch Storefront Engineering',
+    category: 'Production E-Commerce Architecture',
+    badge: 'Production Shopify PDP & Storefront',
     metrics: [
-      '53% of Total Company Revenue in Q3 2026',
-      '5 Flagship Product Formulations Deployed',
-      '40% Faster Time-to-Interactive (TTI)',
-      'Sub-Second Mobile Checkout Conversion Dock'
+      'Modular Liquid Component Architecture',
+      'Vaidyam Storefront Built From Scratch',
+      'Flagship Formulations Deployed',
+      'Mobile Checkout Conversion Dock'
     ],
     summary:
-      'Engineered a modular, conversion-optimized Shopify Product Detail Page (PDP) architecture for Neelibhringadi Keram and 4 other flagship formulations, directly generating 53% of total company revenue in Q3 2026.',
+      'Engineered a modular, conversion-oriented Shopify Product Detail Page (PDP) architecture for Neelibhringadi Keram and flagship formulations, alongside building the Vaidyam Shopify storefront from initial setup to launch.',
     architecture: [
       {
-        title: 'Massive Business Revenue Impact',
-        desc: 'Engineered the core product experience for Neelibhringadi Keram and 4 other flagship formulations, directly generating 53% of Kerala Ayurveda\'s total revenue in Q3 2026.'
+        title: 'Flagship PDP & Vaidyam Storefront Delivery',
+        desc: 'Built reusable product detail experiences for Neelibhringadi Keram and core formulations, plus architected and launched the Vaidyam storefront from scratch.'
       },
       {
         title: 'Modular Shopify Liquid Component System',
-        desc: 'Replaced heavy monolithic theme templates with a modular component architecture featuring asynchronous clinical evidence tabs, doctor recommendation widgets, and interactive ingredient breakdowns.'
+        desc: 'Replaced monolithic theme templates with a modular component architecture featuring asynchronous clinical evidence tabs, doctor recommendation widgets, and ingredient breakdowns.'
       },
       {
         title: 'Conversion Rate Optimization (CRO) Dock',
-        desc: 'Engineered a sticky mobile purchase dock with real-time stock telemetry, bundle up-sells, dynamic currency conversion, and 1-click checkout routing.'
+        desc: 'Engineered a sticky mobile purchase dock with variant selection, bundle upsells, and streamlined checkout routing.'
       },
       {
-        title: 'Zero-Dependency Core Web Vitals Optimization',
-        desc: 'Stripped bulky third-party Shopify apps in favor of native vanilla JavaScript, lazy-loaded responsive WebP media, and edge-cached liquid fragments, slashing TTI by 40%.'
+        title: 'Lightweight Native Performance',
+        desc: 'Replaced heavy third-party Shopify app scripts with vanilla JavaScript, lazy-loaded WebP media, and edge-cached Liquid fragments.'
       }
     ],
     tech: ['Shopify Liquid', 'Vanilla JavaScript', 'Conversion Rate Optimization', 'Core Web Vitals', 'Shopify CDN', 'HTML5/CSS3'],
@@ -364,16 +389,13 @@ export const kalProjects: KalProjectItem[] = [
       }
     ],
     tech: ['TypeScript', 'Node.js', 'Vercel Serverless Functions', 'Edge CDN', 'Web Audio API', 'MP3 Chunking Engine'],
-    link: 'https://github.com/sbmrafi-kal/tts-blogs',
-    github: 'https://github.com/sbmrafi-kal/tts-blogs',
-    linkText: 'Inspect GitHub Repository',
     isFlagship: true,
     images: [
-      getAsset('/tts-blogs/1.png'),
-      getAsset('/tts-blogs/2.png'),
-      getAsset('/tts-blogs/3.png'),
-      getAsset('/tts-blogs/4.png'),
-      getAsset('/tts-blogs/5.png')
+      getAsset('/media/tts-blogs/diagram-01.webp'),
+      getAsset('/media/tts-blogs/diagram-02.webp'),
+      getAsset('/media/tts-blogs/diagram-03.webp'),
+      getAsset('/media/tts-blogs/diagram-04.webp'),
+      getAsset('/media/tts-blogs/diagram-05.webp')
     ]
   },
   {
@@ -459,6 +481,8 @@ export interface ExperienceItem {
   summary: string;
   achievements: string[];
   skills?: string[];
+  link?: string;
+  linkText?: string;
 }
 
 export interface MentorLearningItem {
@@ -505,7 +529,7 @@ export interface JourneyTrack {
 }
 
 export const journeyTracks: JourneyTrack[] = [
-  { id: 'experience', label: 'Work Experience', tagline: 'Engineering Production AI & Systems', badge: '01 // Industry & Research', count: 2 },
+  { id: 'experience', label: 'Work Experience', tagline: 'Founding Engineering, Applied AI & Research', badge: '01 // Industry & Research', count: 3 },
   { id: 'freelance', label: 'Freelancing', tagline: 'Full-Stack Platforms & Scaled Data Engineering', badge: '02 // Client Delivery & Big Data', count: 2 },
   { id: 'leadership', label: 'Leadership', tagline: 'Organizing Teams & Driving Innovation', badge: '03 // Leadership & Impact', count: 4 },
   { id: 'mentors', label: 'Learnings from Mentors', tagline: 'Mastery & First-Principles CS Training', badge: '04 // Mentorship & Mastery', count: 1 }
@@ -573,21 +597,40 @@ export const freelanceExperience: FreelanceClientItem[] = [
 
 export const workExperience: ExperienceItem[] = [
   {
+    title: 'Founding AI Engineer',
+    company: 'Jaithraya',
+    location: 'Remote / India',
+    period: 'Oct 2026 – Present',
+    type: 'Full-time',
+    badge: 'Founding Engineering & Distributed AI',
+    link: 'https://www.jaithraya.com/',
+    linkText: 'Visit Jaithraya',
+    summary:
+      'Leading product engineering and applied AI systems for an AI career platform automating role discovery, visa-aware eligibility screening, LLM résumé tailoring, and human-assisted application delivery.',
+    achievements: [
+      'Architect and ship end-to-end job discovery, eligibility gating, candidate matching, and structured LLM résumé synthesis pipelines across TypeScript and Node.js.',
+      'Designed distributed background job orchestration with PostgreSQL, Redis, and BullMQ with idempotent retries, failure isolation, and data integrity guarantees.',
+      'Own production infrastructure operations, Render deployments, schema migrations, telemetry, and LLM token/cost optimization across background workers.',
+      'Drive technical planning, code reviews, and release delivery across candidate-facing workflows and internal specialist tooling.'
+    ],
+    skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Cost Optimization', 'Render', 'System Design']
+  },
+  {
     title: 'Agentic AI Intern',
     company: 'Kerala Ayurveda Ltd.',
     location: 'Bengaluru, India',
-    period: 'Jan 2026 – Present',
+    period: 'Jan 2026 – Oct 2026',
     type: 'Internship',
     badge: 'Enterprise AI & Healthcare',
     summary:
-      'Engineering agentic RAG workflows, personalized wellness platforms, and automated developer tooling for clinical decision support.',
+      'Combined applied AI R&D and full-stack commerce engineering across clinical RAG tools, wellness platforms, Shopify storefronts, and edge narration infrastructure.',
     achievements: [
-      'Architected a full-stack Next.js wellness platform featuring dynamic yoga personalization with safety guardrails tailored to complex health profiles and user experience levels',
-      'Spearheaded a hybrid agentic RAG pipeline across 35+ traditional Ayurvedic texts with OCR data extraction, semantic chunking, and clinical tool-calling',
-      'Boosted Shopify storefront productivity by integrating AI-driven code generation, optimizing high-conversion PDP and blog modules to accelerate web deployment cycles',
-      'Conducted data-backed competitive intelligence and product positioning analyses, mapping digital assets to drive market ranking strategies and enterprise growth'
+      'Built and launched the Vaidyam Shopify storefront from scratch alongside modular Liquid product detail page engineering for flagship formulations.',
+      'Architected an Agentic RAG pipeline indexing 35+ traditional Ayurvedic texts with OCR extraction, semantic chunking, and clinical tool-calling.',
+      'Built a personalized therapeutic yoga platform with safety guardrails, digital Prakriti/Dosha assessment tools, referral infrastructure, and neural TTS blog audio playback.',
+      'Contributed to product research, competitive analysis, and R&D evaluations guiding consumer wellness feature rollouts.'
     ],
-    skills: ['Next.js', 'Agentic RAG', 'OCR Chunking', 'Tool Calling', 'Shopify AI', 'Competitive Intel']
+    skills: ['Next.js', 'Agentic RAG', 'OCR Chunking', 'Shopify Liquid', 'Edge TTS', 'Product R&D']
   },
   {
     title: 'Summer Intern',
@@ -600,10 +643,10 @@ export const workExperience: ExperienceItem[] = [
     summary:
       'Built end-to-end meeting intelligence systems translating live speech streams into real-time interactive audience polls.',
     achievements: [
-      'Developed an AI-powered poll generation system that converts live speech into real-time interactive polls with sub-second latency.',
-      'Built a full-stack application using the MERN stack, integrated Whisper for transcription, and LangChain for LLM-based poll generation.',
-      'Gained hands-on experience with RAG pipelines, Ollama, LangChain agents, and prompt engineering for LLM workflows.',
-      'Architected modular microservices within a Turborepo monorepo, paired with an interactive real-time analytics dashboard and MongoDB caching.'
+      'Developed an AI-powered poll generation system converting live classroom/meeting speech into real-time interactive audience polls.',
+      'Built full-stack MERN services integrating Whisper transcription, LLM poll extraction, and bidirectional WebSocket broadcasting.',
+      'Gained hands-on research and experimentation experience with RAG pipelines, Ollama, LangChain agents, and prompt engineering.',
+      'Structured modular workspaces inside a Turborepo monorepo paired with MongoDB persistence and live presenter controls.'
     ],
     skills: ['MERN Stack', 'Whisper AI', 'LangChain Agents', 'RAG Pipelines', 'Ollama', 'WebSockets', 'Turborepo']
   }
@@ -650,7 +693,7 @@ export const leadershipExperience: ExperienceItem[] = [
     title: 'IIC Volunteer (Innovation & Outreach)',
     company: "Institution's Innovation Council (IIC - MHRD / VVIT)",
     location: 'Guntur, India',
-    period: 'Nov 2023 – Present',
+    period: 'Nov 2023 – Apr 2026',
     type: 'Institutional Innovation',
     badge: 'MHRD Innovation Cell',
     metric: 'Campus Ecosystem & Incubation',
@@ -667,7 +710,7 @@ export const leadershipExperience: ExperienceItem[] = [
     title: 'Foreign Language Club Coordinator',
     company: 'University Innovation Fellows / VVIT Foreign Language Club',
     location: 'Guntur, India',
-    period: 'Oct 2023 – Present',
+    period: 'Oct 2023 – Apr 2026',
     type: 'Cultural Leadership',
     badge: 'UIF & Cultural Exchange',
     metric: 'Multilingual Community',
@@ -740,14 +783,14 @@ export const hackathons: HackathonItem[] = [
       { label: 'Platform', val: 'Google Cloud' }
     ],
     images: [
-      getAsset('/Hackathon Pics/Agentic AI Post/1.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/2.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/3.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/4.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/5.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/6.png'),
-      getAsset('/Hackathon Pics/Agentic AI Post/7.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/8.jpg')
+      getAsset('/media/hackathons/google-agentic/01.webp'),
+      getAsset('/media/hackathons/google-agentic/02.webp'),
+      getAsset('/media/hackathons/google-agentic/03.webp'),
+      getAsset('/media/hackathons/google-agentic/04.webp'),
+      getAsset('/media/hackathons/google-agentic/05.webp'),
+      getAsset('/media/hackathons/google-agentic/06.webp'),
+      getAsset('/media/hackathons/google-agentic/07.webp'),
+      getAsset('/media/hackathons/google-agentic/08.webp')
     ]
   },
   {
@@ -766,12 +809,12 @@ export const hackathons: HackathonItem[] = [
       { label: 'Domain', val: 'Space Biology' }
     ],
     images: [
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/1.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/2.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/3.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/4.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/5.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/6.jpeg')
+      getAsset('/media/hackathons/nasa-space-apps/01.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/02.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/03.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/04.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/05.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/06.webp')
     ]
   },
   {
@@ -790,11 +833,11 @@ export const hackathons: HackathonItem[] = [
       { label: 'Role', val: 'Lead Presenter' }
     ],
     images: [
-      getAsset('/Hackathon Pics/Anveeshana/0.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/1.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/2.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/4.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/5.jpg')
+      getAsset('/media/hackathons/anveeshana/01.webp'),
+      getAsset('/media/hackathons/anveeshana/02.webp'),
+      getAsset('/media/hackathons/anveeshana/03.webp'),
+      getAsset('/media/hackathons/anveeshana/04.webp'),
+      getAsset('/media/hackathons/anveeshana/05.webp')
     ]
   },
   {
@@ -813,10 +856,10 @@ export const hackathons: HackathonItem[] = [
       { label: 'Outcome', val: 'Functional Prototype' }
     ],
     images: [
-      getAsset('/Hackathon Pics/Design Venture/1.JPG'),
-      getAsset('/Hackathon Pics/Design Venture/2.JPG'),
-      getAsset('/Hackathon Pics/Design Venture/3.jpg'),
-      getAsset('/Hackathon Pics/Design Venture/4.jpg')
+      getAsset('/media/hackathons/design-venture/01.webp'),
+      getAsset('/media/hackathons/design-venture/02.webp'),
+      getAsset('/media/hackathons/design-venture/03.webp'),
+      getAsset('/media/hackathons/design-venture/04.webp')
     ]
   }
 ];
@@ -921,6 +964,13 @@ export const certifications = [
     link: 'https://www.coursera.org/account/accomplishments/verify/5KRVHCUAWT4O'
   },
   {
+    name: 'Responsible & Safe AI Systems',
+    issuer: 'NPTEL',
+    year: '2025',
+    level: 'NPTEL Certified',
+    link: 'https://onlinecourses.nptel.ac.in/'
+  },
+  {
     name: 'International B2B Marketing',
     issuer: 'Coursera',
     year: '2025',
@@ -953,7 +1003,9 @@ export const skills = {
     'AWS (EC2)',
     'Google Cloud Platform (GCP & Vertex AI)',
     'PostgreSQL, MongoDB & SQLite',
-    'Redis (Distributed Cache & Rate Limiting)',
+    'Redis (Caching, Rate Limiting & Queues)',
+    'BullMQ Background Jobs & Retry Design',
+    'Render Deployment & PostgreSQL Operations',
     'CI/CD Pipelines & GitHub Actions',
     'Vercel Edge Network & Serverless',
     'Core Web Vitals (CWV) & LCP Optimization'
@@ -965,6 +1017,8 @@ export const skills = {
     'Kaizen Incremental Engineering',
     'RESTful & GraphQL API Standards',
     'Git Version Control & PR Workflows',
-    'System Design & Technical Architecture'
+    'System Design & Technical Architecture',
+    'Engineering Leadership & Code Review',
+    'Production Reliability & LLM Cost Optimization'
   ]
 };
