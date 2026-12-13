@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://rafi-sbm.github.io/my-portfolio/sitemap.xml
