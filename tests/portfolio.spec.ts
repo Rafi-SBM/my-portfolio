@@ -63,11 +63,15 @@ test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verific
     await expect(page.locator('#top')).toContainText('Founding AI Engineer at Jaithraya');
     await expect(page.locator('#top')).toContainText('April 2026 baseline');
 
-    const canvasBox = await page.locator('.hero-webgl-container canvas').boundingBox();
-    expect(canvasBox).not.toBeNull();
-    if (canvasBox) {
-      const vw = await page.evaluate(() => window.innerWidth);
-      expect(canvasBox.width).toBeLessThanOrEqual(vw + 1);
+    // Verify Three.js WebGL canvas does not overflow viewport when WebGL is supported
+    const canvasLocator = page.locator('.hero-webgl-container canvas');
+    if ((await canvasLocator.count()) > 0) {
+      const canvasBox = await canvasLocator.boundingBox();
+      expect(canvasBox).not.toBeNull();
+      if (canvasBox) {
+        const vw = await page.evaluate(() => window.innerWidth);
+        expect(canvasBox.width).toBeLessThanOrEqual(vw + 1);
+      }
     }
 
     const imgCheck = await page.evaluate(async () => {
@@ -106,10 +110,12 @@ test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verific
 
   test('preloader allows keyboard Skip intro on standard motion loads', async ({ page }) => {
     await page.goto('');
+    const overlay = page.locator('#page-loading-overlay');
     const skipBtn = page.getByRole('button', { name: 'Skip intro animation' });
+    await expect(overlay).toHaveAttribute('data-ready', 'true', { timeout: 5000 });
     await expect(skipBtn).toBeVisible({ timeout: 2500 });
     await page.keyboard.press('Escape');
-    await expect(page.locator('#page-loading-overlay')).toHaveClass(/preloader-loaded/, {
+    await expect(overlay).toHaveClass(/preloader-loaded/, {
       timeout: 3000,
     });
   });

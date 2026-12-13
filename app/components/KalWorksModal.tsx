@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   X,
   Github,
@@ -18,6 +18,7 @@ interface KalWorksModalProps {
 }
 
 export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [selectedProjectId, setSelectedProjectId] = useState<string>('yoga-app');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -127,10 +128,10 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
             aria-modal="true"
             aria-labelledby="kal-modal-heading"
             className="kal-human-dialog"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="kal-human-header">
@@ -233,10 +234,10 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
                 <AnimatePresence mode="wait">
                   <motion.article
                     key={activeProject.id}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                     className="kal-article"
                   >
                     <header className="kal-article-header">

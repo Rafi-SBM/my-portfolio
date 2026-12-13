@@ -3968,6 +3968,23 @@ button {
   .about-metrics-grid {
     grid-template-columns: 1fr;
   }
+  .section-heading,
+  .hero-monumental-heading,
+  .mission-main-heading,
+  .launch-header-title,
+  .journey-main-title,
+  .contact-main-heading,
+  .track-focus-text,
+  .hack-period-tag,
+  .hero-edition-pill,
+  .launch-card-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .hero-action-cluster,
+  .hero-action-cluster a {
+    max-width: 100%;
+  }
 }
 
 .back-to-top-floating {
