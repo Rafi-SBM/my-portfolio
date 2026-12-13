@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -21,6 +21,20 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
   const [selectedProjectId, setSelectedProjectId] = useState<string>('yoga-app');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const canvasRef = useRef<HTMLElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const selectedImageRef = useRef<string | null>(null);
+
+  const openDiagramLightbox = (img: string) => {
+    selectedImageRef.current = img;
+    setSelectedImage(img);
+  };
+
+  const closeDiagramLightbox = () => {
+    selectedImageRef.current = null;
+    setSelectedImage(null);
+  };
 
   const categories = [
     { id: 'all', label: 'All Projects', count: kalProjects.length },
@@ -57,11 +71,34 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
   const currentIndex = filteredProjects.findIndex((p) => p.id === activeProject.id);
 
   useEffect(() => {
+    if (canvasRef.current) {
+      canvasRef.current.scrollTop = 0;
+    }
+  }, [selectedProjectId, activeCategory]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 30);
+
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus?.();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
       if (e.key === 'Escape') {
-        if (selectedImage) {
-          setSelectedImage(null);
+        if (selectedImageRef.current) {
+          closeDiagramLightbox();
         } else {
           onClose();
         }
@@ -79,13 +116,16 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, currentIndex, filteredProjects, selectedImage, onClose]);
+  }, [isOpen, currentIndex, filteredProjects, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <div className="kal-modal-overlay" onClick={onClose}>
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="kal-modal-heading"
             className="kal-human-dialog"
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -96,15 +136,18 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
             <div className="kal-human-header">
               <div className="kal-header-title-block">
                 <span className="kal-header-kicker">Production Work &amp; Engineering Case Studies</span>
-                <h2 className="kal-header-heading">Kerala Ayurveda Ltd.</h2>
+                <h2 id="kal-modal-heading" className="kal-header-heading">Kerala Ayurveda Ltd.</h2>
               </div>
 
-              <div className="kal-human-tabs">
+              <div className="kal-human-tabs" role="tablist" aria-label="Case study categories">
                 {categories.map((c) => {
                   const isActive = activeCategory === c.id;
                   return (
                     <button
                       key={c.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
                       className={`kal-human-tab ${isActive ? 'active' : ''}`}
                       onClick={() => {
                         sound.click();
@@ -120,6 +163,8 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
               </div>
 
               <button
+                ref={closeBtnRef}
+                type="button"
                 className="kal-human-close"
                 onClick={() => {
                   sound.click();
@@ -132,17 +177,40 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
             </div>
 
             <div className="kal-human-body">
+              <div className="kal-mobile-filter-bar">
+                <label htmlFor="kal-mobile-cat-select" className="sr-only">
+                  Filter case study category
+                </label>
+                <select
+                  id="kal-mobile-cat-select"
+                  className="kal-mobile-select"
+                  value={activeCategory}
+                  onChange={(e) => {
+                    sound.click();
+                    handleCategoryChange(e.target.value);
+                  }}
+                >
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label} ({c.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <aside className="kal-human-sidebar">
                 <div className="kal-sidebar-title">
                   Projects ({filteredProjects.length})
                 </div>
-                <nav className="kal-sidebar-list">
+                <nav className="kal-sidebar-list" aria-label="Case study projects">
                   {filteredProjects.map((p) => {
                     const isSelected = p.id === activeProject.id;
                     return (
                       <button
                         key={p.id}
+                        type="button"
                         className={`kal-sidebar-item ${isSelected ? 'active' : ''}`}
+                        aria-current={isSelected ? 'true' : undefined}
                         onClick={() => {
                           sound.click();
                           setSelectedProjectId(p.id);
@@ -161,7 +229,7 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
                 </nav>
               </aside>
 
-              <main className="kal-human-canvas">
+              <main className="kal-human-canvas" ref={canvasRef}>
                 <AnimatePresence mode="wait">
                   <motion.article
                     key={activeProject.id}
@@ -249,14 +317,14 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
                               className="kal-image-card"
                               onClick={() => {
                                 sound.click();
-                                setSelectedImage(img);
+                                openDiagramLightbox(img);
                               }}
                             >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={img}
-                                alt={`System Architecture Payload ${idx + 1}`}
+                                alt={`${activeProject.title} Architecture Diagram ${idx + 1}`}
                                 className="kal-image-asset"
+                                loading="lazy"
                               />
                               <span className="kal-image-tag">Artifact 0{idx + 1}</span>
                             </button>
@@ -278,6 +346,7 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
 
                     <footer className="kal-article-footer">
                       <button
+                        type="button"
                         className="kal-nav-btn"
                         disabled={currentIndex === 0}
                         onClick={() => {
@@ -296,6 +365,7 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
                       </span>
 
                       <button
+                        type="button"
                         className="kal-nav-btn"
                         disabled={currentIndex === filteredProjects.length - 1}
                         onClick={() => {
@@ -317,19 +387,22 @@ export default function KalWorksModal({ isOpen, onClose }: KalWorksModalProps) {
 
           {selectedImage && (
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Architecture Diagram Lightbox"
               className="kal-lightbox-backdrop"
-              onClick={() => setSelectedImage(null)}
+              onClick={closeDiagramLightbox}
             >
               <div className="kal-lightbox-dialog" onClick={(e) => e.stopPropagation()}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selectedImage}
                   alt="Architecture Diagram Full View"
                   className="kal-lightbox-img"
                 />
                 <button
+                  type="button"
                   className="kal-lightbox-close"
-                  onClick={() => setSelectedImage(null)}
+                  onClick={closeDiagramLightbox}
                   aria-label="Close image preview"
                 >
                   <X size={20} />

@@ -12,23 +12,37 @@ export default function HeroScene() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const getSize = () => ({
+      width: Math.max(container.clientWidth || window.innerWidth, 1),
+      height: Math.max(container.clientHeight || window.innerHeight, 1)
+    });
+    const initialSize = getSize();
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+    } catch {
+      return;
+    }
+
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x06080a, 0.005);
 
     const camera = new THREE.PerspectiveCamera(
       45,
-      window.innerWidth / window.innerHeight,
+      initialSize.width / initialSize.height,
       0.1,
       1000
     );
     camera.position.set(0, 0, 72);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initialSize.width, initialSize.height);
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.maxWidth = '100%';
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
@@ -242,19 +256,24 @@ export default function HeroScene() {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const { width, height } = getSize();
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     };
     window.addEventListener('resize', onResize);
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isVisible = true;
     let lastTime = performance.now();
     const startTime = performance.now();
 
     const animate = (currentTime: number = performance.now()) => {
-      animationFrameId = requestAnimationFrame(animate);
+      if (!isVisible && !reducedMotion) return;
+      if (!reducedMotion) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
 
       const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
       lastTime = currentTime;
@@ -330,10 +349,34 @@ export default function HeroScene() {
       renderer.render(scene, camera);
     };
 
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const nextVisible = Boolean(entries[0]?.isIntersecting);
+              if (nextVisible === isVisible) return;
+              isVisible = nextVisible;
+              if (isVisible && !reducedMotion) {
+                lastTime = performance.now();
+                animationFrameId = requestAnimationFrame(animate);
+              } else if (!isVisible && animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = 0;
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    if (observer) {
+      observer.observe(container);
+    }
+
     animate();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (observer) observer.disconnect();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
 

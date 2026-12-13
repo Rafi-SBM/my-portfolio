@@ -13,14 +13,13 @@ import { sound } from './AudioEngine';
 
 interface SystemCardProps {
   system: FeaturedSystem;
-  index: number;
-  total: number;
-  style: any;
+  style?: Record<string, unknown>;
 }
 
-function SystemStackCard({ system, index, total, style }: SystemCardProps) {
+function SystemStackCard({ system, style }: SystemCardProps) {
   return (
     <motion.div
+      id={`system-${system.index}`}
       className={`launch-system-card launch-card-${system.visual}`}
       style={style}
     >
@@ -109,6 +108,15 @@ function SystemStackCard({ system, index, total, style }: SystemCardProps) {
 export default function FeaturedSystemsStack() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [isCompact, setIsCompact] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1100px), (pointer: coarse), (prefers-reduced-motion: reduce)');
+    const syncCompact = () => setIsCompact(mq.matches);
+    syncCompact();
+    mq.addEventListener('change', syncCompact);
+    return () => mq.removeEventListener('change', syncCompact);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -116,13 +124,14 @@ export default function FeaturedSystemsStack() {
   });
 
   useEffect(() => {
+    if (isCompact) return;
     return scrollYProgress.on('change', (v) => {
       if (v < 0.25) setActiveStep(0);
       else if (v < 0.55) setActiveStep(1);
       else if (v < 0.85) setActiveStep(2);
       else setActiveStep(3);
     });
-  }, [scrollYProgress]);
+  }, [scrollYProgress, isCompact]);
 
   const card0X = useTransform(
     scrollYProgress,
@@ -156,8 +165,18 @@ export default function FeaturedSystemsStack() {
   ];
 
   const scrollToStep = (index: number) => {
-    if (!containerRef.current) return;
     sound.click();
+    setActiveStep(index);
+    if (isCompact) {
+      const cardEl = document.getElementById(`system-${featured[index]?.index}`);
+      if (cardEl) {
+        const headerOffset = 90;
+        const y = cardEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+      return;
+    }
+    if (!containerRef.current) return;
     const containerTop = containerRef.current.offsetTop;
     const scrollHeight = containerRef.current.offsetHeight - window.innerHeight;
     const targetFractions = [0.05, 0.38, 0.68, 0.96];
@@ -166,7 +185,11 @@ export default function FeaturedSystemsStack() {
   };
 
   return (
-    <section className="launch-systems-stack-section" ref={containerRef} id="systems">
+    <section
+      className={`launch-systems-stack-section ${isCompact ? 'launch-systems-compact' : ''}`}
+      ref={containerRef}
+      id="systems"
+    >
       <div className="launch-systems-sticky-stage">
         <div className="launch-systems-header">
           <div className="launch-header-text">
@@ -175,12 +198,13 @@ export default function FeaturedSystemsStack() {
             </h2>
           </div>
 
-          <div className="launch-systems-nav-pills">
+          <div className="launch-systems-nav-pills" role="group" aria-label="Featured system architectures">
             {featured.map((sys, idx) => {
               const isActive = activeStep === idx;
               return (
                 <button
                   key={sys.index}
+                  type="button"
                   className={`launch-nav-pill-btn ${isActive ? 'active' : ''}`}
                   onClick={() => scrollToStep(idx)}
                   onMouseEnter={() => sound.hover()}
@@ -198,9 +222,7 @@ export default function FeaturedSystemsStack() {
             <SystemStackCard
               key={sys.index}
               system={sys}
-              index={idx}
-              total={featured.length}
-              style={cardStyles[idx]}
+              style={isCompact ? undefined : cardStyles[idx]}
             />
           ))}
         </div>
