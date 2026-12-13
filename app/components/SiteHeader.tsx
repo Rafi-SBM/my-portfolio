@@ -16,12 +16,23 @@ const NAV_LINKS = [
 ];
 
 export function navigateToSection(hash: string, updateHistory = true) {
-  if (!hash.startsWith('#')) return;
-  const target = document.querySelector<HTMLElement>(hash);
+  if (!hash.startsWith('#') || hash.length < 2) return;
+  const rawFragment = hash.slice(1);
+  let targetId: string;
+  try {
+    targetId = decodeURIComponent(rawFragment);
+  } catch {
+    return;
+  }
+  if (!targetId) return;
+
+  // Use getElementById instead of querySelector so malformed or special-character hashes never throw
+  const target = document.getElementById(targetId);
   if (!target) return;
 
-  if (updateHistory && window.location.hash !== hash) {
-    window.history.pushState(null, '', hash);
+  const canonicalHash = `#${encodeURIComponent(targetId)}`;
+  if (updateHistory && window.location.hash !== canonicalHash) {
+    window.history.pushState(null, '', canonicalHash);
   }
 
   target.scrollIntoView();

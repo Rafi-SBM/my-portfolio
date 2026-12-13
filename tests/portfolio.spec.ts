@@ -245,6 +245,27 @@ test.describe('Portfolio V3 Production Regression Suite', () => {
     await expect(drawer).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(drawer).not.toBeVisible();
+
+    // Malformed, CSS-hostile, and percent-encoded URL fragments must not throw errors
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    await page.evaluate(() => {
+      for (const badHash of ['#%E0%A4%A', '#research[invalid=1]', '#123-nonexistent', '#foo:bar']) {
+        window.location.hash = badHash;
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+      window.location.hash = '#open%2Dsource';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(pageErrors).toEqual([]);
+    await expect
+      .poll(async () =>
+        page.evaluate(() => {
+          const sec = document.getElementById('open-source');
+          return Boolean(sec && document.activeElement && sec.contains(document.activeElement));
+        })
+      )
+      .toBe(true);
   });
 
   test('all 7 case study dossiers support filtering, scroll reset, mobile selector, nested diagram lightbox, short landscape, and focus restoration', async ({
@@ -343,6 +364,25 @@ test.describe('Portfolio V3 Production Regression Suite', () => {
     page,
   }) => {
     await page.goto('./', { waitUntil: 'domcontentloaded' });
+
+    // Every ARIA tab's aria-controls must resolve to an existing DOM tabpanel, including inactive tabs
+    const danglingTabs = await page.evaluate(() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const issues: string[] = [];
+      for (const tab of tabs) {
+        const ctrl = tab.getAttribute('aria-controls');
+        if (!ctrl) {
+          issues.push(`${tab.id || tab.textContent} missing aria-controls`);
+          continue;
+        }
+        const panel = document.getElementById(ctrl);
+        if (!panel || panel.getAttribute('role') !== 'tabpanel') {
+          issues.push(`${tab.id} -> missing tabpanel #${ctrl}`);
+        }
+      }
+      return issues;
+    });
+    expect(danglingTabs).toEqual([]);
 
     // Experience tabs keyboard pattern
     const expTab0 = page.getByRole('tab', { name: /Work Experience/i });
@@ -517,9 +557,22 @@ test.describe('Portfolio V3 Production Regression Suite', () => {
     const bgDark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     expect(bgDark).toBe('rgb(13, 15, 18)');
 
-    // Return to explicit System option
+    // Return to explicit System option via radiogroup keyboard navigation
     await themeTrigger.click();
-    await page.getByRole('radio', { name: /System/i }).click();
+    await expect(page.getByRole('radio', { name: /^Dark\b/i })).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(page.getByRole('radio', { name: /^System\b/i })).toBeFocused();
+    await expect(page.getByRole('radio', { name: /^System\b/i })).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('radio', { name: /^Light\b/i })).toBeFocused();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.keyboard.press('ArrowUp');
+    await expect(page.getByRole('radio', { name: /^System\b/i })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.theme-menu')).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
 
     // 4. Blocked storage fallback (simulate browser denying storage reads/writes)

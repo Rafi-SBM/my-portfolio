@@ -82,8 +82,12 @@ Inspection of the existing checked-in file [Resume_Rafi.S.B.M.pdf](../../public/
 
 ### 5.1 Contact Form & EmailJS Configuration
 - **Public key posture:** [ContactForm.tsx](../../app/components/ContactForm.tsx#L14-L16) embeds only public EmailJS browser identifiers (`EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`) required by client-side EmailJS APIs; zero private SMTP secrets or server tokens are present.
-- **Client safeguards:** Enforced `maxLength` (`100` name, `150` email, `2000` message), live character count, 15s post-submission cooldown (`SUBMIT_COOLDOWN_MS`), accessible error summary, focus movement to the first invalid field, EmailJS privacy disclosure notice, and `mailto:` fallback on network errors.
-- **Dashboard controls note:** Allowed Origin allowlist (`https://rafi-sbm.github.io`), dashboard rate limiting, and optional CAPTCHA enforcement live in the owner's EmailJS dashboard and cannot be inspected or altered purely from repository source. Automated Playwright tests mock `https://api.emailjs.com/**` (`500` error + `200` success) so CI never sends live emails.
+- **Client UI safeguards (non-security UX):** Enforced `maxLength` (`100` name, `150` email, `2000` message), live character count, 15s post-submission cooldown (`SUBMIT_COOLDOWN_MS`, intended strictly to debounce accidental double-clicks — it does **not** prevent automated or scripted abuse), accessible error summary, focus movement to the first invalid field, EmailJS privacy disclosure notice, and `mailto:` fallback on network errors.
+- **Required EmailJS dashboard controls:** Because any static-site EmailJS public key is inspectable in client bundles, real abuse prevention must be configured in the owner's EmailJS dashboard:
+  1. Restrict **Allowed Origins / Domains** strictly to `https://rafi-sbm.github.io` (no wildcard `*`).
+  2. Enable EmailJS **per-origin and IP rate limiting** / quota caps.
+  3. Enable **CAPTCHA verification** (reCAPTCHA / hCaptcha) and template spam filtering in the EmailJS dashboard before enabling unrestricted public submissions.
+  4. Automated Playwright tests mock `https://api.emailjs.com/**` (`500` error + `200` success) so CI never sends live emails.
 
 ### 5.2 Dependency Advisories (`npm audit`)
 Non-breaking updates via `npm audit fix` resolved **5 of 7 advisories** (`brace-expansion`, `cross-spawn` critical, `js-yaml`, `sharp`, `source-map-js`). Only **2 build-time advisories** remain:

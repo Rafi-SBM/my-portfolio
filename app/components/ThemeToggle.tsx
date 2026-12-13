@@ -11,6 +11,8 @@ const THEME_COLORS: Record<ResolvedTheme, string> = {
   dark: '#0d0f12',
 };
 
+const THEME_PREFERENCE_ORDER: ThemePreference[] = ['system', 'light', 'dark'];
+
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined') return 'dark';
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -78,6 +80,7 @@ export default function ThemeToggle() {
   const menuId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     setMounted(true);
@@ -118,8 +121,34 @@ export default function ThemeToggle() {
     };
   }, []);
 
+  const applySelection = (next: ThemePreference, closeMenu: boolean) => {
+    const nextResolved = applyThemePreference(next, true);
+    setPreference(next);
+    setResolved(nextResolved);
+    window.dispatchEvent(
+      new CustomEvent('rafi-theme-change', { detail: { preference: next } })
+    );
+    if (closeMenu) {
+      setMenuOpen(false);
+      triggerRef.current?.focus();
+    }
+  };
+
+  const preferenceRef = useRef<ThemePreference>('system');
+  useEffect(() => {
+    preferenceRef.current = preference;
+  }, [preference]);
+
   useEffect(() => {
     if (!menuOpen) return;
+
+    const currentIndex = Math.max(
+      0,
+      THEME_PREFERENCE_ORDER.indexOf(preferenceRef.current)
+    );
+    window.requestAnimationFrame(() => {
+      optionRefs.current[currentIndex]?.focus();
+    });
 
     const onPointerDown = (e: PointerEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
@@ -130,6 +159,8 @@ export default function ThemeToggle() {
       if (e.key === 'Escape') {
         setMenuOpen(false);
         triggerRef.current?.focus();
+      } else if (e.key === 'Tab') {
+        setMenuOpen(false);
       }
     };
 
@@ -140,17 +171,6 @@ export default function ThemeToggle() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
-
-  const choosePreference = (next: ThemePreference) => {
-    const nextResolved = applyThemePreference(next, true);
-    setPreference(next);
-    setResolved(nextResolved);
-    setMenuOpen(false);
-    window.dispatchEvent(
-      new CustomEvent('rafi-theme-change', { detail: { preference: next } })
-    );
-    triggerRef.current?.focus();
-  };
 
   const options: { id: ThemePreference; label: string; detail: string; icon: React.ReactNode }[] = [
     {
@@ -172,6 +192,31 @@ export default function ThemeToggle() {
       icon: <Moon size={14} strokeWidth={1.6} aria-hidden="true" />,
     },
   ];
+
+  const handleRadioKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const count = options.length;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      nextIdx = (idx + 1) % count;
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = count - 1;
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      applySelection(options[idx].id, true);
+      return;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const nextPref = options[nextIdx].id;
+      applySelection(nextPref, false);
+      optionRefs.current[nextIdx]?.focus();
+    }
+  };
 
   const triggerLabel = mounted
     ? `Color theme (${preference === 'system' ? `System · ${resolved}` : preference})`
@@ -203,16 +248,21 @@ export default function ThemeToggle() {
           role="radiogroup"
           aria-label="Choose color theme"
         >
-          {options.map((opt) => {
+          {options.map((opt, idx) => {
             const checked = preference === opt.id;
             return (
               <button
                 key={opt.id}
+                ref={(el) => {
+                  optionRefs.current[idx] = el;
+                }}
                 type="button"
                 role="radio"
+                tabIndex={checked ? 0 : -1}
                 aria-checked={checked}
                 className={`theme-option ${checked ? 'is-active' : ''}`}
-                onClick={() => choosePreference(opt.id)}
+                onClick={() => applySelection(opt.id, true)}
+                onKeyDown={(e) => handleRadioKeyDown(e, idx)}
               >
                 <span className="theme-option-icon">{opt.icon}</span>
                 <span className="theme-option-text">

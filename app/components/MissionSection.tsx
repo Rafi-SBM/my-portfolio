@@ -8,9 +8,6 @@ export default function MissionSection() {
   const [selectedLayerId, setSelectedLayerId] = useState(immortalityLayers[0].id);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const activeLayer =
-    immortalityLayers.find((l) => l.id === selectedLayerId) ?? immortalityLayers[0];
-
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const count = immortalityLayers.length;
     let nextIndex: number | null = null;
@@ -96,30 +93,37 @@ export default function MissionSection() {
             })}
           </div>
 
-          <div
-            id={`mission-panel-${activeLayer.id}`}
-            className="mission-detail-card"
-            role="tabpanel"
-            aria-labelledby={`mission-tab-${activeLayer.id}`}
-            tabIndex={0}
-          >
-            <div className="mission-detail-head">
-              <span className="status-tag">Layer {activeLayer.num}</span>
-              <span className="mission-grounded">
-                Grounded in: <strong>{activeLayer.groundedWork}</strong>
-              </span>
-            </div>
-            <h3 className="mission-detail-title">{activeLayer.title}</h3>
-            <p className="mission-detail-question">{activeLayer.question}</p>
-            <p className="mission-detail-desc">{activeLayer.description}</p>
+          {immortalityLayers.map((layer) => {
+            const active = layer.id === selectedLayerId;
+            return (
+              <div
+                key={layer.id}
+                id={`mission-panel-${layer.id}`}
+                className="mission-detail-card"
+                role="tabpanel"
+                aria-labelledby={`mission-tab-${layer.id}`}
+                tabIndex={active ? 0 : undefined}
+                hidden={!active}
+              >
+                <div className="mission-detail-head">
+                  <span className="status-tag">Layer {layer.num}</span>
+                  <span className="mission-grounded">
+                    Grounded in: <strong>{layer.groundedWork}</strong>
+                  </span>
+                </div>
+                <h3 className="mission-detail-title">{layer.title}</h3>
+                <p className="mission-detail-question">{layer.question}</p>
+                <p className="mission-detail-desc">{layer.description}</p>
 
-            <h4 className="mission-subhead">Research &amp; Engineering Priorities</h4>
-            <ul className="dossier-list">
-              {activeLayer.engineeringFocus.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-          </div>
+                <h4 className="mission-subhead">Research &amp; Engineering Priorities</h4>
+                <ul className="dossier-list">
+                  {layer.engineeringFocus.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
 
         <div className="philosophy-grid">

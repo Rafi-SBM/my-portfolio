@@ -86,8 +86,6 @@ export default function ResearchSection({
     return () => clearTimers();
   }, []);
 
-  const activeProto = researchPrototypes.find((p) => p.id === activeId) ?? researchPrototypes[0];
-
   const selectTab = (id: ResearchPrototype['id']) => {
     clearTimers();
     setChimeraRunning(false);
@@ -193,182 +191,189 @@ export default function ResearchSection({
             })}
           </div>
 
-          <div
-            id={`research-panel-${activeProto.id}`}
-            className="research-detail-panel"
-            role="tabpanel"
-            aria-labelledby={`research-tab-${activeProto.id}`}
-            tabIndex={0}
-          >
-            <div className="research-detail-head">
-              <div>
-                <span className="status-tag">{activeProto.status}</span>
-                <h3 className="research-detail-title">{activeProto.title}</h3>
-                <p className="research-detail-summary">{activeProto.summary}</p>
-              </div>
+          {researchPrototypes.map((proto) => {
+            const isSelected = proto.id === activeId;
+            return (
+              <div
+                key={proto.id}
+                id={`research-panel-${proto.id}`}
+                className="research-detail-panel"
+                role="tabpanel"
+                aria-labelledby={`research-tab-${proto.id}`}
+                tabIndex={isSelected ? 0 : undefined}
+                hidden={!isSelected}
+              >
+                <div className="research-detail-head">
+                  <div>
+                    <span className="status-tag">{proto.status}</span>
+                    <h3 className="research-detail-title">{proto.title}</h3>
+                    <p className="research-detail-summary">{proto.summary}</p>
+                  </div>
 
-              <div className="research-detail-links">
-                <a
-                  href={activeProto.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary btn-sm"
-                >
-                  <Github size={14} aria-hidden="true" />
-                  <span>Repository</span>
-                </a>
-                {activeProto.liveUrl && (
-                  <a
-                    href={activeProto.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <ul className="dossier-list">
-              {activeProto.architecturePoints.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-
-            <ul className="tag-list">
-              {activeProto.tech.map((t) => (
-                <li key={t} className="tag-item">
-                  {t}
-                </li>
-              ))}
-            </ul>
-
-            <div className="sim-workbench">
-              <div className="sim-workbench-head">
-                <div>
-                  <span className="sim-badge">
-                    <ShieldAlert size={13} aria-hidden="true" />
-                    <span>Simulated Demonstration</span>
-                  </span>
-                  <h4 className="sim-title">{activeProto.simulationTitle}</h4>
-                </div>
-
-                {activeId === 'chimera' && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={runChimeraDemo}
-                    disabled={chimeraRunning}
-                  >
-                    {chimeraStep > 0 ? (
-                      <RotateCcw size={13} aria-hidden="true" />
-                    ) : (
-                      <Play size={13} aria-hidden="true" />
-                    )}
-                    <span>
-                      {chimeraRunning
-                        ? 'Stepping…'
-                        : chimeraStep > 0
-                        ? 'Replay Trace'
-                        : 'Step Through Trace'}
-                    </span>
-                  </button>
-                )}
-
-                {activeId === 'phoenix' && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={runPhoenixDemo}
-                    disabled={phoenixRunning}
-                  >
-                    {phoenixStep > 0 ? (
-                      <RotateCcw size={13} aria-hidden="true" />
-                    ) : (
-                      <Play size={13} aria-hidden="true" />
-                    )}
-                    <span>
-                      {phoenixRunning
-                        ? 'Simulating…'
-                        : phoenixStep > 0
-                        ? 'Replay Recovery'
-                        : 'Simulate Exception'}
-                    </span>
-                  </button>
-                )}
-              </div>
-
-              <p className="sim-disclaimer">{activeProto.simulationDisclaimer}</p>
-
-              {activeId === 'chimera' && (
-                <div className="sim-trace-grid" aria-live="polite">
-                  {CHIMERA_TRACE.map((item, idx) => {
-                    const reached = chimeraStep >= idx + 1;
-                    return (
-                      <div key={item.role} className={`sim-step-row ${reached ? 'is-reached' : ''}`}>
-                        <span className="mono-num">0{idx + 1}</span>
-                        <div>
-                          <strong>{item.role}</strong>
-                          <p>{reached ? item.msg : 'Pending step in StateGraph sequence.'}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {activeId === 'know-your-parents' && (
-                <div className="kyp-explorer">
-                  <div className="kyp-nodes" role="group" aria-label="Sample memory graph nodes">
-                    {Object.entries(KYP_NODES).map(([key, node]) => (
-                      <button
-                        key={key}
-                        type="button"
-                        className={`kyp-node-btn ${kypNode === key ? 'is-active' : ''}`}
-                        aria-pressed={kypNode === key}
-                        onClick={() => setKypNode(key)}
+                  <div className="research-detail-links">
+                    <a
+                      href={proto.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <Github size={14} aria-hidden="true" />
+                      <span>Repository</span>
+                    </a>
+                    {proto.liveUrl && (
+                      <a
+                        href={proto.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm"
                       >
-                        <strong>{node.label}</strong>
-                        <span>{node.kind}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className="kyp-quote-card" aria-live="polite">
-                    <p className="kyp-quote">{KYP_NODES[kypNode].excerpt}</p>
-                    <p className="kyp-prov">{KYP_NODES[kypNode].provenance}</p>
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
-              )}
 
-              {activeId === 'phoenix' && (
-                <div className="phoenix-grid" aria-live="polite">
-                  {PHOENIX_STAGES.map((st, idx) => {
-                    const reached = phoenixStep >= idx + 1;
-                    return (
-                      <div key={st.step} className={`phoenix-stage ${reached ? 'is-reached' : ''}`}>
-                        <span className="mono-num">{st.step}</span>
-                        <strong>{st.title}</strong>
-                        <p>{reached ? st.active : st.idle}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {activeId === 'koe-yuki' && (
-                <div className="phoenix-grid">
-                  {KOE_YUKI_STAGES.map((st) => (
-                    <div key={st.step} className="phoenix-stage is-reached">
-                      <span className="mono-num">{st.step}</span>
-                      <p>{st.detail}</p>
-                    </div>
+                <ul className="dossier-list">
+                  {proto.architecturePoints.map((pt) => (
+                    <li key={pt}>{pt}</li>
                   ))}
+                </ul>
+
+                <ul className="tag-list">
+                  {proto.tech.map((t) => (
+                    <li key={t} className="tag-item">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="sim-workbench">
+                  <div className="sim-workbench-head">
+                    <div>
+                      <span className="sim-badge">
+                        <ShieldAlert size={13} aria-hidden="true" />
+                        <span>Simulated Demonstration</span>
+                      </span>
+                      <h4 className="sim-title">{proto.simulationTitle}</h4>
+                    </div>
+
+                    {proto.id === 'chimera' && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={runChimeraDemo}
+                        disabled={chimeraRunning}
+                      >
+                        {chimeraStep > 0 ? (
+                          <RotateCcw size={13} aria-hidden="true" />
+                        ) : (
+                          <Play size={13} aria-hidden="true" />
+                        )}
+                        <span>
+                          {chimeraRunning
+                            ? 'Stepping…'
+                            : chimeraStep > 0
+                            ? 'Replay Trace'
+                            : 'Step Through Trace'}
+                        </span>
+                      </button>
+                    )}
+
+                    {proto.id === 'phoenix' && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={runPhoenixDemo}
+                        disabled={phoenixRunning}
+                      >
+                        {phoenixStep > 0 ? (
+                          <RotateCcw size={13} aria-hidden="true" />
+                        ) : (
+                          <Play size={13} aria-hidden="true" />
+                        )}
+                        <span>
+                          {phoenixRunning
+                            ? 'Simulating…'
+                            : phoenixStep > 0
+                            ? 'Replay Recovery'
+                            : 'Simulate Exception'}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="sim-disclaimer">{proto.simulationDisclaimer}</p>
+
+                  {proto.id === 'chimera' && (
+                    <div className="sim-trace-grid" aria-live="polite">
+                      {CHIMERA_TRACE.map((item, idx) => {
+                        const reached = chimeraStep >= idx + 1;
+                        return (
+                          <div key={item.role} className={`sim-step-row ${reached ? 'is-reached' : ''}`}>
+                            <span className="mono-num">0{idx + 1}</span>
+                            <div>
+                              <strong>{item.role}</strong>
+                              <p>{reached ? item.msg : 'Pending step in StateGraph sequence.'}</p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {proto.id === 'know-your-parents' && (
+                    <div className="kyp-explorer">
+                      <div className="kyp-nodes" role="group" aria-label="Sample memory graph nodes">
+                        {Object.entries(KYP_NODES).map(([key, node]) => (
+                          <button
+                            key={key}
+                            type="button"
+                            className={`kyp-node-btn ${kypNode === key ? 'is-active' : ''}`}
+                            aria-pressed={kypNode === key}
+                            onClick={() => setKypNode(key)}
+                          >
+                            <strong>{node.label}</strong>
+                            <span>{node.kind}</span>
+                          </button>
+                        ))}
+                      </div>
+                      <div className="kyp-quote-card" aria-live="polite">
+                        <p className="kyp-quote">{KYP_NODES[kypNode].excerpt}</p>
+                        <p className="kyp-prov">{KYP_NODES[kypNode].provenance}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {proto.id === 'phoenix' && (
+                    <div className="phoenix-grid" aria-live="polite">
+                      {PHOENIX_STAGES.map((st, idx) => {
+                        const reached = phoenixStep >= idx + 1;
+                        return (
+                          <div key={st.step} className={`phoenix-stage ${reached ? 'is-reached' : ''}`}>
+                            <span className="mono-num">{st.step}</span>
+                            <strong>{st.title}</strong>
+                            <p>{reached ? st.active : st.idle}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {proto.id === 'koe-yuki' && (
+                    <div className="phoenix-grid">
+                      {KOE_YUKI_STAGES.map((st) => (
+                        <div key={st.step} className="phoenix-stage is-reached">
+                          <span className="mono-num">{st.step}</span>
+                          <p>{st.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="open-source-block" id="open-source">

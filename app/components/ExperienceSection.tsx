@@ -111,14 +111,14 @@ export default function ExperienceSection({
         </div>
 
         <div
-          id={`exp-panel-${activeTrack}`}
+          id="exp-panel-work"
           role="tabpanel"
-          aria-labelledby={`exp-tab-${activeTrack}`}
-          tabIndex={0}
+          aria-labelledby="exp-tab-work"
+          tabIndex={activeTrack === 'work' ? 0 : undefined}
+          hidden={activeTrack !== 'work'}
           className="experience-list"
         >
-          {activeTrack === 'work' &&
-            workExperiences.map((exp, idx) => (
+          {workExperiences.map((exp, idx) => (
               <article key={`${exp.organization}-${exp.title}`} className="exp-row">
                 <div className="exp-meta">
                   <div className="exp-num-row">
@@ -173,9 +173,17 @@ export default function ExperienceSection({
                 </div>
               </article>
             ))}
+        </div>
 
-          {activeTrack === 'freelance' &&
-            freelanceExperiences.map((client, idx) => (
+        <div
+          id="exp-panel-freelance"
+          role="tabpanel"
+          aria-labelledby="exp-tab-freelance"
+          tabIndex={activeTrack === 'freelance' ? 0 : undefined}
+          hidden={activeTrack !== 'freelance'}
+          className="experience-list"
+        >
+          {freelanceExperiences.map((client, idx) => (
               <article key={client.clientName} className="exp-row">
                 <div className="exp-meta">
                   <div className="exp-num-row">
@@ -230,9 +238,17 @@ export default function ExperienceSection({
                 </div>
               </article>
             ))}
+        </div>
 
-          {activeTrack === 'leadership' &&
-            leadershipExperiences.map((item, idx) => (
+        <div
+          id="exp-panel-leadership"
+          role="tabpanel"
+          aria-labelledby="exp-tab-leadership"
+          tabIndex={activeTrack === 'leadership' ? 0 : undefined}
+          hidden={activeTrack !== 'leadership'}
+          className="experience-list"
+        >
+          {leadershipExperiences.map((item, idx) => (
               <article key={item.title} className="exp-row">
                 <div className="exp-meta">
                   <div className="exp-num-row">
@@ -263,9 +279,17 @@ export default function ExperienceSection({
                 </div>
               </article>
             ))}
+        </div>
 
-          {activeTrack === 'mentors' &&
-            mentorExperiences.map((m, idx) => (
+        <div
+          id="exp-panel-mentors"
+          role="tabpanel"
+          aria-labelledby="exp-tab-mentors"
+          tabIndex={activeTrack === 'mentors' ? 0 : undefined}
+          hidden={activeTrack !== 'mentors'}
+          className="experience-list"
+        >
+          {mentorExperiences.map((m, idx) => (
               <article key={m.mentorName} className="exp-row">
                 <div className="exp-meta">
                   <div className="exp-num-row">
