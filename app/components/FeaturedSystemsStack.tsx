@@ -1,7 +1,5 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
   Github,
@@ -13,16 +11,13 @@ import { sound } from './AudioEngine';
 
 interface SystemCardProps {
   system: FeaturedSystem;
-  index: number;
-  total: number;
-  style: any;
 }
 
-function SystemStackCard({ system, index, total, style }: SystemCardProps) {
+function SystemStackCard({ system }: SystemCardProps) {
   return (
-    <motion.div
+    <article
+      id={`system-${system.index}`}
       className={`launch-system-card launch-card-${system.visual}`}
-      style={style}
     >
       <div className="launch-card-grid">
         <div className="launch-card-left">
@@ -94,7 +89,7 @@ function SystemStackCard({ system, index, total, style }: SystemCardProps) {
                 <span className="dot dot-yellow" />
                 <span className="dot dot-green" />
               </div>
-              <span className="launch-frame-title">{system.title}</span>
+              <span className="launch-frame-title">Illustrative demo</span>
             </div>
             <div className="launch-playground-body">
               <SystemPlayground visual={system.visual} />
@@ -102,107 +97,29 @@ function SystemStackCard({ system, index, total, style }: SystemCardProps) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 }
 
 export default function FeaturedSystemsStack() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeStep, setActiveStep] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end']
-  });
-
-  useEffect(() => {
-    return scrollYProgress.on('change', (v) => {
-      if (v < 0.25) setActiveStep(0);
-      else if (v < 0.55) setActiveStep(1);
-      else if (v < 0.85) setActiveStep(2);
-      else setActiveStep(3);
-    });
-  }, [scrollYProgress]);
-
-  const card0X = useTransform(
-    scrollYProgress,
-    [0, 0.15, 0.35, 0.45, 0.65, 0.75, 0.95, 1.0],
-    ['0px', '0px', '-22px', '-22px', '-44px', '-44px', '-66px', '-66px']
-  );
-
-  const card1X = useTransform(
-    scrollYProgress,
-    [0, 0.15, 0.35, 0.45, 0.65, 0.75, 0.95, 1.0],
-    ['100vw', '100vw', '0px', '0px', '-22px', '-22px', '-44px', '-44px']
-  );
-
-  const card2X = useTransform(
-    scrollYProgress,
-    [0, 0.45, 0.65, 0.75, 0.95, 1.0],
-    ['100vw', '100vw', '0px', '0px', '-22px', '-22px']
-  );
-
-  const card3X = useTransform(
-    scrollYProgress,
-    [0, 0.75, 0.95, 1.0],
-    ['100vw', '100vw', '0px', '0px']
-  );
-
-  const cardStyles = [
-    { x: card0X, zIndex: 10 },
-    { x: card1X, zIndex: 20 },
-    { x: card2X, zIndex: 30 },
-    { x: card3X, zIndex: 40 }
-  ];
-
-  const scrollToStep = (index: number) => {
-    if (!containerRef.current) return;
-    sound.click();
-    const containerTop = containerRef.current.offsetTop;
-    const scrollHeight = containerRef.current.offsetHeight - window.innerHeight;
-    const targetFractions = [0.05, 0.38, 0.68, 0.96];
-    const targetScroll = containerTop + scrollHeight * targetFractions[index];
-    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-  };
-
   return (
-    <section className="launch-systems-stack-section" ref={containerRef} id="systems">
+    <section className="launch-systems-stack-section" id="systems">
       <div className="launch-systems-sticky-stage">
         <div className="launch-systems-header">
           <div className="launch-header-text">
-            <h2 className="launch-header-title">
-              Production Architectures &amp; Agentic Runtimes
-            </h2>
+            <h2 className="launch-header-title">Research Projects &amp; Interactive Demos</h2>
           </div>
-
-          <div className="launch-systems-nav-pills">
-            {featured.map((sys, idx) => {
-              const isActive = activeStep === idx;
-              return (
-                <button
-                  key={sys.index}
-                  className={`launch-nav-pill-btn ${isActive ? 'active' : ''}`}
-                  onClick={() => scrollToStep(idx)}
-                  onMouseEnter={() => sound.hover()}
-                >
-                  <span className="pill-num">{sys.index}</span>
-                  <span className="pill-name">{sys.title.split(' ')[0]}</span>
-                </button>
-              );
-            })}
-          </div>
+          <nav className="launch-systems-nav-pills" aria-label="Research projects">
+            {featured.map((sys) => (
+              <a key={sys.index} className="launch-nav-pill-btn" href={`#system-${sys.index}`} onClick={() => sound.click()}>
+                <span className="pill-num">{sys.index}</span>
+                <span className="pill-name">{sys.title}</span>
+              </a>
+            ))}
+          </nav>
         </div>
-
         <div className="launch-cards-deck-container">
-          {featured.map((sys, idx) => (
-            <SystemStackCard
-              key={sys.index}
-              system={sys}
-              index={idx}
-              total={featured.length}
-              style={cardStyles[idx]}
-            />
-          ))}
+          {featured.map((sys) => <SystemStackCard key={sys.index} system={sys} />)}
         </div>
       </div>
     </section>

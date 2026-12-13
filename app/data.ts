@@ -25,11 +25,11 @@ export const featured: FeaturedSystem[] = [
     title: 'Project Chimera',
     summary:
       'A 5-agent LangGraph orchestration platform that autonomously synthesizes spaceflight-induced radiation risks, mitochondrial oxidative stress, and cellular senescence across 18+ PubMed genomic datasets.',
-    status: 'ACTIVE RUNTIME',
+    status: 'RESEARCH PROJECT',
     stats: [
       { label: 'Agent Topology', val: '5 Autonomous Roles' },
       { label: 'Corpus Coverage', val: '18+ PubMed Studies' },
-      { label: 'Deterministic Score', val: '99.4% Grounded' }
+      { label: 'Validation Approach', val: 'Source Review' }
     ],
     details: [
       'LangGraph deterministic state machines with Socratic verification loops',
@@ -46,11 +46,11 @@ export const featured: FeaturedSystem[] = [
     title: 'Know Your Parents',
     summary:
       'A privacy-first GraphRAG desktop engine that ingests oral histories, voice recordings, and family archives into a structured, queryable knowledge graph with strict boundary guardrails.',
-    status: 'LOCAL RUNTIME',
+    status: 'RESEARCH PROTOTYPE',
     stats: [
       { label: 'Architecture', val: 'Zero-Cloud GraphRAG' },
       { label: 'Privacy Standard', val: '100% On-Device' },
-      { label: 'Refusal Latency', val: '< 180ms Guardrail' }
+      { label: 'Safety Design', val: 'Query Boundaries' }
     ],
     details: [
       'Whisper transcription pipeline extracting timestamped episodic quotes',
@@ -67,7 +67,7 @@ export const featured: FeaturedSystem[] = [
     title: 'Live Poll Automation Platform',
     summary:
       'A full-stack meeting intelligence pipeline that listens to streaming audio, transcribes speaker dialogues via Whisper, and triggers contextual real-time audience polls with zero manual intervention.',
-    status: 'PRODUCTION DEPLOYED',
+    status: 'RESEARCH INTERNSHIP',
     stats: [
       { label: 'Pipeline Throughput', val: 'Sub-second Streaming' },
       { label: 'Protocol Stack', val: 'Bidirectional WS' },
@@ -87,12 +87,12 @@ export const featured: FeaturedSystem[] = [
     eyebrow: 'AUTONOMOUS SOFTWARE RUNTIME // RESILIENCE',
     title: 'Project Phoenix',
     summary:
-      'An experimental self-repairing execution engine that intercepts uncaught runtime exceptions, inspects AST stack traces, and synthesizes verified hot-patches without process restarts.',
+      'An experimental self-repairing execution engine that intercepts uncaught runtime exceptions, inspects AST stack traces, and synthesizes verified hot-patches with the goal of reducing process restarts.',
     status: 'EXPERIMENTAL ENGINE',
     stats: [
-      { label: 'Recovery Rate', val: '94.2% Synthesized' },
+      { label: 'Approach', val: 'AST Repair' },
       { label: 'Patch Verification', val: 'Isolated Sandbox' },
-      { label: 'Runtime Impact', val: 'Zero Downtime' }
+      { label: 'Research Goal', val: 'Runtime Recovery' }
     ],
     details: [
       'Dynamic AST mutation parsing runtime call sites and dependency errors',
@@ -115,6 +115,26 @@ export interface ProjectTool {
 }
 
 export const additionalProjects: ProjectTool[] = [
+  {
+    name: 'Jaithraya',
+    tagline: 'Career technology platform combining job discovery, eligibility screening, tailored résumés, and human-assisted application tracking.',
+    highlight: 'Current role · Founding AI Engineer',
+    tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ'],
+    url: 'https://www.jaithraya.com/'
+  },
+  {
+    name: 'PraKul',
+    tagline: 'AI-assisted learning platform for BAMS students, bringing Ayurveda education and digital study tools together.',
+    highlight: 'Education technology',
+    tech: ['Applied AI', 'Web application', 'Learning tools'],
+    url: 'https://prakul.co.in/'
+  },
+  {
+    name: 'Vaidyam',
+    tagline: 'Shopify storefront built from the ground up during my time at Kerala Ayurveda, from initial implementation to launch.',
+    highlight: 'Commerce · Product engineering',
+    tech: ['Shopify', 'Liquid', 'JavaScript']
+  },
   {
     name: 'Edge CDN MP3 Streaming',
     tagline: 'Automated, zero-cost text-to-speech narration pipeline converting long-form articles into streaming audio with instantaneous edge CDN playback.',
@@ -259,21 +279,19 @@ export const kalProjects: KalProjectItem[] = [
     id: 'shopify-pdp',
     num: '03',
     title: 'Shopify Flagship Product Detail Page (PDP) Architecture',
-    tagline: 'High-Conversion Modular Liquid PDP Architecture Generating 53% of Company Revenue in Q3 2026',
+    tagline: 'Modular Shopify Liquid PDP Architecture',
     category: 'High-Revenue E-Commerce Architecture',
-    badge: '53% Q3 Revenue Impact • Production PDP',
+    badge: 'Production Shopify PDP',
     metrics: [
-      '53% of Total Company Revenue in Q3 2026',
       '5 Flagship Product Formulations Deployed',
-      '40% Faster Time-to-Interactive (TTI)',
-      'Sub-Second Mobile Checkout Conversion Dock'
+      'Mobile Checkout Conversion Dock'
     ],
     summary:
-      'Engineered a modular, conversion-optimized Shopify Product Detail Page (PDP) architecture for Neelibhringadi Keram and 4 other flagship formulations, directly generating 53% of total company revenue in Q3 2026.',
+      'Engineered a modular, conversion-optimized Shopify Product Detail Page (PDP) architecture for Neelibhringadi Keram and 4 other flagship formulations.',
     architecture: [
       {
-        title: 'Massive Business Revenue Impact',
-        desc: 'Engineered the core product experience for Neelibhringadi Keram and 4 other flagship formulations, directly generating 53% of Kerala Ayurveda\'s total revenue in Q3 2026.'
+        title: 'Flagship Product Experience',
+        desc: 'Engineered the core product experience for Neelibhringadi Keram and 4 other flagship formulations.'
       },
       {
         title: 'Modular Shopify Liquid Component System',
@@ -285,7 +303,7 @@ export const kalProjects: KalProjectItem[] = [
       },
       {
         title: 'Zero-Dependency Core Web Vitals Optimization',
-        desc: 'Stripped bulky third-party Shopify apps in favor of native vanilla JavaScript, lazy-loaded responsive WebP media, and edge-cached liquid fragments, slashing TTI by 40%.'
+        desc: 'Stripped bulky third-party Shopify apps in favor of native vanilla JavaScript, lazy-loaded responsive WebP media, and edge-cached liquid fragments.'
       }
     ],
     tech: ['Shopify Liquid', 'Vanilla JavaScript', 'Conversion Rate Optimization', 'Core Web Vitals', 'Shopify CDN', 'HTML5/CSS3'],
@@ -505,7 +523,7 @@ export interface JourneyTrack {
 }
 
 export const journeyTracks: JourneyTrack[] = [
-  { id: 'experience', label: 'Work Experience', tagline: 'Engineering Production AI & Systems', badge: '01 // Industry & Research', count: 2 },
+  { id: 'experience', label: 'Work Experience', tagline: 'Engineering Production AI & Systems', badge: '01 // Industry & Research', count: 3 },
   { id: 'freelance', label: 'Freelancing', tagline: 'Full-Stack Platforms & Scaled Data Engineering', badge: '02 // Client Delivery & Big Data', count: 2 },
   { id: 'leadership', label: 'Leadership', tagline: 'Organizing Teams & Driving Innovation', badge: '03 // Leadership & Impact', count: 4 },
   { id: 'mentors', label: 'Learnings from Mentors', tagline: 'Mastery & First-Principles CS Training', badge: '04 // Mentorship & Mastery', count: 1 }
@@ -573,19 +591,35 @@ export const freelanceExperience: FreelanceClientItem[] = [
 
 export const workExperience: ExperienceItem[] = [
   {
+    title: 'Founding AI Engineer',
+    company: 'Jaithraya',
+    location: 'India',
+    period: 'Oct 2026 – Present',
+    type: 'Full-time',
+    badge: 'Founding Engineering & Applied AI',
+    summary: 'Leading engineering for a career technology platform that helps international job seekers discover relevant roles, tailor résumés, and track human-assisted applications.',
+    achievements: [
+      'Build and evolve job discovery, eligibility screening, matching, and résumé generation workflows across the full stack.',
+      'Design reliable background processing, data pipelines, and LLM cost controls with an emphasis on correctness.',
+      'Own production infrastructure, database migrations, release workflows, and operational monitoring.',
+      'Lead technical planning, code reviews, and engineering delivery across customer-facing and internal tools.'
+    ],
+    skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Workflows', 'Render', 'System Design']
+  },
+  {
     title: 'Agentic AI Intern',
     company: 'Kerala Ayurveda Ltd.',
     location: 'Bengaluru, India',
-    period: 'Jan 2026 – Present',
+    period: 'Jan 2026 – Oct 2026',
     type: 'Internship',
     badge: 'Enterprise AI & Healthcare',
     summary:
-      'Engineering agentic RAG workflows, personalized wellness platforms, and automated developer tooling for clinical decision support.',
+      'Built AI-enabled wellness and commerce products, combining applied AI research with end-to-end product engineering.',
     achievements: [
-      'Architected a full-stack Next.js wellness platform featuring dynamic yoga personalization with safety guardrails tailored to complex health profiles and user experience levels',
-      'Spearheaded a hybrid agentic RAG pipeline across 35+ traditional Ayurvedic texts with OCR data extraction, semantic chunking, and clinical tool-calling',
-      'Boosted Shopify storefront productivity by integrating AI-driven code generation, optimizing high-conversion PDP and blog modules to accelerate web deployment cycles',
-      'Conducted data-backed competitive intelligence and product positioning analyses, mapping digital assets to drive market ranking strategies and enterprise growth'
+      'Built and launched the Vaidyam Shopify storefront from the ground up, and developed a personalized yoga platform with safety guardrails.',
+      'Developed a hybrid agentic RAG pipeline over 35+ Ayurvedic texts using OCR, semantic chunking, retrieval, and tool calling.',
+      'Redesigned Shopify product detail pages and developed a neural text-to-speech reading experience for the content hub.',
+      'Built referral infrastructure, contributed to product positioning research, and developed a digital Dosha assessment experience.'
     ],
     skills: ['Next.js', 'Agentic RAG', 'OCR Chunking', 'Tool Calling', 'Shopify AI', 'Competitive Intel']
   },
@@ -953,7 +987,9 @@ export const skills = {
     'AWS (EC2)',
     'Google Cloud Platform (GCP & Vertex AI)',
     'PostgreSQL, MongoDB & SQLite',
-    'Redis (Distributed Cache & Rate Limiting)',
+    'Redis (Caching, Rate Limiting & Queues)',
+    'BullMQ Background Jobs & Retry Design',
+    'Render Deployment & PostgreSQL Operations',
     'CI/CD Pipelines & GitHub Actions',
     'Vercel Edge Network & Serverless',
     'Core Web Vitals (CWV) & LCP Optimization'
@@ -965,6 +1001,8 @@ export const skills = {
     'Kaizen Incremental Engineering',
     'RESTful & GraphQL API Standards',
     'Git Version Control & PR Workflows',
-    'System Design & Technical Architecture'
+    'System Design & Technical Architecture',
+    'Engineering Leadership & Code Review',
+    'Production Reliability & LLM Cost Optimization'
   ]
 };

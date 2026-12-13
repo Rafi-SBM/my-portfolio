@@ -91,31 +91,6 @@ export default function Portfolio() {
   useEffect(() => {
     setAudioActive(sound.isEnabled());
 
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-
-    const cleanHash = () => {
-      if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    };
-
-    window.addEventListener('beforeunload', cleanHash);
-    window.addEventListener('pagehide', cleanHash);
-
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        document.title = 'Bounty Rising... 👀';
-      } else {
-        document.title = 'Rafi.S.B.M | Code Navigator';
-      }
-    };
-
-    document.title = 'Rafi.S.B.M | Code Navigator';
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
     const handleScroll = () => {
       const heroEl = document.getElementById('top') || document.querySelector('.edition-hero');
       if (heroEl) {
@@ -124,21 +99,33 @@ export default function Portfolio() {
       } else {
         setShowBackToTop(window.scrollY > 600);
       }
-      if (window.scrollY < 80 && window.location.hash) {
-        cleanHash();
-      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
     return () => {
-      window.removeEventListener('beforeunload', cleanHash);
-      window.removeEventListener('pagehide', cleanHash);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const media = window.matchMedia('(max-width: 1100px)');
+    const onResize = () => { if (!media.matches) setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    media.addEventListener('change', onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+      media.removeEventListener('change', onResize);
+    };
+  }, [menuOpen]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
@@ -186,9 +173,9 @@ export default function Portfolio() {
           iconColor: '#38bdf8'
         },
         {
-          label: 'Interactive Developer Tools',
+          label: 'Products & Developer Tools',
           href: '#tools',
-          desc: 'Shortcut Sensei, PySan AST & Memo no Sekai CLI',
+          desc: 'Jaithraya, PraKul, Vaidyam, and developer tools',
           icon: <Terminal size={17} />,
           gradient: 'linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.15))',
           iconColor: '#fbbf24'
@@ -389,7 +376,9 @@ export default function Portfolio() {
               sound.click();
               setMenuOpen(!menuOpen);
             }}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -399,6 +388,7 @@ export default function Portfolio() {
           {menuOpen && (
             <motion.div
               className="mobile-nav-drawer"
+              id="mobile-navigation"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
@@ -495,9 +485,9 @@ export default function Portfolio() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             >
-              Chasing Dreams
+              Building Today.
               <br />
-              Across <span className="hero-gradient-text">Horizons.</span>
+              Researching <span className="hero-gradient-text">Tomorrow.</span>
             </motion.h1>
 
             <motion.p
@@ -506,8 +496,7 @@ export default function Portfolio() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.4 }}
             >
-              <strong>Shaik Balaji Mahammad Rafi</strong> - Engineering production-grade multi-agent
-              systems, verifiable GraphRAG memory architectures, and lifelong digital immortality substrates.
+              <strong>Shaik Balaji Mahammad Rafi</strong> — Founding AI Engineer at Jaithraya. Building AI-powered products and exploring how technology can preserve human knowledge and memory.
             </motion.p>
 
             <motion.div
@@ -517,12 +506,12 @@ export default function Portfolio() {
               transition={{ duration: 0.75, delay: 0.55 }}
             >
               <a
-                href="#mission"
+                href="#journey"
                 className="hero-primary-btn"
                 onClick={() => sound.click()}
                 onMouseEnter={() => sound.hover()}
               >
-                The Lifelong Mission <Infinity size={15} />
+                Explore My Work <ArrowUpRight size={15} />
               </a>
 
               <a
@@ -531,7 +520,7 @@ export default function Portfolio() {
                 onClick={() => sound.click()}
                 onMouseEnter={() => sound.hover()}
               >
-                Explore Systems <ArrowUpRight size={15} />
+                Research &amp; Projects <ArrowUpRight size={15} />
               </a>
 
               <a
@@ -549,8 +538,7 @@ export default function Portfolio() {
           <div className="hero-bottom-bar">
             <div className="hero-statement">
               <p>
-                <strong>Featured System Architectures</strong> - Autonomous agent orchestration,
-                speech intelligence, and verifiable graph memory.
+                <strong>Currently at Jaithraya</strong> — AI systems, product engineering, and reliable software infrastructure.
               </p>
             </div>
 
@@ -605,7 +593,7 @@ export default function Portfolio() {
           <Reveal>
             <div className="section-overline">PROFILE &amp; BACKGROUND</div>
             <h2 className="section-heading">
-              Architecting Intelligence.
+              An engineer at heart.
               <br />
               Driven by Kaizen.
             </h2>
@@ -622,22 +610,17 @@ export default function Portfolio() {
 
                 <div className="profile-name-block">
                   <h3>Shaik Balaji Mahammad Rafi</h3>
-                  <p>AI Engineer &amp; Full-Stack Systems Developer</p>
+                  <p>Founding AI Engineer · Applied AI &amp; Systems</p>
                 </div>
               </div>
 
               <div className="about-bio-column">
                 <div className="about-bio-text">
                   <p>
-                    I'm <strong>Shaik Balaji Mahammad Rafi</strong>, an AI Engineer and Full-Stack Developer
-                    with an intense focus on building production-grade agentic workflows, high-throughput
-                    data pipelines, and reliable autonomous software systems.
+                    I'm <strong>Shaik Balaji Mahammad Rafi</strong>, a computer science graduate from VVIT and a Founding AI Engineer at <a className="text-highlight" href="https://www.jaithraya.com/" target="_blank" rel="noopener noreferrer">Jaithraya</a>. I enjoy taking ideas from the first prototype all the way to reliable products people can use.
                   </p>
                   <p>
-                    My work combines rapid prototyping with rigorous engineering standards - from competing as a{' '}
-                    <strong className="text-highlight">Grand Finalist at the Google Cloud Agentic AI Day</strong> (57,000+
-                    participants) to building speech-to-poll real-time platforms at <strong className="text-highlight">IIT Ropar</strong> and
-                    wellness recommendation systems at <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>
+                    Before Jaithraya, I worked on AI and commerce products at <strong className="text-highlight">Kerala Ayurveda Ltd.</strong> and built real-time speech-to-poll systems at <strong className="text-highlight">IIT Ropar</strong>. My interests span agentic AI, distributed systems, and human memory.
                   </p>
                   <p>
                     I also practice the Japanese philosophy of <em>Kaizen</em> (continuous incremental improvement), holding an{' '}
@@ -647,8 +630,8 @@ export default function Portfolio() {
 
                 <div className="about-metrics-grid">
                   <div className="metric-cell">
-                    <b>8.92</b>
-                    <span>CGPA · VVIT Computer Science</span>
+                    <b>8.97</b>
+                    <span>CGPA · B.Tech CSE, 2026</span>
                   </div>
                   <div className="metric-cell">
                     <b>57K+</b>
@@ -668,91 +651,18 @@ export default function Portfolio() {
           </Reveal>
         </section>
 
-        <section className="edition-mission-section" id="mission">
-          <Reveal>
-            <h2 className="mission-main-heading">
-              Preserving Human Legacy:
-              <br />
-              <span className="hero-gradient-text">Digital Immortality.</span>
-            </h2>
-            <p className="mission-lead-manifesto">
-              Engineering the decentralized computational substrate to capture, verify, and animate human consciousness into permanent, interactive Mindfiles.
-            </p>
-
-            <div className="mission-pillars-grid">
-              <div className="mission-card">
-                <div className="mission-card-icon">
-                  <Database size={22} className="text-cyan" />
-                </div>
-                <h3 className="mission-card-title">Pillar 01: Multimodal Mindfiles</h3>
-                <p className="mission-card-desc">
-                  Zero-loss capture of lifelong memories, oral histories, and belief systems structured into encrypted, queryable personal knowledge graphs.
-                </p>
-                <div className="mission-card-meta">
-                  <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Know Your Parents GraphRAG</span>
-                </div>
-              </div>
-
-              <div className="mission-card">
-                <div className="mission-card-icon">
-                  <Brain size={22} className="text-purple" />
-                </div>
-                <h3 className="mission-card-title">Pillar 02: Persona Synthesis</h3>
-                <p className="mission-card-desc">
-                  Multi-agent cognitive loops preserving an individual&apos;s unique Socratic reasoning heuristics, nuance, and conversational presence.
-                </p>
-                <div className="mission-card-meta">
-                  <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Project Chimera Swarms</span>
-                </div>
-              </div>
-
-              <div className="mission-card">
-                <div className="mission-card-icon">
-                  <Infinity size={22} className="text-emerald" />
-                </div>
-                <h3 className="mission-card-title">Pillar 03: Longevity Substrate</h3>
-                <p className="mission-card-desc">
-                  Self-healing, immutable storage runtimes engineered to survive decadal infrastructure shifts with zero downtime.
-                </p>
-                <div className="mission-card-meta">
-                  <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Project Phoenix Self-Repair</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mission-quote-box">
-              <p className="mission-quote-text">
-                &ldquo;Death is an engineering problem. When identity is structured into mathematical representations, human existence transitions from biological vulnerability to permanent digital continuity.&rdquo;
-              </p>
-              <div className="mission-lineage-tags">
-                <span className="lineage-label">INTELLECTUAL LINEAGE:</span>
-                <span>Martine Rothblatt (Terasem)</span>
-                <span>•</span>
-                <span>Gordon Bell (MyLifeBits)</span>
-                <span>•</span>
-                <span>Ray Kurzweil</span>
-                <span>•</span>
-                <span>Berggruen Institute</span>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        <FeaturedSystemsStack />
+        <FeaturedJourneyStack />
 
         <section className="edition-tools-section" id="tools">
           <Reveal>
             <div className="section-overline">FEATURED PROJECTS &amp; OPEN SOURCE</div>
             <h2 className="section-heading">
-              Production applications.
+              Products &amp; open source.
               <br />
-              Engineered for impact.
+              Built to solve real problems.
             </h2>
             <p className="section-sub">
-              Gamified learning engines, in-browser AST static analyzers, encrypted note-taking PWAs, and decentralized tools.
+              Career technology, AI-assisted learning, accessible content, and independent developer tools.
             </p>
 
             <div className="tools-grid">
@@ -801,7 +711,80 @@ export default function Portfolio() {
           </Reveal>
         </section>
 
-        <FeaturedJourneyStack />
+        <section className="edition-mission-section" id="mission">
+          <Reveal>
+            <h2 className="mission-main-heading">
+              Preserving Human Legacy:
+              <br />
+              <span className="hero-gradient-text">Digital Immortality.</span>
+            </h2>
+            <p className="mission-lead-manifesto">
+              My long-term research interest is digital immortality: exploring how we might preserve a person's stories, knowledge, and identity through trustworthy digital archives and interactive AI. Preserving memory is not the same as preserving consciousness.
+            </p>
+
+            <div className="mission-pillars-grid">
+              <div className="mission-card">
+                <div className="mission-card-icon">
+                  <Database size={22} className="text-cyan" />
+                </div>
+                <h3 className="mission-card-title">Pillar 01: Multimodal Mindfiles</h3>
+                <p className="mission-card-desc">
+                  Explore ways to organize oral histories, memories, and personal archives into private, source-linked knowledge graphs.
+                </p>
+                <div className="mission-card-meta">
+                  <span className="meta-tag">GROUNDED IN</span>
+                  <span className="meta-val">Know Your Parents GraphRAG</span>
+                </div>
+              </div>
+
+              <div className="mission-card">
+                <div className="mission-card-icon">
+                  <Brain size={22} className="text-purple" />
+                </div>
+                <h3 className="mission-card-title">Pillar 02: Persona Synthesis</h3>
+                <p className="mission-card-desc">
+                  Investigate how AI can represent a person's reasoning and conversational style while distinguishing evidence from generated responses.
+                </p>
+                <div className="mission-card-meta">
+                  <span className="meta-tag">GROUNDED IN</span>
+                  <span className="meta-val">Project Chimera Swarms</span>
+                </div>
+              </div>
+
+              <div className="mission-card">
+                <div className="mission-card-icon">
+                  <Infinity size={22} className="text-emerald" />
+                </div>
+                <h3 className="mission-card-title">Pillar 03: Longevity Substrate</h3>
+                <p className="mission-card-desc">
+                  Study durable storage, data portability, recovery, and long-term stewardship across changing technologies.
+                </p>
+                <div className="mission-card-meta">
+                  <span className="meta-tag">GROUNDED IN</span>
+                  <span className="meta-val">Project Phoenix Self-Repair</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mission-quote-box">
+              <p className="mission-quote-text">
+                A question that drives my research: how much of a human life can we preserve faithfully, and how can we make those memories meaningful to future generations?
+              </p>
+              <div className="mission-lineage-tags">
+                <span className="lineage-label">INTELLECTUAL LINEAGE:</span>
+                <span>Martine Rothblatt (Terasem)</span>
+                <span>•</span>
+                <span>Gordon Bell (MyLifeBits)</span>
+                <span>•</span>
+                <span>Ray Kurzweil</span>
+                <span>•</span>
+                <span>Berggruen Institute</span>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        <FeaturedSystemsStack />
 
         <section className="edition-hackathons-section" id="hackathons">
           <Reveal>

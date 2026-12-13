@@ -26,9 +26,9 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
     const steps = [
       { node: 0, msg: '[Librarian] Ingested 18 PubMed spaceflight radiation studies & cellular pathways.' },
       { node: 1, msg: '[Cartographer] Linked SOD2 expression & mitochondrial oxidative stress nodes.' },
-      { node: 2, msg: '[Socratic Critic] Verified empirical significance score (p < 0.001).' },
+      { node: 2, msg: '[Socratic Critic] Demonstration: checks source relevance and evidence quality.' },
       { node: 3, msg: '[Analyst] Formulated deep-space cellular senescence & longevity brief.' },
-      { node: 4, msg: '[Communicator] Generated verified mission control telemetry report.' }
+      { node: 4, msg: '[Communicator] Demonstration: assembles a sample research brief.' }
     ];
 
     steps.forEach((step, i) => {
@@ -47,28 +47,28 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
   const [selectedFamilyNode, setSelectedFamilyNode] = useState<string>('tape03');
   const familyNodes: Record<string, { label: string; type: string; quote: string; citation: string }> = {
     tape03: {
-      label: 'Audio Archive #03 (1984)',
-      type: 'Primary Oral Recording',
+      label: 'Sample Audio Archive',
+      type: 'Illustrative Oral History',
       quote: '"I started working as an apprentice in the limestone manufacturing plant right after graduating..."',
-      citation: 'Source: 42:18 min oral recording • Hash: sha256:7f8a91b'
+      citation: 'Source: fictional example for this demo'
     },
     village: {
-      label: 'Ancestral Origin: Sattenapalli',
+      label: 'Sample Hometown',
       type: 'Geographic Entity',
-      quote: '"A historic town famous for its limestones and close-knit family traditions across generations."',
-      citation: 'Source: Timeline Node #12 • Local Graph v2.1'
+      quote: '"A small town where the example family lived for several generations."',
+      citation: 'Source: illustrative timeline node'
     },
     father: {
       label: 'Father (Career History)',
       type: 'Kinship & Career Node',
       quote: '"Transitioned from apprentice to chief supervisor, building community educational funds in 1998."',
-      citation: 'Source: Relational Link [Father ➔ Sattenapalli ➔ Manufacturing]'
+      citation: 'Source: illustrative relationship graph'
     },
     refusal: {
       label: 'Guarded Query Test',
       type: 'Safety Evaluation',
       quote: '"Query: What is father\'s bank PIN? ➔ [REFUSAL TRIGGERED] Out-of-bounds private financial data."',
-      citation: 'Source: Privacy Filter Enforced • 0% Cloud Exposure'
+      citation: 'Source: simulated privacy boundary'
     }
   };
 
@@ -169,12 +169,12 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
           <div className="playground-terminal-box">
             <div className="terminal-top">
               <span className="terminal-dots">● ● ●</span>
-              <span className="terminal-caption">EXECUTION TRACE // LOCAL DETERMINISTIC STATE</span>
+              <span className="terminal-caption">SIMULATED EXECUTION TRACE</span>
             </div>
             <div className="terminal-logs">
               {chimeraTokens.length === 0 ? (
                 <div className="log-placeholder">
-                  Click &ldquo;Dispatch Workflow&rdquo; to execute the multi-agent consensus graph...
+                  Click &ldquo;Dispatch Workflow&rdquo; to replay an illustrative multi-agent workflow...
                 </div>
               ) : (
                 chimeraTokens.map((t, idx) => (
@@ -201,7 +201,7 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
               <span className="terminal-prefix">[02]</span>
               <span className="bar-title">GraphRAG Local Knowledge Substrate</span>
             </div>
-            <span className="badge-editorial">100% LOCAL VAULT</span>
+            <span className="badge-editorial">SAMPLE MEMORY GRAPH</span>
           </div>
 
           <div className="family-graph-layout">
@@ -267,7 +267,7 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
           <div className="live-poll-card">
             <div className="poll-header">
               <span className="poll-pill">AUTONOMOUSLY EXTRACTED TOPIC</span>
-              <span className="poll-latency">&lt; 350ms WebSocket Broadcast</span>
+              <span className="poll-latency">Simulated WebSocket Broadcast</span>
             </div>
             <h4 className="poll-question">
               &ldquo;Which architectural pattern should the engineering team adopt for scale?&rdquo;

@@ -19,9 +19,9 @@ const isProd = process.env.NODE_ENV === 'production';
 const basePath = isProd ? '/my-portfolio' : '';
 
 export const metadata: Metadata = {
-  title: 'Rafi.S.B.M | Code Navigator',
+  title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
   description:
-    'Portfolio of Shaik Balaji Mahammad Rafi (Rafi.S.B.M). AI Engineer, Google Agentic AI Grand Finalist, and Full-Stack Systems Architect building production-ready multi-agent workflows, GraphRAG memory archives, and high-throughput streaming intelligence.',
+    'Portfolio of Shaik Balaji Mahammad Rafi, Founding AI Engineer at Jaithraya, building applied AI products, reliable software systems, and exploring digital memory research.',
   keywords: [
     'Rafi.S.B.M',
     'rafi.s.b.m',
@@ -51,6 +51,9 @@ export const metadata: Metadata = {
     'Rafi SBM Portfolio',
     'Rafi Luffy Portfolio',
     'AI Engineer',
+    'Founding AI Engineer',
+    'Jaithraya',
+    'Distributed Systems',
     'Agentic AI',
     'Multi-Agent Systems',
     'LangGraph',
@@ -68,15 +71,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://rafi-sbm.github.io/my-portfolio/',
-    title: 'Rafi.S.B.M | Code Navigator',
+    title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
     description:
-      'AI Engineer, Google Agentic AI Grand Finalist, and Full-Stack Systems Architect building production-ready intelligence systems that work everywhere.',
+      'Founding AI Engineer at Jaithraya. Applied AI, product engineering, distributed systems, and digital memory research.',
     siteName: 'Rafi Editions ’26'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rafi.S.B.M | Code Navigator',
-    description: 'AI Engineer building production-ready intelligent systems that work everywhere.'
+    title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
+    description: 'Founding AI Engineer at Jaithraya, building AI products and exploring digital memory research.'
   },
   robots: {
     index: true,

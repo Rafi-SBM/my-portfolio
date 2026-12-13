@@ -11,6 +11,8 @@ export default function HeroScene() {
     if (!container) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Use the CSS hero background on touch layouts and reduced-motion devices.
+    if (reducedMotion || window.matchMedia('(max-width: 1100px), (pointer: coarse)').matches) return;
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x06080a, 0.005);
@@ -23,11 +25,13 @@ export default function HeroScene() {
     );
     camera.position.set(0, 0, 72);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    } catch {
+      // WebGL may be unavailable, disabled, or lost on constrained devices.
+      return;
+    }
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;

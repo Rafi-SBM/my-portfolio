@@ -33,6 +33,28 @@ export default function CommandPalette() {
 
   const items: CommandItem[] = [
     {
+      id: 'jaithraya',
+      category: 'Experience',
+      title: 'Jaithraya — Founding AI Engineer',
+      subtitle: 'Current role · AI product engineering and infrastructure',
+      action: () => {
+        window.location.hash = '#journey';
+        setIsOpen(false);
+      },
+      icon: <Layers size={16} />
+    },
+    {
+      id: 'prakul',
+      category: 'Tools',
+      title: 'PraKul',
+      subtitle: 'AI-assisted BAMS learning platform',
+      action: () => {
+        window.location.hash = '#tools';
+        setIsOpen(false);
+      },
+      icon: <Layers size={16} />
+    },
+    {
       id: 'chimera',
       category: 'Systems',
       title: 'Project Chimera',
@@ -102,7 +124,7 @@ export default function CommandPalette() {
       id: 'resume',
       category: 'Actions',
       title: 'Download Resume PDF',
-      subtitle: 'S.B.M. Rafi - AI Engineer & Full-Stack Systems 2026',
+      subtitle: 'S.B.M. Rafi - Resume PDF',
       action: () => {
         const link = document.createElement('a');
         link.href = RESUME_PATH;

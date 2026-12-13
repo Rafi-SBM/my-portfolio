@@ -3224,7 +3224,7 @@ button {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   :root {
     --page-padding: 20px;
   }
@@ -4959,3 +4959,156 @@ button {
   }
 }
 
+
+
+/* Responsive portfolio refresh: document flow instead of scroll-jacking. */
+html { scroll-padding-top: 100px; }
+html, body { width: 100%; max-width: 100%; }
+main, main section, .launch-card-grid > *, .launch-lemonade-row > *,
+.about-split-layout > *, .contact-split-stage > *, .tools-grid > *,
+.mission-pillars-grid > *, .capabilities-columns > *, .certs-grid > * {
+  min-width: 0;
+}
+main section { scroll-margin-top: 12px; }
+img, video, canvas, iframe { max-width: 100%; }
+a, button, input, textarea, select { touch-action: manipulation; }
+a:focus-visible, button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 4px; }
+.edition-hero { height: auto; min-height: max(640px, 100svh); }
+.hero-monumental-heading { text-wrap: balance; }
+.hero-monumental-stage { min-width: 0; width: 100%; }
+.hero-monumental-subtitle, .hero-statement { overflow-wrap: anywhere; }
+.hero-bottom-bar { flex-wrap: wrap; }
+.hero-system-index { flex-wrap: wrap; }
+.launch-journey-stack-section { height: auto; padding: clamp(56px, 8vw, 112px) 0; }
+.launch-journey-sticky-stage, .launch-systems-sticky-stage {
+  position: relative; top: auto; height: auto; min-height: 0;
+  overflow: visible; padding: 0; justify-content: flex-start;
+}
+.launch-journey-viewport-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch;
+  min-height: 0; gap: clamp(24px, 5vw, 64px);
+}
+.journey-role-item { min-width: 0; padding-bottom: 28px; border-bottom: 1px solid var(--border-subtle); }
+.journey-role-item:last-child { border: 0; padding-bottom: 0; }
+.launch-lemonade-row, .launch-row-even {
+  width: 100%; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(22px, 5vw, 64px); will-change: auto;
+}
+.launch-row-even .launch-meta-col { order: 0; }
+.launch-row-even .launch-details-card { order: 1; }
+.launch-details-card, .launch-workstreams-viewport, .launch-workstreams-inner-track {
+  height: auto; max-height: none; overflow: visible; transform: none;
+}
+.launch-workstreams-inner-track { position: static; }
+.launch-workstream-header, .launch-company-meta, .launch-card-actions { flex-wrap: wrap; }
+.launch-role-title, .launch-track-tag, .launch-stream-badge, .launch-workstream-title,
+.launch-card-title, .launch-card-summary, .launch-metric-val, .launch-tech-pill,
+.tool-name, .tool-tagline, .cert-name, .contact-email-link { overflow-wrap: anywhere; }
+.journey-tracks-nav-bar { flex-wrap: wrap; overflow: visible; }
+.journey-track-pill-btn { min-height: 44px; white-space: normal; }
+.journey-track-info-strip { flex-wrap: wrap; gap: 8px; }
+.launch-systems-stack-section { height: auto; margin: 0 auto; padding: clamp(56px, 8vw, 112px) 0; width: min(calc(100% - (var(--page-padding) * 2)), var(--page-width)); }
+.launch-systems-header, .launch-cards-deck-container { width: 100%; }
+.launch-systems-header { align-items: flex-start; flex-direction: column; gap: 20px; }
+.launch-systems-nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.launch-nav-pill-btn { min-height: 44px; white-space: normal; }
+.launch-cards-deck-container {
+  display: grid; grid-template-columns: minmax(0, 1fr); height: auto; align-items: stretch; gap: 24px;
+}
+.launch-system-card {
+  position: relative; inset: auto; width: 100%; height: auto; min-width: 0;
+  padding: clamp(18px, 3vw, 32px); overflow: visible; will-change: auto;
+  box-shadow: 0 12px 36px rgba(0,0,0,.32) !important;
+}
+.launch-card-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); height: auto; gap: clamp(18px, 3vw, 32px); }
+.launch-card-left { overflow: visible; padding-right: 0; }
+.launch-card-right { min-width: 0; min-height: 0; }
+.launch-playground-frame { height: auto; min-height: 300px; }
+.launch-playground-body { min-height: 0; height: auto; overflow: auto; }
+.launch-card-metrics-table { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.launch-card-tag-wrapper, .launch-metric-cell { min-width: 0; }
+.launch-card-status-badge, .launch-works-trigger-btn { max-width: 100%; white-space: normal; }
+.kal-human-body { flex: 1; min-height: 0; height: auto; grid-template-columns: minmax(0, 310px) minmax(0, 1fr); }
+.kal-human-canvas, .kal-human-sidebar { min-height: 0; min-width: 0; }
+.kal-human-header { flex-wrap: wrap; }
+.kal-human-tabs { max-width: 100%; overflow-x: auto; }
+.kal-human-dialog { height: min(92dvh, 860px); }
+@media (max-width: 1100px) {
+  :root { --page-padding: clamp(16px, 3vw, 32px); }
+  html { scroll-padding-top: 86px; }
+  html, body { width: 100% !important; max-width: 100% !important; }
+  .edition-header { width: calc(100% - 24px); height: 60px; padding: 0 14px; top: max(8px, env(safe-area-inset-top)); }
+  .edition-logo, .logo-text { min-width: 0; }
+  .header-actions { flex-shrink: 0; }
+  .mobile-menu-btn, .audio-toggle-btn { width: 44px; height: 44px; flex-shrink: 0; }
+  .mobile-nav-drawer {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; bottom: auto;
+    height: auto; max-height: calc(100dvh - 90px - env(safe-area-inset-bottom));
+    padding: 16px 12px max(20px, env(safe-area-inset-bottom));
+    border: 1px solid var(--border-medium); border-radius: 18px;
+    overscroll-behavior: contain;
+  }
+  .mobile-nav-item-content { min-width: 0; overflow-wrap: anywhere; }
+  .mobile-nav-item { min-height: 52px; }
+  .mobile-contact-btn { overflow-wrap: anywhere; }
+  .edition-hero {
+    min-height: min(720px, 100svh); height: auto; padding: 106px 0 44px;
+    justify-content: center; overflow: hidden;
+  }
+  .hero-webgl-container { display: none; }
+  .hero-monumental-stage { padding: 24px 0; margin: 0 auto; }
+  .hero-monumental-heading { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.06; }
+  .hero-monumental-subtitle { font-size: clamp(1rem, 1.8vw, 1.12rem); line-height: 1.65; }
+  .hero-primary-btn, .hero-secondary-btn { min-height: 46px; padding: 11px 18px; font-size: 14px; justify-content: center; }
+  .edition-about-section, .edition-mission-section, .edition-tools-section,
+  .edition-experience-section, .edition-hackathons-section, .edition-capabilities-section,
+  .edition-certs-section, .edition-contact-section { padding: clamp(52px, 8vw, 84px) 0; }
+  .section-heading, .mission-main-heading { font-size: clamp(1.85rem, 4vw, 3rem); line-height: 1.12; }
+  .launch-card-grid, .launch-lemonade-row, .launch-row-even { grid-template-columns: minmax(0, 1fr); }
+  .launch-systems-nav-pills { display: flex; }
+  .launch-systems-sticky-stage { padding: 0; }
+  .launch-systems-header, .launch-cards-deck-container { width: 100%; }
+  .launch-system-card { padding: clamp(16px, 3vw, 24px); }
+  .journey-role-item { padding-bottom: 24px; }
+  .launch-playground-frame { min-height: 260px; }
+  .kal-human-dialog { width: min(100%, 860px); height: min(94dvh, 860px); }
+  .kal-modal-overlay { padding: 8px; }
+  .kal-human-header { padding: 14px; gap: 8px; }
+  .kal-human-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .kal-human-sidebar { max-height: min(24dvh, 180px); }
+  .kal-human-tabs { display: none; }
+  .kal-human-canvas { padding: 16px; }
+  .cmd-k-modal { width: min(94vw, 640px); max-height: 80dvh; }
+}
+@media (min-width: 700px) and (max-width: 1100px) {
+  .tools-grid, .capabilities-columns, .mission-pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .certs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .about-split-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px; }
+  .profile-img-frame { height: auto !important; aspect-ratio: 4 / 5; }
+}
+@media (max-width: 480px) {
+  .hero-monumental-heading { font-size: clamp(2rem, 9vw, 3rem); }
+  .hero-action-cluster { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-action-cluster a { width: 100%; }
+  .launch-card-metrics-table { grid-template-columns: minmax(0, 1fr); }
+  .launch-card-top-meta { gap: 10px; }
+  .launch-card-big-num { font-size: 2.35rem; }
+  .launch-card-title { font-size: 1.45rem; }
+  .journey-tracks-nav-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .journey-track-pill-btn { padding: 10px; justify-content: flex-start; min-width: 0; }
+  .track-label { overflow-wrap: anywhere; }
+  .launch-details-card { padding: 16px; }
+  .certs-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .gallery-viewport { height: auto !important; min-height: 0 !important; aspect-ratio: 4 / 3; }
+  .profile-img-frame { height: auto !important; aspect-ratio: 4 / 5; }
+  .kal-human-dialog { height: calc(100dvh - 16px); border-radius: 12px; }
+}
+@media (pointer: coarse) {
+  .custom-cursor-container { display: none !important; }
+  .holographic-card-wrapper { transform: none !important; }
+  .holographic-glare { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-webgl-container { display: none; }
+  html { scroll-behavior: auto !important; }
+}

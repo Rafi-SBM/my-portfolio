@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
 import {
   Briefcase,
   Globe,
@@ -22,31 +21,10 @@ import {
 import { sound } from './AudioEngine';
 import KalWorksModal from './KalWorksModal';
 
-interface ScrollableWorkstreamsProps {
-  workStreams: FreelanceWorkStream[];
-  scrollYProgress: any;
-  isEvenRole: boolean;
-}
-
-function ScrollableWorkstreams({
-  workStreams,
-  scrollYProgress,
-  isEvenRole
-}: ScrollableWorkstreamsProps) {
-  const internalY = useTransform(
-    scrollYProgress,
-    isEvenRole
-      ? [0.5, 0.65, 0.88, 1.0]
-      : [0.0, 0.15, 0.38, 0.5],
-    ['0px', '0px', workStreams.length > 2 ? '-165px' : '0px', workStreams.length > 2 ? '-165px' : '0px']
-  );
-
+function ScrollableWorkstreams({ workStreams }: { workStreams: FreelanceWorkStream[] }) {
   return (
     <div className="launch-workstreams-viewport">
-      <motion.div
-        className="launch-workstreams-inner-track"
-        style={{ y: workStreams.length > 2 ? internalY : '0px' }}
-      >
+      <div className="launch-workstreams-inner-track">
         {workStreams.map((ws) => (
           <div key={ws.title} className="launch-workstream-item">
             <div className="launch-workstream-header">
@@ -76,7 +54,7 @@ function ScrollableWorkstreams({
             )}
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -101,13 +79,6 @@ function renderRoleHeading(title: string, index: number) {
 export default function FeaturedJourneyStack() {
   const [activeTrack, setActiveTrack] = useState<JourneyTrackId>('experience');
   const [showWorksModal, setShowWorksModal] = useState<boolean>(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end']
-  });
-
   const getActiveList = () => {
     switch (activeTrack) {
       case 'experience':
@@ -124,37 +95,16 @@ export default function FeaturedJourneyStack() {
   const { list: activeList, type: listType } = getActiveList();
   const itemCount = activeList.length;
 
-  const activeIndexRaw = useTransform(scrollYProgress, (v) => {
-    if (itemCount <= 1) return 0;
-    const idx = Math.min(Math.floor(v * itemCount), itemCount - 1);
-    return Math.max(0, idx);
-  });
-
-  const [currentIdx, setCurrentIdx] = useState(0);
-
-  useEffect(() => {
-    return activeIndexRaw.on('change', (latest) => {
-      if (latest !== currentIdx) {
-        setCurrentIdx(latest);
-      }
-    });
-  }, [activeIndexRaw, currentIdx]);
-
-  const containerHeight = `${Math.max(itemCount * 150, 260)}vh`;
-
   return (
     <section
       className="launch-journey-stack-section"
-      ref={containerRef}
       id="journey"
-      style={{ height: containerHeight }}
     >
       <div className="launch-journey-sticky-stage">
         <div className="journey-header-block">
           <h2 className="journey-main-title">Leading with ownership.</h2>
           <p className="journey-lead-subtitle">
-            A multi-track trajectory spanning production AI engineering, scaled data freelancing,
-            campus-wide leadership, and theoretical mastery under pioneer computer scientists.
+            My work in industry, research, freelancing, leadership, and the lessons I have learned along the way.
           </p>
 
           <div className="journey-tracks-nav-bar">
@@ -172,11 +122,12 @@ export default function FeaturedJourneyStack() {
               return (
                 <button
                   key={track.id}
+                  type="button"
+                  aria-pressed={isSelected}
                   className={`journey-track-pill-btn ${isSelected ? 'active' : ''}`}
                   onClick={() => {
                     sound.click();
                     setActiveTrack(track.id);
-                    setCurrentIdx(0);
                   }}
                   onMouseEnter={() => sound.hover()}
                 >
@@ -196,7 +147,7 @@ export default function FeaturedJourneyStack() {
                   TRACK FOCUS // <b>{currentTrack?.tagline}</b>
                 </span>
                 <span className="track-active-counter">
-                  ROLE {currentIdx + 1} OF {itemCount}
+                  {itemCount} {itemCount === 1 ? 'ENTRY' : 'ENTRIES'}
                 </span>
               </div>
             );
@@ -204,14 +155,10 @@ export default function FeaturedJourneyStack() {
         </div>
 
         <div className="launch-journey-viewport-stage">
-          <AnimatePresence mode="wait">
+          {activeList.map((_, currentIdx) => (
+            <div className="journey-role-item" key={`${activeTrack}-${currentIdx}`}>
             {listType === 'experience' && (
-              <motion.div
-                key={`work-${currentIdx}`}
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 24 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-                exit={{ opacity: 0, filter: 'blur(10px)', y: -24 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              <article
                 className={`launch-lemonade-row ${currentIdx % 2 === 1 ? 'launch-row-even' : 'launch-row-odd'}`}
               >
                 {(() => {
@@ -274,16 +221,11 @@ export default function FeaturedJourneyStack() {
                     </>
                   );
                 })()}
-              </motion.div>
+              </article>
             )}
 
             {listType === 'freelance' && (
-              <motion.div
-                key={`freelance-${currentIdx}`}
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 24 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-                exit={{ opacity: 0, filter: 'blur(10px)', y: -24 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              <article
                 className={`launch-lemonade-row ${currentIdx % 2 === 1 ? 'launch-row-even' : 'launch-row-odd'}`}
               >
                 {(() => {
@@ -313,23 +255,16 @@ export default function FeaturedJourneyStack() {
                         <p className="launch-card-summary">{client.summary}</p>
                         <ScrollableWorkstreams
                           workStreams={client.workStreams}
-                          scrollYProgress={scrollYProgress}
-                          isEvenRole={currentIdx % 2 === 1}
                         />
                       </div>
                     </>
                   );
                 })()}
-              </motion.div>
+              </article>
             )}
 
             {listType === 'leadership' && (
-              <motion.div
-                key={`leadership-${currentIdx}`}
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 24 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-                exit={{ opacity: 0, filter: 'blur(10px)', y: -24 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              <article
                 className={`launch-lemonade-row ${currentIdx % 2 === 1 ? 'launch-row-even' : 'launch-row-odd'}`}
               >
                 {(() => {
@@ -374,16 +309,11 @@ export default function FeaturedJourneyStack() {
                     </>
                   );
                 })()}
-              </motion.div>
+              </article>
             )}
 
             {listType === 'mentors' && (
-              <motion.div
-                key={`mentors-${currentIdx}`}
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 24 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-                exit={{ opacity: 0, filter: 'blur(10px)', y: -24 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              <article
                 className={`launch-lemonade-row ${currentIdx % 2 === 1 ? 'launch-row-even' : 'launch-row-odd'}`}
               >
                 {(() => {
@@ -428,9 +358,10 @@ export default function FeaturedJourneyStack() {
                     </>
                   );
                 })()}
-              </motion.div>
+              </article>
             )}
-          </AnimatePresence>
+          </div>
+          ))}
         </div>
       </div>
 
