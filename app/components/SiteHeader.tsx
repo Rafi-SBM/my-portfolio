@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import CommandPalette from './CommandPalette';
 import ThemeToggle from './ThemeToggle';
-import { EMAIL_ADDRESS, RESUME_PATH } from '../data';
+import { EMAIL_ADDRESS, RESUME_PATH, ResearchPrototype } from '../data';
 
 const NAV_LINKS = [
   { href: '#work', label: 'Work' },
@@ -15,13 +15,35 @@ const NAV_LINKS = [
   { href: '#contact', label: 'Contact' },
 ];
 
+export function navigateToSection(hash: string, updateHistory = true) {
+  if (!hash.startsWith('#')) return;
+  const target = document.querySelector<HTMLElement>(hash);
+  if (!target) return;
+
+  if (updateHistory && window.location.hash !== hash) {
+    window.history.pushState(null, '', hash);
+  }
+
+  target.scrollIntoView();
+
+  // Move focus to the section heading (or section container) after layout/dialog exit
+  const heading = target.querySelector<HTMLElement>('h1, h2') ?? target;
+  if (!heading.hasAttribute('tabindex')) {
+    heading.setAttribute('tabindex', '-1');
+  }
+  heading.focus({ preventScroll: true });
+}
+
 export default function SiteHeader({
   onSelectCaseStudy,
+  onSelectResearchPrototype,
 }: {
   onSelectCaseStudy: (id: string) => void;
+  onSelectResearchPrototype: (id: ResearchPrototype['id']) => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pendingHashRef = useRef<string | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -37,26 +59,52 @@ export default function SiteHeader({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    const onClose = () => setMobileOpen(false);
+
+    const onClose = () => {
+      setMobileOpen(false);
+      const pending = pendingHashRef.current;
+      if (pending) {
+        pendingHashRef.current = null;
+        // Wait one animation frame after native dialog focus restoration finishes
+        window.requestAnimationFrame(() => {
+          navigateToSection(pending, true);
+        });
+      }
+    };
+
     const mq = window.matchMedia('(min-width: 961px)');
     const onWide = () => {
-      if (mq.matches) setMobileOpen(false);
+      if (mq.matches) {
+        pendingHashRef.current = null;
+        setMobileOpen(false);
+      }
+    };
+
+    const onHashOrPop = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        navigateToSection(hash, false);
+      }
     };
 
     dialog.addEventListener('close', onClose);
     mq.addEventListener('change', onWide);
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+
     return () => {
       dialog.removeEventListener('close', onClose);
       mq.removeEventListener('change', onWide);
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
     };
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    pendingHashRef.current = href;
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView();
-    }
+    dialogRef.current?.close();
   };
 
   return (
@@ -84,7 +132,10 @@ export default function SiteHeader({
         </nav>
 
         <div className="header-actions">
-          <CommandPalette onSelectCaseStudy={onSelectCaseStudy} />
+          <CommandPalette
+            onSelectCaseStudy={onSelectCaseStudy}
+            onSelectResearchPrototype={onSelectResearchPrototype}
+          />
           <ThemeToggle />
           <a href={RESUME_PATH} download className="btn btn-sm btn-primary header-resume-btn">
             <Download size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -109,7 +160,10 @@ export default function SiteHeader({
         className="mobile-drawer-dialog"
         aria-labelledby="mobile-drawer-title"
         onClick={(e) => {
-          if (e.target === dialogRef.current) setMobileOpen(false);
+          if (e.target === dialogRef.current) {
+            pendingHashRef.current = null;
+            setMobileOpen(false);
+          }
         }}
       >
         <div className="mobile-drawer-panel">
@@ -120,7 +174,10 @@ export default function SiteHeader({
             <button
               type="button"
               className="icon-btn"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                pendingHashRef.current = null;
+                setMobileOpen(false);
+              }}
               aria-label="Close navigation menu"
             >
               <X size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -134,10 +191,7 @@ export default function SiteHeader({
                   <a
                     href={item.href}
                     className="mobile-nav-link"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href);
-                    }}
+                    onClick={(e) => handleMobileNavClick(e, item.href)}
                   >
                     <span className="mono-num">0{idx + 1}</span>
                     <span>{item.label}</span>

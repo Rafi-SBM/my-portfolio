@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { EMAIL_ADDRESS } from '../data';
@@ -15,6 +15,11 @@ const EMAILJS_SERVICE_ID = 'service_4c7oyv1';
 const EMAILJS_TEMPLATE_ID = 'template_etibhz8';
 const EMAILJS_PUBLIC_KEY = 'EfVzb_vj_Gl41lalV';
 
+const MAX_NAME = 100;
+const MAX_EMAIL = 150;
+const MAX_MESSAGE = 2000;
+const SUBMIT_COOLDOWN_MS = 15_000;
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
@@ -26,6 +31,11 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [lastSubmittedAt, setLastSubmittedAt] = useState<number>(0);
+
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const messageInputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     emailjs.init(EMAILJS_PUBLIC_KEY);
@@ -33,26 +43,54 @@ export default function ContactForm() {
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
-    if (formData.name.trim().length < 2) {
+    const nameTrim = formData.name.trim();
+    const emailTrim = formData.email.trim();
+    const msgTrim = formData.message.trim();
+
+    if (nameTrim.length < 2) {
       next.name = 'Please enter your name (at least 2 characters).';
+    } else if (nameTrim.length > MAX_NAME) {
+      next.name = `Name must be ${MAX_NAME} characters or fewer.`;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrim) || emailTrim.length > MAX_EMAIL) {
       next.email = 'Please enter a valid email address.';
     }
-    if (formData.message.trim().length < 10) {
+
+    if (msgTrim.length < 10) {
       next.message = 'Please include a short note (at least 10 characters).';
+    } else if (msgTrim.length > MAX_MESSAGE) {
+      next.message = `Message must be ${MAX_MESSAGE} characters or fewer.`;
     }
     return next;
+  };
+
+  const focusFirstInvalid = (validationErrors: FormErrors) => {
+    if (validationErrors.name) {
+      nameInputRef.current?.focus();
+    } else if (validationErrors.email) {
+      emailInputRef.current?.focus();
+    } else if (validationErrors.message) {
+      messageInputRef.current?.focus();
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.website.trim() !== '') return;
 
+    const now = Date.now();
+    if (lastSubmittedAt > 0 && now - lastSubmittedAt < SUBMIT_COOLDOWN_MS) {
+      setStatus('error');
+      setErrorMessage('Please wait a few seconds before sending another message.');
+      return;
+    }
+
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
       setStatus('idle');
+      focusFirstInvalid(validationErrors);
       return;
     }
 
@@ -74,6 +112,7 @@ export default function ContactForm() {
         EMAILJS_PUBLIC_KEY
       );
       setStatus('success');
+      setLastSubmittedAt(Date.now());
       setFormData({ name: '', email: '', message: '', website: '' });
       setErrors({});
     } catch (err: unknown) {
@@ -96,6 +135,8 @@ export default function ContactForm() {
     `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
   )}`;
 
+  const errorCount = Object.values(errors).filter(Boolean).length;
+
   return (
     <form onSubmit={handleSubmit} className="contact-form" noValidate>
       <div className="honeypot-field" aria-hidden="true">
@@ -111,16 +152,26 @@ export default function ContactForm() {
         />
       </div>
 
+      <div aria-live="polite" className="visually-hidden">
+        {errorCount > 0
+          ? `${errorCount} validation ${errorCount === 1 ? 'error' : 'errors'}. ${Object.values(errors)
+              .filter(Boolean)
+              .join(' ')}`
+          : ''}
+      </div>
+
       <div className="form-row-two">
         <div className="form-field">
           <label htmlFor="contact-name" className="form-label">
             Name
           </label>
           <input
+            ref={nameInputRef}
             id="contact-name"
             name="name"
             type="text"
             autoComplete="name"
+            maxLength={MAX_NAME}
             required
             value={formData.name}
             onChange={(e) => {
@@ -144,10 +195,12 @@ export default function ContactForm() {
             Email address
           </label>
           <input
+            ref={emailInputRef}
             id="contact-email"
             name="email"
             type="email"
             autoComplete="email"
+            maxLength={MAX_EMAIL}
             required
             value={formData.email}
             onChange={(e) => {
@@ -168,16 +221,23 @@ export default function ContactForm() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="contact-message" className="form-label">
-          Message
-        </label>
+        <div className="form-label-row">
+          <label htmlFor="contact-message" className="form-label">
+            Message
+          </label>
+          <span className="form-char-count mono-num">
+            {formData.message.length} / {MAX_MESSAGE}
+          </span>
+        </div>
         <p id="contact-message-hint" className="field-hint">
           Share a problem, collaboration idea, research topic, or engineering role.
         </p>
         <textarea
+          ref={messageInputRef}
           id="contact-message"
           name="message"
           rows={5}
+          maxLength={MAX_MESSAGE}
           required
           value={formData.message}
           onChange={(e) => {
@@ -219,15 +279,20 @@ export default function ContactForm() {
         </a>
       </div>
 
+      <p className="contact-privacy-note">
+        Submissions are relayed via EmailJS to {EMAIL_ADDRESS}. No form data is stored on this
+        static site.
+      </p>
+
       <div aria-live="polite" className="form-status-region">
         {status === 'success' && (
-          <div className="status-banner is-success">
+          <div className="status-banner is-success" role="status">
             <CheckCircle2 size={16} aria-hidden="true" />
             <span>Message sent. I will reply as soon as possible.</span>
           </div>
         )}
         {status === 'error' && (
-          <div className="status-banner is-error">
+          <div className="status-banner is-error" role="alert">
             <AlertCircle size={16} aria-hidden="true" />
             <div>
               <p>{errorMessage}</p>

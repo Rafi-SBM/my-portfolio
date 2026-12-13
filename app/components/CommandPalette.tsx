@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Briefcase,
   Check,
@@ -16,11 +16,13 @@ import {
 import {
   EMAIL_ADDRESS,
   RESUME_PATH,
+  ResearchPrototype,
   caseStudies,
   openSourceTools,
   researchPrototypes,
 } from '../data';
-import { applyThemePreference } from './ThemeToggle';
+import { applyThemePreference, readStoredThemePreference } from './ThemeToggle';
+import { navigateToSection } from './SiteHeader';
 
 interface CommandItem {
   id: string;
@@ -29,27 +31,44 @@ interface CommandItem {
   subtitle: string;
   keywords: string;
   icon: 'case' | 'section' | 'research' | 'action' | 'theme' | 'copy' | 'resume';
-  run: () => void;
+  run: () => void | Promise<void>;
 }
 
 export default function CommandPalette({
   onSelectCaseStudy,
+  onSelectResearchPrototype,
 }: {
   onSelectCaseStudy: (id: string) => void;
+  onSelectResearchPrototype: (id: ResearchPrototype['id']) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [clipboardState, setClipboardState] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [announcement, setAnnouncement] = useState('');
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const optionRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const timerRef = useRef<number | null>(null);
+  const pendingActionRef = useRef<(() => void) | null>(null);
 
-  const jumpTo = (selector: string) => {
+  const clearFeedbackTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => clearFeedbackTimer();
+  }, [clearFeedbackTimer]);
+
+  const scheduleAfterClose = useCallback((fn: () => void) => {
+    pendingActionRef.current = fn;
     setIsOpen(false);
-    const el = document.querySelector(selector);
-    if (el) el.scrollIntoView();
-  };
+    dialogRef.current?.close();
+  }, []);
 
   const items: CommandItem[] = useMemo(
     () => [
@@ -61,8 +80,7 @@ export default function CommandPalette({
         keywords: `${cs.tech.join(' ')} ${cs.role}`,
         icon: 'case' as const,
         run: () => {
-          setIsOpen(false);
-          onSelectCaseStudy(cs.id);
+          scheduleAfterClose(() => onSelectCaseStudy(cs.id));
         },
       })),
       {
@@ -72,7 +90,7 @@ export default function CommandPalette({
         subtitle: 'VVIT ’26 (8.97 CGPA) · Kaizen · Founding AI Engineer',
         keywords: 'about bio kaizen japanese vvit',
         icon: 'section',
-        run: () => jumpTo('#about'),
+        run: () => scheduleAfterClose(() => navigateToSection('#about', true)),
       },
       {
         id: 'sec-experience',
@@ -81,7 +99,7 @@ export default function CommandPalette({
         subtitle: 'Jaithraya · Kerala Ayurveda Ltd. · IIT Ropar · Leadership',
         keywords: 'experience work freelance leadership mentors pandu rangan',
         icon: 'section',
-        run: () => jumpTo('#experience'),
+        run: () => scheduleAfterClose(() => navigateToSection('#experience', true)),
       },
       {
         id: 'sec-mission',
@@ -90,7 +108,7 @@ export default function CommandPalette({
         subtitle: 'Personal archives, GraphRAG, ethics & identity vs consciousness',
         keywords: 'digital immortality memory identity consciousness mindfiles',
         icon: 'section',
-        run: () => jumpTo('#mission'),
+        run: () => scheduleAfterClose(() => navigateToSection('#mission', true)),
       },
       {
         id: 'sec-credentials',
@@ -99,7 +117,16 @@ export default function CommandPalette({
         subtitle: 'Google Cloud Grand Finalist · NASA Space Apps · 16 Credentials',
         keywords: 'hackathons skills certifications nptel aws google columbia',
         icon: 'section',
-        run: () => jumpTo('#credentials'),
+        run: () => scheduleAfterClose(() => navigateToSection('#credentials', true)),
+      },
+      {
+        id: 'sec-contact',
+        group: 'Sections',
+        title: 'Contact & Inquiries',
+        subtitle: `${EMAIL_ADDRESS} · LinkedIn · GitHub`,
+        keywords: 'contact email form message inquiry',
+        icon: 'section',
+        run: () => scheduleAfterClose(() => navigateToSection('#contact', true)),
       },
       ...researchPrototypes.map((rp) => ({
         id: `rp-${rp.id}`,
@@ -108,33 +135,36 @@ export default function CommandPalette({
         subtitle: rp.tagline,
         keywords: rp.tech.join(' '),
         icon: 'research' as const,
-        run: () => jumpTo('#research'),
+        run: () =>
+          scheduleAfterClose(() => {
+            onSelectResearchPrototype(rp.id);
+            navigateToSection('#research', true);
+          }),
       })),
       ...openSourceTools.map((tool) => ({
-        id: `tool-${tool.name}`,
+        id: `tool-${tool.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
         group: 'Research & Tools' as const,
         title: tool.name,
         subtitle: tool.focus,
         keywords: tool.tech.join(' '),
         icon: 'research' as const,
-        run: () => jumpTo('#open-source'),
+        run: () => scheduleAfterClose(() => navigateToSection('#open-source', true)),
       })),
       {
         id: 'act-theme',
         group: 'Actions',
-        title: 'Toggle Light / Dark Theme',
-        subtitle: 'Switch between Warm Paper and Deep Ink themes',
-        keywords: 'theme dark light color mode',
+        title: 'Cycle Theme (System / Light / Dark)',
+        subtitle: 'Switch between OS default, Warm Paper, and Deep Ink themes',
+        keywords: 'theme dark light system color mode',
         icon: 'theme',
         run: () => {
-          const isDark =
-            document.documentElement.dataset.theme === 'dark' ||
-            (!document.documentElement.dataset.theme &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches);
-          const next = isDark ? 'light' : 'dark';
-          const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          applyThemePreference(next === sys ? 'system' : next);
-          window.dispatchEvent(new Event('rafi-theme-change'));
+          const current = readStoredThemePreference();
+          const next = current === 'system' ? 'light' : current === 'light' ? 'dark' : 'system';
+          applyThemePreference(next, true);
+          window.dispatchEvent(
+            new CustomEvent('rafi-theme-change', { detail: { preference: next } })
+          );
+          setAnnouncement(`Color theme set to ${next}`);
           setIsOpen(false);
         },
       },
@@ -142,7 +172,7 @@ export default function CommandPalette({
         id: 'act-resume',
         group: 'Actions',
         title: 'Download Resume PDF',
-        subtitle: 'Shaik Balaji Mahammad Rafi — Resume',
+        subtitle: 'Shaik Balaji Mahammad Rafi — April 2026 PDF edition',
         keywords: 'resume cv pdf download',
         icon: 'resume',
         run: () => {
@@ -150,6 +180,7 @@ export default function CommandPalette({
           a.href = RESUME_PATH;
           a.download = 'Resume_Rafi.S.B.M.pdf';
           a.click();
+          setAnnouncement('Downloading Resume PDF');
           setIsOpen(false);
         },
       },
@@ -158,17 +189,30 @@ export default function CommandPalette({
         group: 'Actions',
         title: 'Copy Email Address',
         subtitle: EMAIL_ADDRESS,
-        keywords: 'email contact mail',
+        keywords: 'email contact mail clipboard',
         icon: 'copy',
-        run: () => {
-          navigator.clipboard?.writeText(EMAIL_ADDRESS).catch(() => {});
-          setCopiedEmail(true);
-          setTimeout(() => setCopiedEmail(false), 2000);
-          setIsOpen(false);
+        run: async () => {
+          clearFeedbackTimer();
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+              throw new Error('Clipboard API unavailable');
+            }
+            await navigator.clipboard.writeText(EMAIL_ADDRESS);
+            setClipboardState('copied');
+            setAnnouncement(`Copied ${EMAIL_ADDRESS} to clipboard.`);
+          } catch {
+            setClipboardState('error');
+            setAnnouncement(
+              `Clipboard access failed. Email address is ${EMAIL_ADDRESS}.`
+            );
+          }
+          timerRef.current = window.setTimeout(() => {
+            setClipboardState('idle');
+          }, 4000);
         },
       },
     ],
-    [onSelectCaseStudy]
+    [clearFeedbackTimer, onSelectCaseStudy, onSelectResearchPrototype, scheduleAfterClose]
   );
 
   const filtered = useMemo(() => {
@@ -188,11 +232,31 @@ export default function CommandPalette({
   }, [query]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    if (filtered.length === 0) {
+      setAnnouncement('No matching results found.');
+    } else {
+      const current = filtered[activeIndex];
+      setAnnouncement(
+        `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}. ${
+          current ? `Active: ${current.title}, ${current.group}.` : ''
+        }`
+      );
+    }
+  }, [isOpen, filtered, activeIndex]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const node = optionRefs.current[activeIndex];
+    node?.scrollIntoView({ block: 'nearest' });
+  }, [isOpen, activeIndex]);
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (isOpen && !dialog.open) {
       dialog.showModal();
-      setTimeout(() => inputRef.current?.focus(), 10);
+      window.requestAnimationFrame(() => inputRef.current?.focus());
     } else if (!isOpen && dialog.open) {
       dialog.close();
     }
@@ -200,7 +264,15 @@ export default function CommandPalette({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    const onClose = () => setIsOpen(false);
+    const onClose = () => {
+      setIsOpen(false);
+      setClipboardState('idle');
+      const action = pendingActionRef.current;
+      if (action) {
+        pendingActionRef.current = null;
+        window.requestAnimationFrame(() => action());
+      }
+    };
     dialog?.addEventListener('close', onClose);
 
     const onGlobalKey = (e: KeyboardEvent) => {
@@ -223,11 +295,18 @@ export default function CommandPalette({
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActiveIndex((i) => (filtered.length ? (i - 1 + filtered.length) % filtered.length : 0));
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      if (filtered.length) setActiveIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      if (filtered.length) setActiveIndex(filtered.length - 1);
     } else if (e.key === 'Enter' && filtered[activeIndex]) {
       e.preventDefault();
-      filtered[activeIndex].run();
+      void filtered[activeIndex].run();
     } else if (e.key === 'Escape') {
       e.preventDefault();
+      pendingActionRef.current = null;
       setIsOpen(false);
     }
   };
@@ -245,7 +324,7 @@ export default function CommandPalette({
       case 'resume':
         return <FileText size={16} strokeWidth={1.5} aria-hidden="true" />;
       case 'copy':
-        return copiedEmail ? (
+        return clipboardState === 'copied' ? (
           <Check size={16} strokeWidth={1.5} aria-hidden="true" />
         ) : (
           <Copy size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -255,17 +334,21 @@ export default function CommandPalette({
     }
   };
 
+  const activeOptionId =
+    isOpen && filtered[activeIndex] ? `cmd-opt-${filtered[activeIndex].id}` : undefined;
+
   return (
     <>
       <button
         type="button"
         className="cmd-trigger"
         onClick={() => setIsOpen(true)}
-        aria-label="Search portfolio and commands (Command + K)"
+        title="Search portfolio and commands (Control or Command + K)"
       >
         <Search size={14} strokeWidth={1.75} aria-hidden="true" />
-        <span className="cmd-trigger-label">Search</span>
-        <kbd className="kbd">⌘K</kbd>
+        <span className="cmd-trigger-label" aria-hidden="true">Search</span>
+        <span className="visually-hidden">Search portfolio and commands</span>
+        <kbd className="kbd" aria-hidden="true">⌘K</kbd>
       </button>
 
       <dialog
@@ -273,7 +356,10 @@ export default function CommandPalette({
         className="cmd-dialog"
         aria-labelledby="cmd-dialog-title"
         onClick={(e) => {
-          if (e.target === dialogRef.current) setIsOpen(false);
+          if (e.target === dialogRef.current) {
+            pendingActionRef.current = null;
+            setIsOpen(false);
+          }
         }}
       >
         <div className="cmd-panel">
@@ -285,6 +371,11 @@ export default function CommandPalette({
             <input
               ref={inputRef}
               type="text"
+              role="combobox"
+              aria-expanded={isOpen}
+              aria-controls="cmd-listbox"
+              aria-activedescendant={activeOptionId}
+              aria-autocomplete="list"
               enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -296,24 +387,53 @@ export default function CommandPalette({
             <button
               type="button"
               className="icon-btn"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                pendingActionRef.current = null;
+                setIsOpen(false);
+              }}
               aria-label="Close search"
             >
               <X size={16} aria-hidden="true" />
             </button>
           </div>
 
-          <ul className="cmd-results" role="listbox" aria-label="Search results">
+          <div role="status" aria-live="polite" className="visually-hidden">
+            {announcement}
+          </div>
+
+          {clipboardState !== 'idle' && (
+            <div
+              className={`cmd-feedback ${clipboardState === 'copied' ? 'is-success' : 'is-error'}`}
+              role="status"
+            >
+              {clipboardState === 'copied'
+                ? `Copied ${EMAIL_ADDRESS} to clipboard.`
+                : `Clipboard unavailable. Copy manually: ${EMAIL_ADDRESS}`}
+            </div>
+          )}
+
+          <ul id="cmd-listbox" className="cmd-results" role="listbox" aria-label="Search results">
             {filtered.length === 0 ? (
-              <li className="cmd-empty">No matching case studies, sections, or actions.</li>
+              <li className="cmd-empty" role="presentation">
+                No matching case studies, sections, or actions.
+              </li>
             ) : (
-              filtered.map((item, idx) => (
-                <li key={item.id} role="option" aria-selected={idx === activeIndex}>
-                  <button
-                    type="button"
-                    className={`cmd-item ${idx === activeIndex ? 'is-active' : ''}`}
+              filtered.map((item, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <li
+                    key={item.id}
+                    id={`cmd-opt-${item.id}`}
+                    ref={(el) => {
+                      optionRefs.current[idx] = el;
+                    }}
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`cmd-item ${isSelected ? 'is-active' : ''}`}
                     onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={item.run}
+                    onClick={() => {
+                      void item.run();
+                    }}
                   >
                     <span className="cmd-item-icon">{renderIcon(item.icon)}</span>
                     <span className="cmd-item-body">
@@ -321,9 +441,9 @@ export default function CommandPalette({
                       <span className="cmd-item-sub">{item.subtitle}</span>
                     </span>
                     <span className="cmd-item-group">{item.group}</span>
-                  </button>
-                </li>
-              ))
+                  </li>
+                );
+              })
             )}
           </ul>
 

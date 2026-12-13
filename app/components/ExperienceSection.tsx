@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowUpRight,
   BookOpen,
@@ -24,8 +24,30 @@ export default function ExperienceSection({
   onOpenKalDossier: () => void;
 }) {
   const [activeTrack, setActiveTrack] = useState<ExperienceTrackId>('work');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const currentMeta = experienceTracks.find((t) => t.id === activeTrack)!;
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = experienceTracks.length;
+    let nextIndex: number | null = null;
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIndex = (index + 1) % count;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setActiveTrack(experienceTracks[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const renderTrackIcon = (id: ExperienceTrackId) => {
     switch (id) {
@@ -55,18 +77,23 @@ export default function ExperienceSection({
         </div>
 
         <div className="track-tabs" role="tablist" aria-label="Experience tracks">
-          {experienceTracks.map((track) => {
+          {experienceTracks.map((track, idx) => {
             const selected = activeTrack === track.id;
             return (
               <button
                 key={track.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
                 type="button"
                 role="tab"
-                id={`tab-${track.id}`}
+                id={`exp-tab-${track.id}`}
+                tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
-                aria-controls={`panel-${track.id}`}
+                aria-controls={`exp-panel-${track.id}`}
                 className={`track-tab ${selected ? 'is-active' : ''}`}
                 onClick={() => setActiveTrack(track.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 {renderTrackIcon(track.id)}
                 <span>{track.label}</span>
@@ -84,9 +111,10 @@ export default function ExperienceSection({
         </div>
 
         <div
-          id={`panel-${activeTrack}`}
+          id={`exp-panel-${activeTrack}`}
           role="tabpanel"
-          aria-labelledby={`tab-${activeTrack}`}
+          aria-labelledby={`exp-tab-${activeTrack}`}
+          tabIndex={0}
           className="experience-list"
         >
           {activeTrack === 'work' &&

@@ -25,6 +25,7 @@ import {
   LINKEDIN_URL,
   PROFILE_PATH,
   RESUME_PATH,
+  ResearchPrototype,
   capabilityGroups,
   certifications,
   hackathons,
@@ -39,6 +40,7 @@ const CERT_FILTERS: { id: CertificationDomain; label: string }[] = [
 
 export default function Portfolio() {
   const [activeCaseStudyId, setActiveCaseStudyId] = useState<string | null>(null);
+  const [activeResearchId, setActiveResearchId] = useState<ResearchPrototype['id']>('chimera');
   const [certFilter, setCertFilter] = useState<CertificationDomain>('all');
   const [showBackToTop, setShowBackToTop] = useState(false);
 
@@ -66,7 +68,10 @@ export default function Portfolio() {
         Skip to main content
       </a>
 
-      <SiteHeader onSelectCaseStudy={(id) => setActiveCaseStudyId(id)} />
+      <SiteHeader
+        onSelectCaseStudy={(id) => setActiveCaseStudyId(id)}
+        onSelectResearchPrototype={(id) => setActiveResearchId(id)}
+      />
 
       <main id="content" tabIndex={-1}>
         <section className="hero-section" id="top">
@@ -104,6 +109,10 @@ export default function Portfolio() {
                   <span>Contact</span>
                 </a>
               </div>
+              <p className="resume-note">
+                PDF edition dated April 2026 (pre-Jaithraya); this site reflects experience through
+                December 2026.
+              </p>
             </div>
 
             <aside className="hero-dossier" aria-label="Profile overview and section index">
@@ -254,7 +263,10 @@ export default function Portfolio() {
 
         <ExperienceSection onOpenKalDossier={openKalCaseStudies} />
 
-        <ResearchSection />
+        <ResearchSection
+          activeId={activeResearchId}
+          onSelectPrototype={setActiveResearchId}
+        />
 
         <MissionSection />
 
@@ -449,6 +461,10 @@ export default function Portfolio() {
                   <span>Resume PDF</span>
                 </a>
               </div>
+              <p className="resume-note">
+                Note: downloadable PDF is the April 2026 edition; current roles (including
+                Jaithraya) are documented above.
+              </p>
             </div>
 
             <div className="contact-form-panel">

@@ -29,10 +29,16 @@ export default function CaseStudiesSection({
   onSelectCaseStudy: (id: string | null) => void;
 }) {
   const [category, setCategory] = useState<CaseStudyCategory>('all');
-  const [zoomedDiagram, setZoomedDiagram] = useState<{ src: string; alt: string; caption: string } | null>(null);
+  const [zoomedDiagram, setZoomedDiagram] = useState<{
+    src: string;
+    alt: string;
+    caption: string;
+  } | null>(null);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
+  const lastDiagramTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const filtered =
     category === 'all' ? caseStudies : caseStudies.filter((c) => c.category === category);
@@ -48,11 +54,17 @@ export default function CaseStudiesSection({
 
     if (activeCase && !dialog.open) {
       dialog.showModal();
-      dialog.scrollTop = 0;
     } else if (!activeCase && dialog.open) {
       dialog.close();
     }
   }, [activeCase]);
+
+  // Reset the actual scrollable article pane whenever the selected case study changes
+  useEffect(() => {
+    if (articleRef.current) {
+      articleRef.current.scrollTop = 0;
+    }
+  }, [activeCaseStudyId]);
 
   useEffect(() => {
     const lb = lightboxRef.current;
@@ -67,8 +79,17 @@ export default function CaseStudiesSection({
   useEffect(() => {
     const dialog = dialogRef.current;
     const lb = lightboxRef.current;
-    const onCloseCase = () => onSelectCaseStudy(null);
-    const onCloseLb = () => setZoomedDiagram(null);
+
+    const onCloseCase = () => {
+      setZoomedDiagram(null);
+      onSelectCaseStudy(null);
+    };
+    const onCloseLb = () => {
+      setZoomedDiagram(null);
+      window.requestAnimationFrame(() => {
+        lastDiagramTriggerRef.current?.focus();
+      });
+    };
 
     dialog?.addEventListener('close', onCloseCase);
     lb?.addEventListener('close', onCloseLb);
@@ -99,8 +120,8 @@ export default function CaseStudiesSection({
             <h2 className="section-title">Production systems built to ship and hold up.</h2>
           </div>
           <p className="section-lead">
-            Prioritizing real-world software over isolated demos. Each case study documents the
-            problem, my individual contribution, technical decisions, challenges, and verifiable outcomes.
+            Real-world software prioritized over toy experiments. Each dossier documents the
+            problem, my individual contribution, technical decisions, challenges, and outcomes.
           </p>
         </div>
 
@@ -127,84 +148,127 @@ export default function CaseStudiesSection({
         </div>
 
         <div className="case-grid">
-          {filtered.map((cs, idx) => (
-            <article
-              key={cs.id}
-              className={`case-card ${idx === 0 && category === 'all' ? 'case-card-featured' : ''}`}
-            >
-              <div className="case-card-top">
-                <div className="case-meta">
-                  <span className="mono-num">{cs.num}</span>
-                  <span className="meta-dot" aria-hidden="true">·</span>
-                  <span>{cs.organization}</span>
+          {filtered.map((cs, idx) => {
+            const isLead = idx === 0 && category === 'all';
+            const hasDiagramPreview = cs.id === 'tts-blogs' && cs.diagrams && cs.diagrams.length >= 4;
+
+            return (
+              <article
+                key={cs.id}
+                className={`case-card ${isLead ? 'case-card-featured' : ''} ${
+                  hasDiagramPreview ? 'case-card-visual' : ''
+                }`}
+              >
+                <div className="case-card-top">
+                  <div className="case-meta">
+                    <span className="mono-num">{cs.num}</span>
+                    <span className="meta-dot" aria-hidden="true">·</span>
+                    <span>{cs.organization}</span>
+                    <span className="meta-dot" aria-hidden="true">·</span>
+                    <span>{cs.period}</span>
+                  </div>
+                  <span className="status-tag">{cs.environment}</span>
                 </div>
-                <span className="status-tag">{cs.environment}</span>
-              </div>
 
-              <h3 className="case-title">{cs.title}</h3>
-              <p className="case-subtitle">{cs.subtitle}</p>
+                <h3 className="case-title">{cs.title}</h3>
+                <p className="case-subtitle">{cs.subtitle}</p>
 
-              <div className="case-snapshot">
-                <div>
-                  <span className="snapshot-label">Problem</span>
-                  <p className="snapshot-text">{cs.problem}</p>
-                </div>
-                <div>
-                  <span className="snapshot-label">Contribution</span>
-                  <p className="snapshot-text">{cs.contribution}</p>
-                </div>
-              </div>
-
-              {idx === 0 && category === 'all' && (
-                <div className="case-inline-diagram">
-                  <ArchitectureDiagram type={cs.diagramType} />
-                </div>
-              )}
-
-              <ul className="tag-list" aria-label="Technologies used">
-                {cs.tech.slice(0, 6).map((t) => (
-                  <li key={t} className="tag-item">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="case-card-actions">
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => onSelectCaseStudy(cs.id)}
-                >
-                  <BookOpen size={14} aria-hidden="true" />
-                  <span>Read Case Study</span>
-                </button>
-
-                {cs.liveUrl && (
-                  <a
-                    href={cs.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <span>{cs.liveLabel || 'Live Product'}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                {isLead ? (
+                  <>
+                    <div className="case-snapshot">
+                      <div>
+                        <span className="snapshot-label">Problem</span>
+                        <p className="snapshot-text">{cs.problem}</p>
+                      </div>
+                      <div>
+                        <span className="snapshot-label">My Contribution</span>
+                        <p className="snapshot-text">{cs.contribution}</p>
+                      </div>
+                    </div>
+                    <div className="case-inline-diagram">
+                      <ArchitectureDiagram type={cs.diagramType} />
+                    </div>
+                  </>
+                ) : hasDiagramPreview ? (
+                  <div className="case-visual-split">
+                    <div className="case-brief">
+                      <span className="snapshot-label">Engineering Focus</span>
+                      <p className="snapshot-text">{cs.approach}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="case-preview-thumb"
+                      onClick={() => onSelectCaseStudy(cs.id)}
+                    >
+                      <img
+                        src={cs.diagrams![3].src}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="case-preview-label">
+                        Inspect {cs.title} architecture diagrams · 5 artifacts
+                      </span>
+                    </button>
+                  </div>
+                ) : (
+                  <dl className="case-summary-pair">
+                    <div>
+                      <dt>My Role</dt>
+                      <dd>{cs.role}</dd>
+                    </div>
+                    <div>
+                      <dt>Outcome</dt>
+                      <dd>{cs.outcomes[0]}</dd>
+                    </div>
+                  </dl>
                 )}
 
-                {cs.sourceUrl && (
-                  <a
-                    href={cs.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost btn-sm"
+                <ul className="tag-list" aria-label="Technologies used">
+                  {cs.tech.slice(0, isLead ? 6 : 4).map((t) => (
+                    <li key={t} className="tag-item">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="case-card-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => onSelectCaseStudy(cs.id)}
                   >
-                    <Github size={14} aria-hidden="true" />
-                    <span>GitHub</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+                    <BookOpen size={14} aria-hidden="true" />
+                    <span>Read Case Study</span>
+                  </button>
+
+                  {cs.liveUrl && (
+                    <a
+                      href={cs.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <span>{cs.liveLabel || 'Live Product'}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {cs.sourceUrl && (
+                    <a
+                      href={cs.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ghost btn-sm"
+                    >
+                      <Github size={14} aria-hidden="true" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
@@ -236,6 +300,24 @@ export default function CaseStudiesSection({
               </button>
             </div>
 
+            <div className="dossier-mobile-nav">
+              <label htmlFor="mobile-case-select" className="dossier-mobile-label">
+                Case Study
+              </label>
+              <select
+                id="mobile-case-select"
+                className="dossier-mobile-select"
+                value={activeCase.id}
+                onChange={(e) => onSelectCaseStudy(e.target.value)}
+              >
+                {caseStudies.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.num} — {item.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <div className="dossier-body">
               <aside className="dossier-sidebar" aria-label="All case studies">
                 <div className="dossier-sidebar-title">
@@ -258,16 +340,16 @@ export default function CaseStudiesSection({
                 </ul>
               </aside>
 
-              <article className="dossier-article">
+              <article ref={articleRef} className="dossier-article" tabIndex={0}>
                 <header className="dossier-header">
                   <div className="dossier-badges">
                     <span className="status-tag">{activeCase.environment}</span>
                     <span className="tag-item">{activeCase.role}</span>
                     <span className="tag-item">{activeCase.categoryLabel}</span>
                   </div>
-                  <h1 id="dossier-title" className="dossier-title">
+                  <h2 id="dossier-title" className="dossier-title">
                     {activeCase.title}
-                  </h1>
+                  </h2>
                   <p className="dossier-subtitle">{activeCase.subtitle}</p>
 
                   {(activeCase.liveUrl || activeCase.sourceUrl || activeCase.relatedLinks) && (
@@ -314,25 +396,25 @@ export default function CaseStudiesSection({
 
                 <div className="dossier-grid-two">
                   <section className="dossier-block">
-                    <h2>01. Problem</h2>
+                    <h3>01. Problem</h3>
                     <p>{activeCase.problem}</p>
                   </section>
                   <section className="dossier-block">
-                    <h2>02. Context</h2>
+                    <h3>02. Context</h3>
                     <p>{activeCase.context}</p>
                   </section>
                   <section className="dossier-block">
-                    <h2>03. Individual Contribution</h2>
+                    <h3>03. Individual Contribution</h3>
                     <p>{activeCase.contribution}</p>
                   </section>
                   <section className="dossier-block">
-                    <h2>04. Engineering Approach</h2>
+                    <h3>04. Engineering Approach</h3>
                     <p>{activeCase.approach}</p>
                   </section>
                 </div>
 
                 <section className="dossier-block">
-                  <h2>05. Key Technical Decisions</h2>
+                  <h3>05. Key Technical Decisions</h3>
                   <ul className="dossier-list">
                     {activeCase.decisions.map((d) => (
                       <li key={d}>{d}</li>
@@ -342,7 +424,7 @@ export default function CaseStudiesSection({
 
                 <div className="dossier-grid-two">
                   <section className="dossier-block">
-                    <h2>06. Challenges Encountered</h2>
+                    <h3>06. Challenges Encountered</h3>
                     <ul className="dossier-list">
                       {activeCase.challenges.map((c) => (
                         <li key={c}>{c}</li>
@@ -350,7 +432,7 @@ export default function CaseStudiesSection({
                     </ul>
                   </section>
                   <section className="dossier-block">
-                    <h2>07. Outcomes</h2>
+                    <h3>07. Outcomes</h3>
                     <ul className="dossier-list">
                       {activeCase.outcomes.map((o) => (
                         <li key={o}>{o}</li>
@@ -361,14 +443,17 @@ export default function CaseStudiesSection({
 
                 {activeCase.diagrams && activeCase.diagrams.length > 0 && (
                   <section className="dossier-block">
-                    <h2>08. Architecture &amp; Sequence Artifacts</h2>
+                    <h3>08. Architecture &amp; Sequence Artifacts</h3>
                     <div className="dossier-diagrams-grid">
                       {activeCase.diagrams.map((diag) => (
                         <button
                           key={diag.src}
                           type="button"
                           className="dossier-diagram-card"
-                          onClick={() => setZoomedDiagram(diag)}
+                          onClick={(e) => {
+                            lastDiagramTriggerRef.current = e.currentTarget;
+                            setZoomedDiagram(diag);
+                          }}
                         >
                           <img src={diag.src} alt={diag.alt} loading="lazy" />
                           <span className="dossier-diagram-caption">
@@ -382,7 +467,7 @@ export default function CaseStudiesSection({
                 )}
 
                 <section className="dossier-block">
-                  <h2>{activeCase.diagrams ? '09.' : '08.'} Technologies Used</h2>
+                  <h3>{activeCase.diagrams ? '09.' : '08.'} Technologies Used</h3>
                   <ul className="tag-list">
                     {activeCase.tech.map((t) => (
                       <li key={t} className="tag-item">
@@ -402,7 +487,7 @@ export default function CaseStudiesSection({
                 onClick={goPrev}
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                <span>Previous Case Study</span>
+                <span>Previous</span>
               </button>
               <span className="mono-num">
                 {activeIndex + 1} / {caseStudies.length}
@@ -413,7 +498,7 @@ export default function CaseStudiesSection({
                 disabled={activeIndex >= caseStudies.length - 1}
                 onClick={goNext}
               >
-                <span>Next Case Study</span>
+                <span>Next</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </button>
             </footer>

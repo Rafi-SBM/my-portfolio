@@ -61,8 +61,13 @@ const KOE_YUKI_STAGES = [
   { step: '04 · Kokoro TTS', detail: 'Python worker synthesizes natural speech responses in EN, JA, ZH, HI, ES, FR, IT.' },
 ];
 
-export default function ResearchSection() {
-  const [activeId, setActiveId] = useState<ResearchPrototype['id']>('chimera');
+export default function ResearchSection({
+  activeId,
+  onSelectPrototype,
+}: {
+  activeId: ResearchPrototype['id'];
+  onSelectPrototype: (id: ResearchPrototype['id']) => void;
+}) {
   const [chimeraStep, setChimeraStep] = useState<number>(0);
   const [chimeraRunning, setChimeraRunning] = useState(false);
   const [kypNode, setKypNode] = useState<string>('oral');
@@ -70,6 +75,7 @@ export default function ResearchSection() {
   const [phoenixRunning, setPhoenixRunning] = useState(false);
 
   const timersRef = useRef<number[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -80,7 +86,35 @@ export default function ResearchSection() {
     return () => clearTimers();
   }, []);
 
-  const activeProto = researchPrototypes.find((p) => p.id === activeId)!;
+  const activeProto = researchPrototypes.find((p) => p.id === activeId) ?? researchPrototypes[0];
+
+  const selectTab = (id: ResearchPrototype['id']) => {
+    clearTimers();
+    setChimeraRunning(false);
+    setPhoenixRunning(false);
+    onSelectPrototype(id);
+  };
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = researchPrototypes.length;
+    let nextIndex: number | null = null;
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      nextIndex = (index + 1) % count;
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      selectTab(researchPrototypes[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const runChimeraDemo = () => {
     clearTimers();
@@ -124,22 +158,29 @@ export default function ResearchSection() {
         </div>
 
         <div className="research-layout">
-          <div className="research-selector" role="tablist" aria-label="Research prototypes">
-            {researchPrototypes.map((proto) => {
+          <div
+            className="research-selector"
+            role="tablist"
+            aria-label="Research prototypes"
+            aria-orientation="vertical"
+          >
+            {researchPrototypes.map((proto, idx) => {
               const selected = proto.id === activeId;
               return (
                 <button
                   key={proto.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
+                  id={`research-tab-${proto.id}`}
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
+                  aria-controls={`research-panel-${proto.id}`}
                   className={`research-tab-card ${selected ? 'is-active' : ''}`}
-                  onClick={() => {
-                    clearTimers();
-                    setChimeraRunning(false);
-                    setPhoenixRunning(false);
-                    setActiveId(proto.id);
-                  }}
+                  onClick={() => selectTab(proto.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 >
                   <div className="research-tab-top">
                     <span className="mono-num">{proto.num}</span>
@@ -152,7 +193,13 @@ export default function ResearchSection() {
             })}
           </div>
 
-          <div className="research-detail-panel" role="tabpanel" aria-label={activeProto.title}>
+          <div
+            id={`research-panel-${activeProto.id}`}
+            className="research-detail-panel"
+            role="tabpanel"
+            aria-labelledby={`research-tab-${activeProto.id}`}
+            tabIndex={0}
+          >
             <div className="research-detail-head">
               <div>
                 <span className="status-tag">{activeProto.status}</span>
@@ -215,8 +262,18 @@ export default function ResearchSection() {
                     onClick={runChimeraDemo}
                     disabled={chimeraRunning}
                   >
-                    {chimeraStep > 0 ? <RotateCcw size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
-                    <span>{chimeraRunning ? 'Stepping…' : chimeraStep > 0 ? 'Replay Trace' : 'Step Through Trace'}</span>
+                    {chimeraStep > 0 ? (
+                      <RotateCcw size={13} aria-hidden="true" />
+                    ) : (
+                      <Play size={13} aria-hidden="true" />
+                    )}
+                    <span>
+                      {chimeraRunning
+                        ? 'Stepping…'
+                        : chimeraStep > 0
+                        ? 'Replay Trace'
+                        : 'Step Through Trace'}
+                    </span>
                   </button>
                 )}
 
@@ -227,8 +284,18 @@ export default function ResearchSection() {
                     onClick={runPhoenixDemo}
                     disabled={phoenixRunning}
                   >
-                    {phoenixStep > 0 ? <RotateCcw size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
-                    <span>{phoenixRunning ? 'Simulating…' : phoenixStep > 0 ? 'Replay Recovery' : 'Simulate Exception'}</span>
+                    {phoenixStep > 0 ? (
+                      <RotateCcw size={13} aria-hidden="true" />
+                    ) : (
+                      <Play size={13} aria-hidden="true" />
+                    )}
+                    <span>
+                      {phoenixRunning
+                        ? 'Simulating…'
+                        : phoenixStep > 0
+                        ? 'Replay Recovery'
+                        : 'Simulate Exception'}
+                    </span>
                   </button>
                 )}
               </div>
@@ -236,7 +303,7 @@ export default function ResearchSection() {
               <p className="sim-disclaimer">{activeProto.simulationDisclaimer}</p>
 
               {activeId === 'chimera' && (
-                <div className="sim-trace-grid">
+                <div className="sim-trace-grid" aria-live="polite">
                   {CHIMERA_TRACE.map((item, idx) => {
                     const reached = chimeraStep >= idx + 1;
                     return (
@@ -268,7 +335,7 @@ export default function ResearchSection() {
                       </button>
                     ))}
                   </div>
-                  <div className="kyp-quote-card">
+                  <div className="kyp-quote-card" aria-live="polite">
                     <p className="kyp-quote">{KYP_NODES[kypNode].excerpt}</p>
                     <p className="kyp-prov">{KYP_NODES[kypNode].provenance}</p>
                   </div>
@@ -276,7 +343,7 @@ export default function ResearchSection() {
               )}
 
               {activeId === 'phoenix' && (
-                <div className="phoenix-grid">
+                <div className="phoenix-grid" aria-live="polite">
                   {PHOENIX_STAGES.map((st, idx) => {
                     const reached = phoenixStep >= idx + 1;
                     return (

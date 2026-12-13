@@ -97,9 +97,9 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'Bachelor of Ayurvedic Medicine and Surgery (BAMS) students study dense classical Sanskrit texts alongside modern medical curricula, often lacking structured digital tools that connect shloka grammar, clinical concepts, and exam recall.',
     context:
-      'Built in collaboration with Prof. (Dr.) Prasanna Kulkarni (BAMS, MD Ay, MS Data Science), Dr. Jyoti Kulkarni, and Pranjali K to serve First, Second, and Third Professional BAMS students.',
+      'Created under Atharva Ayurtech Healthcare & Panchakarma Center alongside Founder & Chief Academic Author Prof. (Dr.) Prasanna Kulkarni (BAMS, MD Ay, MS Data Science), Dr. Jyoti Kulkarni, and Pranjali K, with Rafi S.B.M credited as co-author.',
     contribution:
-      'Contributed to product architecture, frontend engineering, structured curriculum mapping, and AI-assisted study workflows including Socratic review and active recall tools.',
+      'Contributed individually to frontend web architecture, curriculum-mapped navigation, interactive study workflows, responsive reading typography, and structured Schema.org academic metadata.',
     approach:
       'Organized medical subjects along the NCISM syllabus hierarchy and paired structured chapter notes with word-by-word Sanskrit shloka deconstructions, visual infographics, and interactive recall modes.',
     decisions: [
@@ -219,7 +219,7 @@ export const caseStudies: CaseStudy[] = [
     num: '05',
     title: 'Vaidyam — Zero-to-Launch Shopify Storefront',
     subtitle: 'Full storefront architecture, custom Liquid sections, and launch execution built from scratch.',
-    role: 'Agentic AI & Product Engineer',
+    role: 'Agentic AI Intern',
     organization: 'Kerala Ayurveda Ltd.',
     period: '2026',
     category: 'commerce-content',
@@ -251,7 +251,7 @@ export const caseStudies: CaseStudy[] = [
     num: '06',
     title: 'Shopify PDP Engineering, Content Hub & Clinical Tools',
     subtitle: 'Modular Liquid PDP architecture, 3-app blog ecosystem, referral infrastructure, Yoga sequencer, and Dosha finder.',
-    role: 'Agentic AI & Full-Stack Intern',
+    role: 'Agentic AI Intern',
     organization: 'Kerala Ayurveda Ltd.',
     period: 'January 2026 – October 2026',
     category: 'commerce-content',
@@ -521,7 +521,7 @@ export const leadershipExperiences: ExperienceEntry[] = [
     title: 'Innovation & Outreach Volunteer',
     organization: "Institution's Innovation Council (IIC — MHRD / VVIT)",
     location: 'Guntur, India',
-    period: 'November 2023 – 2026',
+    period: 'November 2023 – April 2026',
     badge: 'MHRD Innovation Cell',
     summary:
       'Supported campus hackathons, startup incubation visits, and design-thinking sprints.',
@@ -535,7 +535,7 @@ export const leadershipExperiences: ExperienceEntry[] = [
     title: 'Foreign Language Club Coordinator',
     organization: 'VVIT Foreign Language Club / UIF',
     location: 'Guntur, India',
-    period: 'October 2023 – 2026',
+    period: 'October 2023 – April 2026',
     badge: 'Multilingual Peer Community',
     summary:
       'Led peer-learning sessions and cultural exchange programs centered on Japanese, Korean, and French.',
@@ -975,7 +975,7 @@ export const certifications: CertificationItem[] = [
   },
   {
     name: 'Responsible & Safe AI Systems',
-    issuer: 'NPTEL & IIIT Hyderabad / IIT Madras',
+    issuer: 'NPTEL',
     year: '2025',
     level: 'NPTEL Certified',
     domain: 'ai-cloud',

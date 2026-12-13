@@ -1,13 +1,36 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Archive, BrainCircuit, Lock, Network } from 'lucide-react';
 import { immortalityLayers, philosophyDistinctions } from '../data';
 
 export default function MissionSection() {
   const [selectedLayerId, setSelectedLayerId] = useState(immortalityLayers[0].id);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
   const activeLayer =
     immortalityLayers.find((l) => l.id === selectedLayerId) ?? immortalityLayers[0];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = immortalityLayers.length;
+    let nextIndex: number | null = null;
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      nextIndex = (index + 1) % count;
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setSelectedLayerId(immortalityLayers[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const renderLayerIcon = (id: string) => {
     switch (id) {
@@ -38,17 +61,29 @@ export default function MissionSection() {
         </div>
 
         <div className="mission-layout">
-          <div className="mission-layers-nav" role="tablist" aria-label="Digital immortality research layers">
-            {immortalityLayers.map((layer) => {
+          <div
+            className="mission-layers-nav"
+            role="tablist"
+            aria-label="Digital immortality research layers"
+            aria-orientation="vertical"
+          >
+            {immortalityLayers.map((layer, idx) => {
               const active = layer.id === selectedLayerId;
               return (
                 <button
                   key={layer.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
+                  id={`mission-tab-${layer.id}`}
+                  tabIndex={active ? 0 : -1}
                   aria-selected={active}
+                  aria-controls={`mission-panel-${layer.id}`}
                   className={`mission-layer-btn ${active ? 'is-active' : ''}`}
                   onClick={() => setSelectedLayerId(layer.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 >
                   <div className="mission-layer-top">
                     <span className="mono-num">{layer.num}</span>
@@ -61,7 +96,13 @@ export default function MissionSection() {
             })}
           </div>
 
-          <div className="mission-detail-card" role="tabpanel" aria-label={activeLayer.title}>
+          <div
+            id={`mission-panel-${activeLayer.id}`}
+            className="mission-detail-card"
+            role="tabpanel"
+            aria-labelledby={`mission-tab-${activeLayer.id}`}
+            tabIndex={0}
+          >
             <div className="mission-detail-head">
               <span className="status-tag">Layer {activeLayer.num}</span>
               <span className="mission-grounded">

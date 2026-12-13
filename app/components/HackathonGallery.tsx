@@ -66,11 +66,33 @@ export default function HackathonGallery({ images, title }: HackathonGalleryProp
             fetchPriority="low"
           />
         </button>
+      </div>
 
-        <div className="gallery-overlay-controls">
-          <span className="gallery-counter">
-            {activeIndex + 1} / {images.length}
-          </span>
+      <div className="gallery-controls-bar">
+        <span className="gallery-counter">
+          {activeIndex + 1} / {images.length}
+        </span>
+        <div className="gallery-step-controls">
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="gallery-arrow-btn"
+                onClick={prev}
+                aria-label={`Previous ${title} photo`}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="gallery-arrow-btn"
+                onClick={next}
+                aria-label={`Next ${title} photo`}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </>
+          )}
           <button
             type="button"
             className="gallery-expand-btn"
@@ -80,27 +102,6 @@ export default function HackathonGallery({ images, title }: HackathonGalleryProp
             <Maximize2 size={14} aria-hidden="true" />
           </button>
         </div>
-
-        {images.length > 1 && (
-          <div className="gallery-step-controls">
-            <button
-              type="button"
-              className="gallery-arrow-btn"
-              onClick={prev}
-              aria-label={`Previous ${title} photo`}
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="gallery-arrow-btn"
-              onClick={next}
-              aria-label={`Next ${title} photo`}
-            >
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        )}
       </div>
 
       {images.length > 1 && (

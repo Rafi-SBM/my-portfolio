@@ -137,12 +137,17 @@ const themeInitScript = `
 (function(){
   try {
     var stored = localStorage.getItem('color-scheme');
-    var meta = document.querySelector('meta[name="color-scheme"]');
+    var colorMeta = document.querySelector('meta[name="color-scheme"]');
+    var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
     if (stored === 'light' || stored === 'dark') {
-      if (meta) meta.setAttribute('content', stored);
+      if (colorMeta) colorMeta.setAttribute('content', stored);
       document.documentElement.dataset.theme = stored;
+      var hex = stored === 'light' ? '#f6f3ec' : '#0d0f12';
+      for (var i = 0; i < themeMetas.length; i++) {
+        themeMetas[i].setAttribute('content', hex);
+      }
     } else {
-      if (meta) meta.setAttribute('content', 'light dark');
+      if (colorMeta) colorMeta.setAttribute('content', 'light dark');
       document.documentElement.removeAttribute('data-theme');
     }
   } catch (e) {}
