@@ -58,7 +58,6 @@ if (missingAssets > 0) {
 
 console.log(`Verified ${assetRefs.size} static /my-portfolio/ asset references and required export files.`);
 
-// Verify hardened static server boundary handling
 const TEST_PORT = 4179;
 const srv = spawn('node', ['tests/serve-static.mjs'], {
   env: { ...process.env, PORT: String(TEST_PORT) },

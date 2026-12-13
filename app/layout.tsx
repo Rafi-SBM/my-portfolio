@@ -1,27 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Manrope, Space_Mono } from 'next/font/google';
 import './globals.css';
 
-const newsreader = Newsreader({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['400'],
-  style: ['normal'],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
   variable: '--font-sans',
-  display: 'swap',
+  display: 'swap'
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const mono = Space_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '700'],
   variable: '--font-mono',
-  display: 'swap',
+  display: 'swap'
 });
 
 const isProd = process.env.NODE_ENV === 'production';
@@ -32,148 +23,123 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f3ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d0f12' },
-  ],
+  themeColor: '#040507'
 };
 
 export const metadata: Metadata = {
-  title: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer & Researcher',
+  title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
   description:
-    'Portfolio of Shaik Balaji Mahammad Rafi, Founding AI Engineer at Jaithraya. Applied AI products, distributed backend architecture, full-stack engineering, and long-term research in digital memory and human permanence.',
+    'Portfolio of Shaik Balaji Mahammad Rafi (Rafi.S.B.M), Founding AI Engineer at Jaithraya, building production AI systems, distributed infrastructure, and exploring digital memory research.',
   keywords: [
-    'Shaik Balaji Mahammad Rafi',
     'Rafi.S.B.M',
-    'S.B.M. Rafi',
+    'rafi.s.b.m',
+    'rafisbm',
+    'sbmrafi',
+    'sbm rafi',
+    'SBM Rafi',
     'Rafi SBM',
+    'Rafi-SBM',
+    'Shaik Balaji Mahammad Rafi',
     'Founding AI Engineer',
     'Jaithraya',
-    'Kerala Ayurveda Ltd',
-    'IIT Ropar',
+    'PraKul',
+    'AI Engineer',
     'Agentic AI',
-    'GraphRAG',
+    'Multi-Agent Systems',
     'Distributed Systems',
-    'Digital Immortality',
-    'Human Memory Preservation',
-    'Google Cloud Agentic AI Finalist',
-    'VVIT Computer Science',
+    'LangGraph',
+    'GraphRAG',
+    'Full Stack Developer',
+    'Systems Architect',
+    'IIT Ropar',
+    'Kerala Ayurveda',
+    'Google Agentic AI Finalist',
+    'Google Cloud Agentic AI Grand Finalist'
   ],
   authors: [{ name: 'Shaik Balaji Mahammad Rafi', url: 'https://github.com/Rafi-SBM' }],
   creator: 'Shaik Balaji Mahammad Rafi',
   metadataBase: new URL('https://rafi-sbm.github.io'),
   alternates: {
-    canonical: SITE_URL,
+    canonical: SITE_URL
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    title: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer & Researcher',
+    title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
     description:
-      'Founding AI Engineer at Jaithraya building applied AI systems and full-stack products, with long-term research ambitions in human memory preservation.',
-    siteName: 'Shaik Balaji Mahammad Rafi',
+      'Founding AI Engineer at Jaithraya. Applied AI, distributed systems, product engineering, and long-term digital memory research.',
+    siteName: 'Rafi Editions ’26',
     images: [
       {
         url: `${basePath}/media/og-cover.png`,
         width: 1200,
         height: 630,
-        alt: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer & Researcher',
-      },
-    ],
+        alt: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer & Researcher',
+    title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
     description:
-      'Founding AI Engineer at Jaithraya. Applied AI, distributed systems, and long-term digital memory research.',
-    images: [`${basePath}/media/og-cover.png`],
+      'Founding AI Engineer at Jaithraya, building AI products and exploring digital memory research.',
+    images: [`${basePath}/media/og-cover.png`]
   },
   robots: {
     index: true,
-    follow: true,
+    follow: true
   },
   icons: {
     icon: `${basePath}/favicon.svg`,
     shortcut: `${basePath}/favicon.svg`,
-    apple: `${basePath}/favicon.svg`,
-  },
+    apple: `${basePath}/favicon.svg`
+  }
 };
 
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Shaik Balaji Mahammad Rafi',
-  alternateName: ['Rafi.S.B.M', 'S.B.M. Rafi', 'Rafi SBM'],
+  alternateName: 'Rafi.S.B.M',
   url: SITE_URL,
   image: `https://rafi-sbm.github.io${basePath}/media/profile-rafi.webp`,
   jobTitle: 'Founding AI Engineer',
   worksFor: {
     '@type': 'Organization',
     name: 'Jaithraya',
-    url: 'https://www.jaithraya.com/',
+    url: 'https://www.jaithraya.com/'
   },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
-    name: 'Vasireddy Venkatadri Institute of Technology (VVIT)',
+    name: 'Vasireddy Venkatadri Institute of Technology (VVIT)'
   },
-  sameAs: [
-    'https://github.com/Rafi-SBM',
-    'https://www.linkedin.com/in/rafi-s-b-m/',
-  ],
+  sameAs: ['https://github.com/Rafi-SBM', 'https://www.linkedin.com/in/rafi-s-b-m/'],
   knowsAbout: [
     'Artificial Intelligence',
     'Agentic AI',
     'Distributed Systems',
-    'Software Architecture',
     'GraphRAG',
-    'Full-Stack Product Engineering',
-    'Human Memory Archives',
-    'Japanese Language',
-  ],
+    'Software Architecture',
+    'Digital Memory Research',
+    'Japanese Language'
+  ]
 };
 
-const themeInitScript = `
-(function(){
-  try {
-    var stored = localStorage.getItem('color-scheme');
-    var colorMeta = document.querySelector('meta[name="color-scheme"]');
-    var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-    if (stored === 'light' || stored === 'dark') {
-      if (colorMeta) colorMeta.setAttribute('content', stored);
-      document.documentElement.dataset.theme = stored;
-      var hex = stored === 'light' ? '#f6f3ec' : '#0d0f12';
-      for (var i = 0; i < themeMetas.length; i++) {
-        themeMetas[i].setAttribute('content', hex);
-      }
-    } else {
-      if (colorMeta) colorMeta.setAttribute('content', 'light dark');
-      document.documentElement.removeAttribute('data-theme');
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({
-  children,
+  children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className="dark">
       <head>
-        <meta name="color-scheme" content="light dark" />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body className={`${manrope.variable} ${mono.variable}`}>{children}</body>
     </html>
   );
 }
