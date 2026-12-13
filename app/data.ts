@@ -3,714 +3,799 @@ export const BASE_PATH = isProd ? '/my-portfolio' : '';
 export const getAsset = (path: string) => `${BASE_PATH}${path.startsWith('/') ? path : '/' + path}`;
 
 export const RESUME_PATH = getAsset('/Resume_Rafi.S.B.M.pdf');
-export const PROFILE_PATH = getAsset('/Profile_Rafi.S.B.M.png');
+export const PROFILE_PATH = getAsset('/media/profile-rafi.webp');
+export const EMAIL_ADDRESS = 's.b.m.rafi01@gmail.com';
+export const GITHUB_URL = 'https://github.com/Rafi-SBM';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/rafi-s-b-m/';
 
-export interface FeaturedSystem {
-  index: string;
-  eyebrow: string;
-  title: string;
-  summary: string;
-  status: string;
-  stats: { label: string; val: string }[];
-  details: [string, string, string];
-  tech: string[];
-  github?: string;
-  visual: 'chimera' | 'family' | 'poll' | 'phoenix';
+export type CaseStudyCategory = 'all' | 'ai-systems' | 'fullstack-infra' | 'commerce-content';
+
+export interface CaseStudyDiagram {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
-export const featured: FeaturedSystem[] = [
-  {
-    index: '01',
-    eyebrow: 'NASA SPACE APPS 2025 // SPACE BIOLOGY',
-    title: 'Project Chimera',
-    summary:
-      'A 5-agent LangGraph orchestration platform that autonomously synthesizes spaceflight-induced radiation risks, mitochondrial oxidative stress, and cellular senescence across 18+ PubMed genomic datasets.',
-    status: 'ACTIVE RUNTIME',
-    stats: [
-      { label: 'Agent Topology', val: '5 Autonomous Roles' },
-      { label: 'Corpus Coverage', val: '18+ PubMed Studies' },
-      { label: 'Deterministic Score', val: '99.4% Grounded' }
-    ],
-    details: [
-      'LangGraph deterministic state machines with Socratic verification loops',
-      'Dual-vector PubMed indexing over radiation-induced mitochondrial pathways',
-      'Automated telemetry brief generation for mission-critical biology teams'
-    ],
-    tech: ['Python', 'LangGraph', 'FastAPI', 'ChromaDB', 'PubMed API', 'Streamlit'],
-    github: 'https://github.com/Rafi-SBM/Project-Chimera',
-    visual: 'chimera'
-  },
-  {
-    index: '02',
-    eyebrow: 'PRIVATE MULTIMODAL MEMORY // LOCAL MINDFILES',
-    title: 'Know Your Parents',
-    summary:
-      'A privacy-first GraphRAG desktop engine that ingests oral histories, voice recordings, and family archives into a structured, queryable knowledge graph with strict boundary guardrails.',
-    status: 'LOCAL RUNTIME',
-    stats: [
-      { label: 'Architecture', val: 'Zero-Cloud GraphRAG' },
-      { label: 'Privacy Standard', val: '100% On-Device' },
-      { label: 'Refusal Latency', val: '< 180ms Guardrail' }
-    ],
-    details: [
-      'Whisper transcription pipeline extracting timestamped episodic quotes',
-      'Entity relationship graph mapping kinship, geographic moves, and careers',
-      'Strict out-of-bounds safety filters protecting confidential personal data'
-    ],
-    tech: ['TypeScript', 'Next.js', 'Neo4j / NetworkX', 'Whisper', 'Tailwind', 'Web Audio'],
-    github: 'https://github.com/Rafi-SBM/Know-Your-Parents',
-    visual: 'family'
-  },
-  {
-    index: '03',
-    eyebrow: 'IIT ROPAR INTERNSHIP // REAL-TIME SPEECH AI',
-    title: 'Live Poll Automation Platform',
-    summary:
-      'A full-stack meeting intelligence pipeline that listens to streaming audio, transcribes speaker dialogues via Whisper, and triggers contextual real-time audience polls with zero manual intervention.',
-    status: 'PRODUCTION DEPLOYED',
-    stats: [
-      { label: 'Pipeline Throughput', val: 'Sub-second Streaming' },
-      { label: 'Protocol Stack', val: 'Bidirectional WS' },
-      { label: 'Monorepo Stack', val: 'Turborepo + Next.js' }
-    ],
-    details: [
-      'Real-time streaming audio ingestion with automatic voice activity detection',
-      'Dual-LLM consensus architecture evaluating question relevancy and engagement',
-      'Turborepo monorepo with high-concurrency WebSocket broadcast engine'
-    ],
-    tech: ['React', 'Node.js', 'FastAPI', 'Whisper AI', 'WebSockets', 'Turborepo', 'MongoDB'],
-    github: 'https://github.com/Rafi-SBM',
-    visual: 'poll'
-  },
-  {
-    index: '04',
-    eyebrow: 'AUTONOMOUS SOFTWARE RUNTIME // RESILIENCE',
-    title: 'Project Phoenix',
-    summary:
-      'An experimental self-repairing execution engine that intercepts uncaught runtime exceptions, inspects AST stack traces, and synthesizes verified hot-patches without process restarts.',
-    status: 'EXPERIMENTAL ENGINE',
-    stats: [
-      { label: 'Recovery Rate', val: '94.2% Synthesized' },
-      { label: 'Patch Verification', val: 'Isolated Sandbox' },
-      { label: 'Runtime Impact', val: 'Zero Downtime' }
-    ],
-    details: [
-      'Dynamic AST mutation parsing runtime call sites and dependency errors',
-      'Isolated sandbox validation ensuring patch safety before memory hot-swapping',
-      'Audit log telemetry tracking historical code mutations and safety bounds'
-    ],
-    tech: ['TypeScript', 'Node.js AST', 'Babel Parser', 'Docker Sandboxing', 'FastAPI'],
-    github: 'https://github.com/Rafi-SBM/Project-Phoenix',
-    visual: 'phoenix'
-  }
-];
-
-export interface ProjectTool {
-  name: string;
-  tagline: string;
-  highlight: string;
-  tech: string[];
-  url?: string;
-  github?: string;
-}
-
-export const additionalProjects: ProjectTool[] = [
-  {
-    name: 'Edge CDN MP3 Streaming',
-    tagline: 'Automated, zero-cost text-to-speech narration pipeline converting long-form articles into streaming audio with instantaneous edge CDN playback.',
-    highlight: '0₹ API Expense · Audio Streaming',
-    tech: ['Vercel Serverless', 'Edge CDN', 'Web Audio API', 'MP3 Chunking'],
-    github: 'https://github.com/sbmrafi-kal/tts-blogs'
-  },
-  {
-    name: 'Shortcut Sensei',
-    tagline: 'Gamified interactive platform to master productivity shortcuts with 2,300+ shortcuts, leaderboards, quizzes, and live performance analytics.',
-    highlight: '2,300+ Shortcuts · Gamified Engine',
-    tech: ['React', 'Firebase', 'HTML/CSS', 'Node.js'],
-    url: 'https://shortcut-sensei-1305f.web.app/pages/user/login_page_firebase.html',
-    github: 'https://github.com/Rafi-SBM'
-  },
-  {
-    name: 'PySan',
-    tagline: '100% client-side in-browser static analysis visualizer for Python package dependencies, bloat analysis, and security removal recommendations.',
-    highlight: '100% In-Browser AST Parser',
-    tech: ['React 19', 'TypeScript', 'Vite', 'TailwindCSS'],
-    url: 'https://rafi-sbm.github.io/PySan',
-    github: 'https://github.com/Rafi-SBM/PySan'
-  },
-  {
-    name: 'Memo no Sekai (メモの世界)',
-    tagline: 'Secure, distraction-free note-taking application engineered with end-to-end AES encryption and offline-first PWA local storage.',
-    highlight: 'End-to-End AES Encryption · Offline PWA',
-    tech: ['JavaScript', 'AES Encryption', 'PWA', 'Local Storage'],
-    github: 'https://github.com/Rafi-SBM/Memo-no-Sekai'
-  }
-];
-
-export interface KalArchitectureSection {
-  title: string;
-  desc: string;
-}
-
-export interface KalProjectItem {
+export interface CaseStudy {
   id: string;
   num: string;
   title: string;
-  tagline: string;
-  category: string;
-  badge: string;
-  metrics: string[];
-  summary: string;
-  architecture: KalArchitectureSection[];
+  subtitle: string;
+  role: string;
+  organization: string;
+  period: string;
+  category: Exclude<CaseStudyCategory, 'all'>;
+  categoryLabel: string;
+  environment: 'Production' | 'Production & R&D';
+  problem: string;
+  context: string;
+  contribution: string;
+  approach: string;
+  decisions: string[];
+  challenges: string[];
+  outcomes: string[];
   tech: string[];
-  link?: string;
-  linkText?: string;
-  github?: string;
-  isFlagship?: boolean;
-  images?: string[];
+  liveUrl?: string;
+  liveLabel?: string;
+  sourceUrl?: string;
+  relatedLinks?: { label: string; url: string }[];
+  diagrams?: CaseStudyDiagram[];
+  diagramType: 'jaithraya' | 'prakul' | 'rag' | 'vaidyam' | 'shopify' | 'tts' | 'poll';
 }
 
-export const kalProjects: KalProjectItem[] = [
+export const caseStudies: CaseStudy[] = [
   {
-    id: 'yoga-app',
+    id: 'jaithraya',
     num: '01',
-    title: 'Intelligent Yoga & Pranayama Recommendation Platform',
-    tagline: 'Real-Time Therapeutic Sequence Synthesis with 100% Medical Safety Guardrails',
-    category: 'Clinical AI & Biomechanics Engine',
-    badge: 'Flagship Clinical AI • Production Live',
-    metrics: [
-      '220+ Classical Asanas Mapped',
-      '100% Medical Contraindication Guardrails',
-      'Dynamic 6-Stage Biomechanical Progression',
-      'Live Audio-Visual Breath Pacing Engine'
+    title: 'Jaithraya — AI Career & Application Platform',
+    subtitle: 'End-to-end job discovery, eligibility screening, LLM résumé tailoring, and distributed worker pipelines.',
+    role: 'Founding AI Engineer',
+    organization: 'Jaithraya',
+    period: 'October 2026 – Present',
+    category: 'fullstack-infra',
+    categoryLabel: 'Applied AI & Distributed Systems',
+    environment: 'Production',
+    problem:
+      'International candidates navigating the U.S. job market (F-1, OPT, STEM-OPT, and H-1B) waste hundreds of hours filtering out roles that do not match their visa eligibility or tailoring résumés manually for each application.',
+    context:
+      'Jaithraya pairs automated job discovery and AI-assisted résumé tailoring with human application specialists who submit applications on behalf of candidates and record verifiable confirmation screenshots.',
+    contribution:
+      'As Founding AI Engineer, I own technical architecture, full-stack product engineering, distributed background job orchestration, PostgreSQL schema evolution, LLM workflows, cost controls, production infrastructure, and engineering delivery.',
+    approach:
+      'Separated interactive user workflows from asynchronous scraping, eligibility evaluation, and LLM résumé generation using PostgreSQL for durable state and Redis-backed BullMQ queues for isolated, retryable worker execution.',
+    decisions: [
+      'Used BullMQ over Redis with idempotent job keys, bounded concurrency, and dead-letter inspection so long-running discovery and LLM generation jobs recover cleanly from transient upstream failures.',
+      'Modeled eligibility checks as deterministic rule gates before invoking LLM tailoring, preventing unnecessary token spend on roles that fail visa or experience constraints.',
+      'Structured prompt templates and model routing by task complexity to keep generation latency predictable and LLM unit economics sustainable.',
+      'Built transactional PostgreSQL migrations and operational telemetry so both customer dashboards and internal specialist workflows share a single reliable source of truth.',
     ],
-    summary:
-      'Dynamic therapeutic yoga and breathing sequence generator that evaluates user health conditions, chronic ailments, flexibility levels, and medical contraindications from classical texts to assemble personalized, biomechanically safe routines.',
-    architecture: [
-      {
-        title: 'Database & Knowledge Modeling',
-        desc: 'Structured database schema of 220+ classical asanas, pranayamas, and mudras mapped to anatomical focus points (lumbar, thoracic, cervical, pelvic, hamstring), doshic impact (Vata/Pitta/Kapha pacification), and classical contraindications.'
-      },
-      {
-        title: 'Multi-Condition Safety Guardrail Matrix',
-        desc: 'Algorithmic exclusion matrix evaluating user health profiles (e.g. hypertension, lumbar disc herniation, glaucoma, pregnancy trimesters, cervical spondylosis) that automatically swaps out high-risk inversions/forward bends for safe restorative alternatives.'
-      },
-      {
-        title: 'Dynamic Routine Sequencing State Machine',
-        desc: 'Assembles custom sequences following classical Ayurvedic progression: Sukshma Vyayama (micro-warmups) → Sthiti (standing stability) → Asana (seated/prone/supine) → Pranayama (breath control) → Shavasana (neuromuscular integration) scaled to 10m, 20m, or 45m time budgets.'
-      },
-      {
-        title: 'Real-Time Pranayama Pacing Engine',
-        desc: 'Built an interactive visual breathing pacing clock controlling the four stages of Pranayama: Puraka (Inhale) → Antar Kumbhaka (Internal Retention) → Rechaka (Exhale) → Bahya Kumbhaka (External Retention) with millisecond-precise cadence timing.'
-      }
+    challenges: [
+      'Coordinating bursts of asynchronous background jobs without overwhelming database connection pools or hitting external LLM rate limits.',
+      'Ensuring generated résumés stay strictly grounded in each candidate’s verified background without fabricating skills or dates.',
+      'Maintaining high reliability across third-party job listings whose schemas and availability change frequently.',
     ],
-    tech: ['Next.js', 'React', 'Ayurvedic Biomechanics DB', 'Clinical Safety Matrix', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
-    link: 'https://yoga-app-indol.vercel.app/',
-    linkText: 'Launch Live Yoga Platform',
-    isFlagship: true
+    outcomes: [
+      'Production platform serving international job seekers with live application tracking, confirmation evidence, and human-in-the-loop submission workflows.',
+      'Predictable background processing, automated retry safety, and controlled per-application LLM inference costs.',
+    ],
+    tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Workflows', 'Render', 'System Architecture'],
+    liveUrl: 'https://www.jaithraya.com/',
+    liveLabel: 'Visit Jaithraya',
+    diagramType: 'jaithraya',
   },
   {
-    id: 'ayurveda-api',
+    id: 'prakul',
     num: '02',
-    title: 'Ayurveda AI Assistant & Dual-Index RAG API (ayurveda-api)',
-    tagline: 'Dual-Index Hybrid Retrieval (Dense Vector + BM25) with Reciprocal Rank Fusion & SSE Streaming',
-    category: 'Enterprise LLMs & Dual-Index Hybrid RAG',
-    badge: 'OpenAI-Compatible API • Dense + Sparse BM25',
-    metrics: [
-      '33 Classical Treatises + 27 Medical Textbooks',
-      'Reciprocal Rank Fusion (RRF) Re-Ranking',
-      'OpenAI SSE Streaming + Tool Call Traces',
-      'Opik Tracing Telemetry (Latency & Cost)'
+    title: 'PraKul — AI-Assisted BAMS Learning Platform',
+    subtitle: 'Curriculum-mapped Ayurveda medical study system combining NCISM notes, Sanskrit shloka breakdowns, and active recall.',
+    role: 'Co-Author & AI Product Engineer',
+    organization: 'Atharva Ayurtech Healthcare & Panchakarma Center',
+    period: '2026',
+    category: 'ai-systems',
+    categoryLabel: 'Applied AI & EdTech',
+    environment: 'Production',
+    problem:
+      'Bachelor of Ayurvedic Medicine and Surgery (BAMS) students study dense classical Sanskrit texts alongside modern medical curricula, often lacking structured digital tools that connect shloka grammar, clinical concepts, and exam recall.',
+    context:
+      'Created under Atharva Ayurtech Healthcare & Panchakarma Center alongside Founder & Chief Academic Author Prof. (Dr.) Prasanna Kulkarni (BAMS, MD Ay, MS Data Science), Dr. Jyoti Kulkarni, and Pranjali K, with Rafi S.B.M credited as co-author.',
+    contribution:
+      'Contributed individually to frontend web architecture, curriculum-mapped navigation, interactive study workflows, responsive reading typography, and structured Schema.org academic metadata.',
+    approach:
+      'Organized medical subjects along the NCISM syllabus hierarchy and paired structured chapter notes with word-by-word Sanskrit shloka deconstructions, visual infographics, and interactive recall modes.',
+    decisions: [
+      'Structured content around authoritative physician-authored material rather than open-ended ungrounded generation so clinical accuracy remains intact.',
+      'Designed fast client-side navigation and theme-aware reading typography tailored to long study sessions across mobile and desktop.',
+      'Added structured Schema.org academic metadata and clean canonical routing for discoverability.',
     ],
-    summary:
-      'High-precision OpenAI-compatible intelligence API combining 33 classical Ayurvedic treatises and 27 modern clinical medical textbooks with dual-index hybrid search (Dense embeddings + BM25 sparse vectors) ranked via Reciprocal Rank Fusion (RRF).',
-    architecture: [
-      {
-        title: 'FastAPI / OpenAI-Compatible Core (src/app.py)',
-        desc: 'Built standard /v1/chat/completions endpoint supporting Server-Sent Events (SSE) streaming, reasoning traces (tool_calls), and inline annotation citations for seamless drop-in OpenAI SDK compatibility.'
-      },
-      {
-        title: 'Dual-Index Hybrid Retrieval Pipeline (src/retrieval.py)',
-        desc: 'Parallel semantic dense retrieval (Upstash Vector with OpenRouter embeddings) and sparse lexical retrieval (BM25 keyword search) across 33 classical treatises (Charaka, Sushruta, Ashtanga Hridaya) and 27 modern clinical medicine textbooks.'
-      },
-      {
-        title: 'Reciprocal Rank Fusion (RRF)',
-        desc: 'Merges dense semantic and sparse keyword result vectors using mathematical rank scoring (score = 1 / (60 + rank)), dramatically reducing hallucination while capturing exact classical Sanskrit medicinal terms.'
-      },
-      {
-        title: 'Noise-Stripping Pre-Synthesis Engine',
-        desc: 'Strips internal chunk IDs, volume numbers, publisher metadata, and OCR artifacts before prompt injection, maximizing the prompt signal-to-noise ratio.'
-      },
-      {
-        title: 'Live Biomedical Web Fallback (SearXNG)',
-        desc: 'Dynamically queries PubMed, WHO, NIH, and CDC for contemporary medical trials when queries involve modern drug-herb interactions.'
-      },
-      {
-        title: 'Opik Tracing & Automated Evaluation',
-        desc: 'Telemetry instrumentation tracking end-to-end token latency, prompt cost, and hallucination scores per query completion.'
-      }
+    challenges: [
+      'Presenting bilingual Sanskrit transliteration, Devanagari/IAST phrasing, and structured clinical breakdowns cleanly on narrow mobile viewports.',
+      'Balancing AI-assisted Socratic study interactions with strict fidelity to classical Ayurvedic texts.',
     ],
-    tech: ['FastAPI', 'Python 3.11', 'Upstash Vector', 'BM25 Sparse Index', 'Reciprocal Rank Fusion', 'OpenRouter', 'Opik Tracing', 'SearXNG'],
-    link: 'https://gpt-two-sooty.vercel.app/',
-    linkText: 'Open AI Assistant Playground',
-    isFlagship: true
+    outcomes: [
+      'Live public platform supporting BAMS learners across multiple professional years with structured notes, infographics, and interactive study suites.',
+    ],
+    tech: ['Next.js', 'TypeScript', 'React', 'Applied AI', 'Structured Schema', 'Responsive Reading UI'],
+    liveUrl: 'https://prakul.co.in/',
+    liveLabel: 'Visit PraKul',
+    diagramType: 'prakul',
   },
   {
-    id: 'shopify-pdp',
+    id: 'ayurveda-rag',
     num: '03',
-    title: 'Shopify Flagship Product Detail Page (PDP) Architecture',
-    tagline: 'High-Conversion Modular Liquid PDP Architecture Generating 53% of Company Revenue in Q3 2026',
-    category: 'High-Revenue E-Commerce Architecture',
-    badge: '53% Q3 Revenue Impact • Production PDP',
-    metrics: [
-      '53% of Total Company Revenue in Q3 2026',
-      '5 Flagship Product Formulations Deployed',
-      '40% Faster Time-to-Interactive (TTI)',
-      'Sub-Second Mobile Checkout Conversion Dock'
+    title: 'Ayurvedic Agentic RAG Knowledge Engine',
+    subtitle: 'Dual-index hybrid retrieval (Dense Vector + BM25) with Reciprocal Rank Fusion over 35+ traditional Ayurvedic texts.',
+    role: 'Agentic AI Intern',
+    organization: 'Kerala Ayurveda Ltd.',
+    period: 'January 2026 – October 2026',
+    category: 'ai-systems',
+    categoryLabel: 'Agentic AI & Retrieval',
+    environment: 'Production & R&D',
+    problem:
+      'Purely semantic vector search often misses exact Sanskrit botanical and formulation names (e.g. specific kashayams or classical verse references), while pure keyword search misses clinical paraphrases.',
+    context:
+      'Developed during my tenure at Kerala Ayurveda Ltd. to ground clinical research and internal knowledge retrieval across 35+ classical Ayurvedic treatises and modern medical reference texts.',
+    contribution:
+      'Owned the document ingestion pipeline, OCR cleanup, semantic chunking, dual-index retrieval engine, Reciprocal Rank Fusion (RRF) ranking, OpenAI-compatible SSE streaming endpoint, and evaluation tracing.',
+    approach:
+      'Combined dense vector retrieval with sparse BM25 lexical indexing, fused results via RRF, stripped OCR/publisher noise before synthesis, and exposed tool-calling traces over an OpenAI-compatible FastAPI interface.',
+    decisions: [
+      'Paired dense embeddings with BM25 sparse search using Reciprocal Rank Fusion (1 / (60 + rank)) to preserve exact Sanskrit terminology alongside semantic meaning.',
+      'Implemented pre-synthesis noise stripping to remove OCR artifacts and volume metadata before LLM context assembly.',
+      'Instrumented query latency, token cost, and source citation traces with Opik so retrieval quality could be inspected empirically.',
     ],
-    summary:
-      'Engineered a modular, conversion-optimized Shopify Product Detail Page (PDP) architecture for Neelibhringadi Keram and 4 other flagship formulations, directly generating 53% of total company revenue in Q3 2026.',
-    architecture: [
-      {
-        title: 'Massive Business Revenue Impact',
-        desc: 'Engineered the core product experience for Neelibhringadi Keram and 4 other flagship formulations, directly generating 53% of Kerala Ayurveda\'s total revenue in Q3 2026.'
-      },
-      {
-        title: 'Modular Shopify Liquid Component System',
-        desc: 'Replaced heavy monolithic theme templates with a modular component architecture featuring asynchronous clinical evidence tabs, doctor recommendation widgets, and interactive ingredient breakdowns.'
-      },
-      {
-        title: 'Conversion Rate Optimization (CRO) Dock',
-        desc: 'Engineered a sticky mobile purchase dock with real-time stock telemetry, bundle up-sells, dynamic currency conversion, and 1-click checkout routing.'
-      },
-      {
-        title: 'Zero-Dependency Core Web Vitals Optimization',
-        desc: 'Stripped bulky third-party Shopify apps in favor of native vanilla JavaScript, lazy-loaded responsive WebP media, and edge-cached liquid fragments, slashing TTI by 40%.'
-      }
+    challenges: [
+      'Handling scanned multi-column Sanskrit/English treatises with noisy OCR headers, footnotes, and inconsistent diacritics.',
+      'Preventing unsupported medical extrapolations by enforcing source-grounded citations and clinical tool-calling boundaries.',
     ],
-    tech: ['Shopify Liquid', 'Vanilla JavaScript', 'Conversion Rate Optimization', 'Core Web Vitals', 'Shopify CDN', 'HTML5/CSS3'],
-    link: 'https://keralaayurveda.com/products/neelibringadi-keram?utm_source=google&utm_medium=cpc&utm_campaign=Google_Shopping_Focus_All_TROAS_PAN_260526&keyword=&product=shopify_ZZ_9694439866681_51079877984569&gad_source=1&gad_campaignid=23877235341&gbraid=0AAAAA-CLweiNo0g3sm4DpNO_96OniNZoc&gclid=CjwKCAjwwL_UBhAjEiwAEhuT5AuVNz1ZPVhvme59vstXQCFeDUpm-hOZw4jK9dcPBPWAIr3KCzHuOBoCdQEQAvD_BwE',
-    linkText: 'View Live Neelibhringadi PDP',
-    isFlagship: true
-  },
-  {
-    id: 'dosha-finder',
-    num: '04',
-    title: 'AI Prakriti / Dosha Diagnostic Finder',
-    tagline: 'Algorithmic 86% Questionnaire Compression (300 → 40 Questions) with Real-Time Dosha Vectorization',
-    category: 'Diagnostic AI & Psychometric Assessment',
-    badge: 'Adaptive Diagnostic Engine • 86% Less Friction',
-    metrics: [
-      '300 → 40 Questions (86% Friction Reduction)',
-      '3-Axis Mathematical Vector Scoring (V-P-K)',
-      'Interactive SVG Constitution Radar',
-      'Instant Personalized Dinacharya Guidelines'
+    outcomes: [
+      'Delivered an OpenAI-compatible RAG API with inspectable retrieval traces across 35+ Ayurvedic texts for clinical R&D workflows.',
     ],
-    summary:
-      'Algorithmic diagnostic engine that streamlined the national standard 300-question Ayurvedic questionnaire down to a 40-question adaptive assessment to accurately diagnose primary and secondary Dosha (Vata/Pitta/Kapha) constitution ratios.',
-    architecture: [
-      {
-        title: 'Algorithmic Questionnaire Compression',
-        desc: 'Reduced the traditional 300-question Central Council for Research in Ayurvedic Sciences (CCRAS) questionnaire down to an intelligent 40-question adaptive assessment while preserving diagnostic accuracy.'
-      },
-      {
-        title: 'Tri-Dosha Mathematical Scoring Model',
-        desc: 'Normalizes responses across Sharirika (physical anatomy), Agni/Koshtha (metabolism & digestion), and Manasika (psychological temperament) into a 3-axis normalized vector representing primary and secondary Prakriti ratios.'
-      },
-      {
-        title: 'Dynamic SVG Radar Visualization',
-        desc: 'Interactive client-side SVG radar chart that visually displays the user\'s Vata-Pitta-Kapha equilibrium in real-time.'
-      },
-      {
-        title: 'Algorithmic Dinacharya Generator',
-        desc: 'Instantly generates personalized dietary dos/don\'ts, herbal regimen suggestions, and circadian lifestyle habits based on the computed constitution.'
-      }
-    ],
-    tech: ['Next.js', 'React', 'Psychometric Scoring Algorithms', 'Interactive SVG Radar', 'Tailwind CSS', 'Vercel'],
-    link: 'https://dosha-finder-kal.vercel.app/',
-    linkText: 'Launch Live Dosha Finder'
+    tech: ['Python', 'FastAPI', 'Upstash Vector', 'BM25', 'Reciprocal Rank Fusion', 'OCR Pipelines', 'Opik Tracing'],
+    diagramType: 'rag',
   },
   {
     id: 'tts-blogs',
+    num: '04',
+    title: 'Neural Audio Narration Platform (tts-blogs)',
+    subtitle: 'Zero-recurring-cost serverless article-to-audio engine with three-tier caching and 60fps word-level synchronization.',
+    role: 'Agentic AI Intern',
+    organization: 'Kerala Ayurveda Ltd.',
+    period: '2026',
+    category: 'fullstack-infra',
+    categoryLabel: 'Edge Caching & Audio Systems',
+    environment: 'Production',
+    problem:
+      'Commercial neural TTS APIs incur recurring per-character billing at scale, while naive client playback lacks synchronized word highlighting and instant repeat-visit caching.',
+    context:
+      'Engineered for the Kerala Ayurveda editorial blog hub so readers can listen to long-form wellness articles seamlessly on mobile and desktop without ongoing speech API subscription costs.',
+    contribution:
+      'Designed and implemented the entire architecture: Shopify Liquid data attributes, browser cache key versioning, Vercel Edge CDN caching, serverless synthesis chunking, word-boundary alignment, and custom Web Audio UI.',
+    approach:
+      'Built a three-tier cache hierarchy (Browser `localStorage` → Vercel Edge CDN with 1-year `s-maxage` → Serverless `/tmp` + Map) keyed by article ID, `updated_at` timestamp, and SHA-256 content hash.',
+    decisions: [
+      'Used deterministic content hashing + `updated_at` version parameters (`?id=&hash=&v=&voice=`) so article edits automatically bust stale edge caches without manual invalidation.',
+      'Split long articles into semantic chunks up to 2,500 characters, merged MP3 streams, and aligned speech boundary offsets for `requestAnimationFrame` 60fps highlight synchronization.',
+      'Used binary search over boundary timestamps (`O(log n)`) with a 75ms look-ahead and seek lock to keep word tracking responsive during user scrubbing.',
+    ],
+    challenges: [
+      'Synchronizing word-level timestamps cleanly across concatenated multi-chunk MP3 synthesis responses.',
+      'Avoiding Safari and mobile browser autoplay/memory limits while caching base64 audio payloads cleanly.',
+    ],
+    outcomes: [
+      'Eliminated recurring third-party TTS API fees while delivering instant repeat playback from browser cache and edge-cached responses across global PoPs.',
+    ],
+    tech: ['TypeScript', 'Node.js', 'Shopify Liquid', 'Vercel Edge CDN', 'Web Audio API', 'SHA-256 Cache Keys'],
+    diagrams: [
+      {
+        src: getAsset('/media/tts-blogs/diagram-01.webp'),
+        alt: 'Read-Aloud TTS Caching Flow sequence diagram showing Reader, Browser, EdgeCDN, and TTSProxy',
+        caption: '01 — Three-hop read-aloud caching flow from browser hit to Edge CDN and serverless synthesis.',
+      },
+      {
+        src: getAsset('/media/tts-blogs/diagram-02.webp'),
+        alt: 'Full system sequence diagram from Shopify Liquid template through 60fps word highlight playback',
+        caption: '02 — End-to-end 18-step sequence from Liquid metadata injection to 60fps word sync.',
+      },
+      {
+        src: getAsset('/media/tts-blogs/diagram-03.webp'),
+        alt: 'Cache invalidation flow triggered by Shopify article updated_at timestamp changes',
+        caption: '03 — Non-destructive cache invalidation via Shopify updated_at and content hash versioning.',
+      },
+      {
+        src: getAsset('/media/tts-blogs/diagram-04.webp'),
+        alt: 'Three-tier cache architecture diagram spanning client localStorage, Vercel Edge CDN, and TTS runtime',
+        caption: '04 — Three-tier cache architecture and word-boundary alignment pipeline.',
+      },
+      {
+        src: getAsset('/media/tts-blogs/diagram-05.webp'),
+        alt: 'Technical specification table detailing cache keys, TTLs, invalidation triggers, and 60fps binary search sync',
+        caption: '05 — Production specification: cache keys, TTL policies, and O(log n) word-sync runtime.',
+      },
+    ],
+    diagramType: 'tts',
+  },
+  {
+    id: 'vaidyam',
     num: '05',
-    title: 'Zero-Cost Serverless Audio/TTS Engine (tts-blogs)',
-    tagline: 'Zero-Cost Enterprise Article-to-Audio Narration Pipeline with Edge MP3 Chunk Caching',
-    category: 'Edge Serverless & Audio Streaming Pipeline',
-    badge: '0₹ Infrastructure Cost • Vercel Edge CDN',
-    metrics: [
-      '0₹ Cloud API Recurring Expenses',
-      'Vercel Global Edge CDN Distribution',
-      'Semantic Text Tokenizer & Chunking Pipeline',
-      'Custom HTML5 Waveform & Speed Controller'
+    title: 'Vaidyam — Zero-to-Launch Shopify Storefront',
+    subtitle: 'Full storefront architecture, custom Liquid sections, and launch execution built from scratch.',
+    role: 'Agentic AI Intern',
+    organization: 'Kerala Ayurveda Ltd.',
+    period: '2026',
+    category: 'commerce-content',
+    categoryLabel: 'E-Commerce Engineering',
+    environment: 'Production',
+    problem:
+      'Launching a dedicated commerce storefront required clean custom merchandising templates, fast mobile performance, and maintainable theme architecture without bloated third-party app overhead.',
+    context:
+      'Owned storefront engineering for Vaidyam from an empty repository through production launch readiness during my work with Kerala Ayurveda Ltd.',
+    contribution:
+      'Built custom Shopify Liquid templates, modular section schemas, responsive CSS layout primitives, storefront navigation, and mobile checkout usability.',
+    approach:
+      'Implemented reusable Liquid section blocks with semantic markup, deferred non-critical JavaScript, and responsive media sizing to keep storefront pages fast on Indian mobile networks.',
+    decisions: [
+      'Relied on native Liquid sections and lightweight vanilla JS rather than heavy third-party Shopify page-builder apps.',
+      'Structured theme presets and section schemas so content and merchandising teams can update copy and product groupings safely.',
     ],
-    summary:
-      'Automated zero-cost text-to-speech audio narration pipeline for enterprise blog posts, converting text articles into voice streams distributed via Vercel\'s global CDN with zero recurring cloud expenses.',
-    architecture: [
-      {
-        title: '0₹ Infrastructure Architecture',
-        desc: 'Completely eliminates expensive third-party speech API subscriptions (ElevenLabs, Google Cloud TTS) by engineering a custom headless serverless synthesis pipeline running on free-tier edge compute.'
-      },
-      {
-        title: 'Semantic Sentence Chunking & Streaming',
-        desc: 'Tokenizes long-form blog articles by semantic sentence boundaries, synthesizes audio segments asynchronously, and concatenates them into optimized MP3 streams.'
-      },
-      {
-        title: 'Edge CDN Asset Distribution',
-        desc: 'Caches synthesized MP3 audio segments directly across Vercel\'s global Edge CDN, delivering instant sub-50ms playback to client browsers worldwide with zero backend load.'
-      },
-      {
-        title: 'Custom Web Audio Client Player',
-        desc: 'Features real-time audio waveform visualizer, variable playback rate multipliers (0.75x, 1.0x, 1.25x, 1.5x, 2.0x), timestamp bookmarking, and native mobile media session integration.'
-      }
+    challenges: [
+      'Coordinating product data taxonomy, variant states, and cross-browser mobile responsiveness on tight launch timelines.',
     ],
-    tech: ['TypeScript', 'Node.js', 'Vercel Serverless Functions', 'Edge CDN', 'Web Audio API', 'MP3 Chunking Engine'],
-    link: 'https://github.com/sbmrafi-kal/tts-blogs',
-    github: 'https://github.com/sbmrafi-kal/tts-blogs',
-    linkText: 'Inspect GitHub Repository',
-    isFlagship: true,
-    images: [
-      getAsset('/tts-blogs/1.png'),
-      getAsset('/tts-blogs/2.png'),
-      getAsset('/tts-blogs/3.png'),
-      getAsset('/tts-blogs/4.png'),
-      getAsset('/tts-blogs/5.png')
-    ]
+    outcomes: [
+      'Delivered a complete, maintainable Shopify storefront from initial setup through launch.',
+    ],
+    tech: ['Shopify Liquid', 'JavaScript', 'HTML5 / CSS3', 'Responsive Design', 'Storefront UX'],
+    diagramType: 'vaidyam',
   },
   {
-    id: 'neeli-editorial',
+    id: 'shopify-pdp-ecosystem',
     num: '06',
-    title: 'Neelibhringadi Keram Luxury Editorial Experience',
-    tagline: 'Cinematic Magazine-Grade Digital Editorial Experiment for Neelibhringadi Keram',
-    category: 'Luxury Editorial Design & Storytelling',
-    badge: 'Bespoke High-Fashion Web Experiment',
-    metrics: [
-      'Bespoke Haute Horlogerie & Fashion Aesthetic',
-      'Parallax Macro Botanical Journey',
-      'Interactive Kshirapakavidhi Process Breakdown',
-      'Playfully Discarded: "Too Ultra-Premium for E-Commerce"'
+    title: 'Shopify PDP Engineering, Content Hub & Clinical Tools',
+    subtitle: 'Modular Liquid PDP architecture, 3-app blog ecosystem, referral infrastructure, Yoga sequencer, and Dosha finder.',
+    role: 'Agentic AI Intern',
+    organization: 'Kerala Ayurveda Ltd.',
+    period: 'January 2026 – October 2026',
+    category: 'commerce-content',
+    categoryLabel: 'Commerce & Clinical Wellness UX',
+    environment: 'Production',
+    problem:
+      'Legacy product pages and fragmented editorial content slowed page rendering, obscured clinical evidence, and lacked guided diagnostic entry points for wellness shoppers.',
+    context:
+      'Across a multi-project product push at Kerala Ayurveda Ltd., I redesigned flagship Product Detail Pages (PDPs), built a 3-part content hub, implemented referral infrastructure, and shipped interactive Yoga and Dosha assessment web apps.',
+    contribution:
+      'Engineered modular PDP templates (including Neelibhringadi Keram), authored the 1-month Content Hub PRD and built the Hub/Reader/Search apps, built referral flows, and shipped both the Therapeutic Yoga Sequencer and 40-question Adaptive Dosha Finder.',
+    approach:
+      'Replaced monolithic templates with modular components, stripped unnecessary third-party scripts, compressed the 300-question CCRAS Dosha survey into a 40-question adaptive model, and enforced medical contraindication guardrails in the Yoga sequencer.',
+    decisions: [
+      'Implemented clinical exclusion rules in the Yoga platform (e.g. swapping inversions for hypertension, disc issues, or pregnancy) before sequence output.',
+      'Built an interactive SVG Tri-Dosha constitution radar and circadian Dinacharya guidance directly in the client.',
+      'Separated the luxury Neelibhringadi editorial prototype cleanly when product teams chose a conversion-focused PDP over editorial storytelling.',
     ],
-    summary:
-      'High-fashion digital editorial experimentation for Neelibhringadi Keram featuring bespoke typography, macro ingredient photography, and cinematic scroll journeys (playfully discarded for production because it looked too ultra-luxury).',
-    architecture: [
-      {
-        title: 'High-Fashion Editorial Art Direction',
-        desc: 'Engineered an avant-garde digital magazine layout for Neelibhringadi Keram featuring bespoke serif typography, gold-accented luxury palettes, and silky staggered animations.'
-      },
-      {
-        title: 'Interactive Kshirapakavidhi Preparation Story',
-        desc: 'Interactive scroll journey visualizing the authentic Ayurvedic preparation technique: slow-boiling hand-picked herbs in goat milk and virgin coconut oil for days.'
-      },
-      {
-        title: 'Botanical Macro Zoom Experience',
-        desc: 'Interactive ingredient inspector breaking down Neeli (Indigofera tinctoria), Bhringaraja (Eclipta alba), Amla (Indian Gooseberry), and Gunja (Abrus precatorius) with high-resolution parallax zoom.'
-      },
-      {
-        title: 'Design Verdict',
-        desc: 'Playfully discarded by e-commerce product managers because it felt "way too ultra-luxury and bespoke" compared to conventional e-commerce shopping funnels!'
-      }
+    challenges: [
+      'Aligning medical reviewers, designers, and merchandising stakeholders across clinical safety and conversion requirements.',
+      'Maintaining fast mobile interactions across rich imagery and multi-step diagnostic questionnaires.',
     ],
-    tech: ['Next.js', 'Framer Motion', 'Tailwind CSS', 'Editorial Grid System', 'Vercel'],
-    link: 'https://neeli-editorial.vercel.app/',
-    linkText: 'View Live Editorial Experience'
+    outcomes: [
+      'Shipped production PDPs, content hub, referral infrastructure, and live interactive wellness companions.',
+    ],
+    tech: ['Shopify Liquid', 'Next.js', 'React', 'Vanilla JS', 'SVG Visualization', 'Medical Guardrails'],
+    liveUrl: 'https://keralaayurveda.com/products/neelibringadi-keram',
+    liveLabel: 'View Live Flagship PDP',
+    relatedLinks: [
+      { label: 'Yoga Platform', url: 'https://yoga-app-indol.vercel.app/' },
+      { label: 'Dosha Finder', url: 'https://dosha-finder-kal.vercel.app/' },
+      { label: 'Editorial Experiment', url: 'https://neeli-editorial.vercel.app/' },
+    ],
+    diagramType: 'shopify',
   },
   {
-    id: 'blog-revamp',
+    id: 'iit-ropar-poll',
     num: '07',
-    title: 'Kerala Ayurveda Content Hub & Blog Portal Revamp',
-    tagline: '1-Month Flagship Initiative: End-to-End PRD, Cross-Team Leadership, and 3-App Content Platform Rollout',
-    category: 'Content Platform & Discovery Hub',
-    badge: '1-Month Full Platform Revamp • Production',
-    metrics: [
-      '1-Month PRD to Production Rollout',
-      '3 Integrated Sub-Apps (Hub, Reader, Search)',
-      'Cross-Functional Medical & Design Leadership',
-      'Automated SEO Metadata & Schema Markup'
+    title: 'Real-Time Speech-to-Poll Automation Platform',
+    subtitle: 'Live Whisper transcription, LLM poll synthesis, and bidirectional WebSocket audience broadcasting.',
+    role: 'Summer Intern',
+    organization: 'DLED — IIT Ropar',
+    period: 'May 2025 – July 2025',
+    category: 'ai-systems',
+    categoryLabel: 'Real-Time Speech AI',
+    environment: 'Production & R&D',
+    problem:
+      'Lecturers and meeting hosts lose audience engagement because pausing a live talk to type interactive poll questions breaks conversational momentum.',
+    context:
+      'Built during my summer research internship with the DLED lab at IIT Ropar to turn continuous spoken lectures or discussions into instant, context-aware polls.',
+    contribution:
+      'Architected MERN-stack frontend interfaces, low-latency state management, Whisper streaming audio transcription integration, LangChain/Ollama LLM poll generation workflows, and Turborepo monorepo structure.',
+    approach:
+      'Streamed segmented live audio to Whisper for transcription, evaluated topic transitions via structured LLM prompts, and broadcast generated polls over WebSockets to connected participant clients.',
+    decisions: [
+      'Used bidirectional WebSockets for instant host approval and live vote aggregation without polling overhead.',
+      'Structured shared types and workspace apps inside a Turborepo monorepo for clean separation between host studio, participant view, and inference worker.',
+      'Evaluated local LLM workflows via Ollama alongside cloud models for latency and privacy flexibility.',
     ],
-    summary:
-      '1-month flagship initiative leading the complete product research, PRD authoring, medical & design team syncs, and full frontend development of Kerala Ayurveda\'s content ecosystem: Landing Page, Article Reader, and Search Hub.',
-    architecture: [
-      {
-        title: 'Full Product Cycle Leadership',
-        desc: 'Owned the 1-month initiative from initial PRD authoring, competitive research, and medical team alignment to production engineering.'
-      },
-      {
-        title: '3 Interconnected Sub-Applications',
-        desc: 'Content Discovery Hub: Dynamic categorization by health goal (Gut Health, Immunity, Skin/Hair, Sleep, Detox) with featured editorial spotlights. Medical Article Reader: Distraction-free reading experience with estimated read time, table of contents scrollspy, doctor reviewer credentials, and contextual herbal formulation recommendations. Instant Algorithmic Search: Real-time client-side search filtering by ailment, ingredient, dosha, and reading duration.'
-      },
-      {
-        title: 'SEO & Structured Data Dominance',
-        desc: 'Automated JSON-LD medical schema markup, OpenGraph dynamic preview generators, and semantic HTML5 structuring for top organic ranking.'
-      }
+    challenges: [
+      'Preventing duplicate or off-topic polls when speakers pause mid-sentence or revisit earlier slides.',
+      'Keeping state synchronized across concurrent participant clients during rapid voting bursts.',
     ],
-    tech: ['Next.js', 'React', 'PRD Authoring', 'Medical Schema Markup', 'Algorithmic Search', 'Tailwind CSS'],
-    link: 'https://keralaayurveda.com/',
-    linkText: 'Kerala Ayurveda Content Hub'
-  }
+    outcomes: [
+      'Delivered an end-to-end working speech-to-poll system with real-time participant response visualization and MongoDB persistence.',
+    ],
+    tech: ['MongoDB', 'Express', 'React', 'Node.js', 'Whisper', 'LangChain', 'Ollama', 'WebSockets', 'Turborepo'],
+    sourceUrl: 'https://github.com/Rafi-SBM',
+    diagramType: 'poll',
+  },
 ];
 
-export interface ExperienceItem {
+export interface ExperienceEntry {
   title: string;
-  company: string;
+  organization: string;
   location: string;
   period: string;
-  type: string;
-  badge?: string;
-  metric?: string;
-  summary: string;
-  achievements: string[];
-  skills?: string[];
-}
-
-export interface MentorLearningItem {
-  mentorName: string;
-  mentorRole: string;
-  program: string;
-  institution: string;
-  period: string;
-  hours: string;
   badge: string;
   summary: string;
-  coreLearnings: string[];
-  keyPhilosophy: string;
-  tags: string[];
-}
-
-export interface FreelanceWorkStream {
-  title: string;
-  description: string;
-  metrics?: string;
+  highlights: string[];
   skills: string[];
-  link?: string;
-  linkText?: string;
+  link?: { label: string; url: string };
+  hasDossierButton?: boolean;
 }
 
-export interface FreelanceClientItem {
+export interface FreelanceEntry {
   clientName: string;
   role: string;
   period: string;
   badge: string;
   summary: string;
-  workStreams: FreelanceWorkStream[];
+  workStreams: {
+    title: string;
+    description: string;
+    metric?: string;
+    link?: string;
+    linkLabel?: string;
+    skills: string[];
+  }[];
   skills: string[];
 }
 
-export type JourneyTrackId = 'experience' | 'freelance' | 'leadership' | 'mentors';
-
-export interface JourneyTrack {
-  id: JourneyTrackId;
-  label: string;
-  tagline: string;
+export interface MentorEntry {
+  mentorName: string;
+  mentorRole: string;
+  program: string;
+  institution: string;
+  period: string;
   badge: string;
-  count: number;
+  summary: string;
+  learnings: string[];
+  philosophy: string;
+  tags: string[];
 }
 
-export const journeyTracks: JourneyTrack[] = [
-  { id: 'experience', label: 'Work Experience', tagline: 'Engineering Production AI & Systems', badge: '01 // Industry & Research', count: 2 },
-  { id: 'freelance', label: 'Freelancing', tagline: 'Full-Stack Platforms & Scaled Data Engineering', badge: '02 // Client Delivery & Big Data', count: 2 },
-  { id: 'leadership', label: 'Leadership', tagline: 'Organizing Teams & Driving Innovation', badge: '03 // Leadership & Impact', count: 4 },
-  { id: 'mentors', label: 'Learnings from Mentors', tagline: 'Mastery & First-Principles CS Training', badge: '04 // Mentorship & Mastery', count: 1 }
+export type ExperienceTrackId = 'work' | 'freelance' | 'leadership' | 'mentors';
+
+export const experienceTracks: { id: ExperienceTrackId; label: string; count: number; focus: string }[] = [
+  { id: 'work', label: 'Work Experience', count: 3, focus: 'Founding engineering, applied AI, and research internships' },
+  { id: 'freelance', label: 'Freelance & Data', count: 2, focus: 'Client web platforms and large-scale structured datasets' },
+  { id: 'leadership', label: 'Leadership', count: 4, focus: 'Academic representation, technical fests, and language communities' },
+  { id: 'mentors', label: 'Mentorship', count: 1, focus: 'First-principles algorithms and theoretical computer science' },
 ];
 
-export const freelanceExperience: FreelanceClientItem[] = [
+export const workExperiences: ExperienceEntry[] = [
   {
-    clientName: 'AI & MetaWeb Technologies',
-    role: 'Lead Full-Stack Web Architect',
-    period: '2024 - Present',
-    badge: 'Production Web & AI Systems',
+    title: 'Founding AI Engineer',
+    organization: 'Jaithraya',
+    location: 'India (Remote)',
+    period: 'October 2026 – Present',
+    badge: 'Full-Time · Founding Engineering',
     summary:
-      'Engineered and delivered bespoke digital platforms with focus on reactive architectures, modern animation systems, and production reliability.',
-    skills: ['Next.js', 'React', 'Tailwind CSS', 'Vercel', 'UI/UX Engineering', 'Web Performance'],
-    workStreams: [
-      {
-        title: 'AI and MetaWeb Technologies Production Platform',
-        description:
-          'Engineered and deployed a responsive, high-performance company portal featuring modern typography, dynamic animations, and interactive AI service showcases.',
-        link: 'https://ai-and-metaweb-tech-nine.vercel.app/',
-        linkText: 'Live Platform',
-        skills: ['Next.js', 'React', 'Tailwind CSS', 'Vercel Deployment']
-      },
-      {
-        title: 'MySENn Digital Web Application',
-        description:
-          'Architected and built the full-stack web infrastructure for MySENn, focusing on streamlined user workflows, clean responsive interfaces, and optimized load performance.',
-        skills: ['Full-Stack Development', 'React', 'Modern UI Architecture', 'Web Performance']
-      }
-    ]
+      'Leading full-stack AI engineering and production infrastructure for a career technology platform helping international job seekers in the U.S. discover eligible roles, tailor résumés, and track human-assisted applications.',
+    highlights: [
+      'Own product architecture and end-to-end delivery across AI-powered job discovery, visa/role eligibility screening, matching, and LLM-powered résumé generation.',
+      'Design distributed background processing pipelines using PostgreSQL, Redis, and BullMQ with idempotency, retry policies, and failure isolation.',
+      'Manage production infrastructure, database migrations, deployment pipelines, operational monitoring, and system reliability.',
+      'Implement LLM cost controls, prompt grounding guardrails, technical planning, and code review standards across customer and internal tools.',
+    ],
+    skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Systems', 'Infrastructure', 'Technical Leadership'],
+    link: { label: 'jaithraya.com', url: 'https://www.jaithraya.com/' },
   },
   {
-    clientName: 'EdTech & Enterprise Data Engineering',
-    role: 'Lead Data Engineer & Quantitative Analyst',
-    period: '2024 - Present',
-    badge: '53K+ Scaled Datasets & Analytics',
-    summary:
-      'Engineered end-to-end data acquisition pipelines, legal compliance scrapers, and demographic workforce analytics for institutional decision support.',
-    skills: ['Python', 'Data Engineering', 'Web Scraping', 'Demographic Analytics', 'Pandas', 'Statistical Modeling'],
-    workStreams: [
-      {
-        title: 'Comprehensive Indian Colleges Dataset (53k+ Institutions)',
-        description:
-          'Constructed an exhaustive national dataset covering 53,000+ colleges across India with rich multidimensional attributes, fee structures, cutoffs, accreditations, and program offerings.',
-        metrics: '53,000+ Normalized Entities',
-        skills: ['Schema Normalization', 'Python', 'ETL Pipelines', 'Data Cleansing']
-      },
-      {
-        title: 'Executive & Corporate HR Intelligence Pipeline',
-        description:
-          'Engineered an automated data extraction and enrichment engine to source and verify executive HR contact data (names, personal & corporate emails) using compliant web scrapers, verified AI enrichment APIs, and legally sourced directories.',
-        metrics: 'Verified Corporate & Personal Directory',
-        skills: ['Compliant Scraping', 'AI Data Enrichment', 'Legal Means ETL', 'Data Verification']
-      },
-      {
-        title: 'Bank Employee Performance & Demographic Analytics (Rural vs Urban)',
-        description:
-          'Conducted quantitative workforce analytics for a reputable bank, filtering and analyzing employee performance across Rural vs Urban demographics based on age, gender, regional responsibilities, and YoY growth/decline percentage metrics.',
-        metrics: 'Demographic & Performance Variance Modeling',
-        skills: ['Quantitative Analysis', 'Banking Metrics', 'Demographic Segmentation', 'Performance Variance']
-      }
-    ]
-  }
-];
-
-export const workExperience: ExperienceItem[] = [
-  {
     title: 'Agentic AI Intern',
-    company: 'Kerala Ayurveda Ltd.',
+    organization: 'Kerala Ayurveda Ltd.',
     location: 'Bengaluru, India',
-    period: 'Jan 2026 – Present',
-    type: 'Internship',
-    badge: 'Enterprise AI & Healthcare',
+    period: 'January 2026 – October 2026',
+    badge: 'Applied AI & Product Engineering',
     summary:
-      'Engineering agentic RAG workflows, personalized wellness platforms, and automated developer tooling for clinical decision support.',
-    achievements: [
-      'Architected a full-stack Next.js wellness platform featuring dynamic yoga personalization with safety guardrails tailored to complex health profiles and user experience levels',
-      'Spearheaded a hybrid agentic RAG pipeline across 35+ traditional Ayurvedic texts with OCR data extraction, semantic chunking, and clinical tool-calling',
-      'Boosted Shopify storefront productivity by integrating AI-driven code generation, optimizing high-conversion PDP and blog modules to accelerate web deployment cycles',
-      'Conducted data-backed competitive intelligence and product positioning analyses, mapping digital assets to drive market ranking strategies and enterprise growth'
+      'Built AI-enabled clinical wellness tools and commerce experiences from concept to launch, combining hybrid RAG research with end-to-end Shopify and Next.js engineering.',
+    highlights: [
+      'Engineered and launched the Vaidyam Shopify storefront from zero to production launch, and redesigned modular Shopify Product Detail Pages (PDPs).',
+      'Built a hybrid Agentic RAG pipeline over 35+ traditional Ayurvedic texts using OCR extraction, semantic chunking, dense+BM25 retrieval, and clinical tool calling.',
+      'Shipped a personalized therapeutic Yoga platform with medical contraindication guardrails and an adaptive 40-question digital Dosha assessment.',
+      'Built a zero-recurring-cost neural text-to-speech blog narration experience, referral infrastructure, and product positioning research.',
     ],
-    skills: ['Next.js', 'Agentic RAG', 'OCR Chunking', 'Tool Calling', 'Shopify AI', 'Competitive Intel']
+    skills: ['Next.js', 'Agentic RAG', 'FastAPI', 'Shopify Liquid', 'Edge Caching', 'OCR Chunking', 'Product R&D'],
+    hasDossierButton: true,
   },
   {
     title: 'Summer Intern',
-    company: 'DLED - IIT Ropar',
-    location: 'Remote',
+    organization: 'DLED — IIT Ropar',
+    location: 'Punjab, India (Remote)',
     period: 'May 2025 – July 2025',
-    type: 'Research Internship',
-    badge: 'Real-Time Speech AI & LLMs',
-    metric: 'Sub-second Streaming',
+    badge: 'Research Internship',
     summary:
-      'Built end-to-end meeting intelligence systems translating live speech streams into real-time interactive audience polls.',
-    achievements: [
-      'Developed an AI-powered poll generation system that converts live speech into real-time interactive polls with sub-second latency.',
-      'Built a full-stack application using the MERN stack, integrated Whisper for transcription, and LangChain for LLM-based poll generation.',
-      'Gained hands-on experience with RAG pipelines, Ollama, LangChain agents, and prompt engineering for LLM workflows.',
-      'Architected modular microservices within a Turborepo monorepo, paired with an interactive real-time analytics dashboard and MongoDB caching.'
+      'Researched and built a real-time speech-to-poll automation platform translating live spoken discussions into interactive classroom and meeting polls.',
+    highlights: [
+      'Built a full-stack MERN + Turborepo application integrating OpenAI Whisper live audio transcription with LLM-based poll question synthesis.',
+      'Implemented bidirectional WebSocket communication for real-time host moderation, audience poll broadcasting, and live vote aggregation.',
+      'Experimented with LangChain agents, Ollama local models, RAG retrieval patterns, and MongoDB state persistence.',
     ],
-    skills: ['MERN Stack', 'Whisper AI', 'LangChain Agents', 'RAG Pipelines', 'Ollama', 'WebSockets', 'Turborepo']
-  }
+    skills: ['MERN Stack', 'Whisper AI', 'LangChain', 'Ollama', 'WebSockets', 'Turborepo', 'MongoDB'],
+  },
 ];
 
-export const leadershipExperience: ExperienceItem[] = [
+export const freelanceExperiences: FreelanceEntry[] = [
   {
-    title: 'Class Representative (Academic Leadership)',
-    company: 'VVIT CSE Department',
-    location: 'Guntur, India',
-    period: 'Nov 2023 – Apr 2026',
-    type: 'Academic Leadership',
-    badge: 'Conferred Dec 31, 2024',
-    metric: 'Best CR Award',
+    clientName: 'AI & MetaWeb Technologies',
+    role: 'Lead Full-Stack Web Architect',
+    period: '2024 – Present',
+    badge: 'Client Product Delivery',
     summary:
-      'Serving as the primary academic liaison between student engineers and departmental faculty, enhancing the overall learning environment.',
-    achievements: [
-      'Conferred the Best Class Representative Award, presented formally by the College Principal (December 31, 2024)',
-      'Facilitating seamless communication between students and faculty, addressing concerns, and coordinating academic activities to enhance the learning experience.',
-      'Coordinating curriculum feedback, academic schedule updates, and student welfare initiatives across engineering batches.',
-      'Representing student interests in departmental academic councils and technical review sessions.'
+      'Designed and delivered client-facing web platforms focused on clean architecture, responsive layouts, and reliable deployment.',
+    workStreams: [
+      {
+        title: 'AI & MetaWeb Technologies Production Portal',
+        description:
+          'Built and deployed a responsive company website showcasing AI capabilities and technical services with clean typography and Vercel deployment.',
+        link: 'https://ai-and-metaweb-tech-nine.vercel.app/',
+        linkLabel: 'Visit Live Site',
+        skills: ['Next.js', 'React', 'Responsive CSS', 'Vercel'],
+      },
+      {
+        title: 'MySENn Web Application',
+        description:
+          'Architected full-stack web workflows for MySENn, focusing on clear user flows, responsive layout behavior, and maintainable frontend components.',
+        skills: ['React', 'Full-Stack UI', 'Performance'],
+      },
     ],
-    skills: ['Academic Coordination', 'Faculty-Student Liaison', 'Student Welfare', 'Crisis Resolution']
+    skills: ['Next.js', 'React', 'TypeScript', 'UI Architecture', 'Vercel'],
   },
   {
-    title: 'ACM Officer & Technical Lead (Spardha 2k24)',
-    company: 'VVIT ACM Student Chapter',
-    location: 'Guntur, India',
-    period: 'Apr 2024 – Apr 2025',
-    type: 'Technical Leadership',
-    badge: 'Spardha 2k24 Lead',
-    metric: '6.5K+ Participants • 20 Officers / 150 Volunteers',
+    clientName: 'EdTech & Enterprise Data Engineering',
+    role: 'Data Engineer & Quantitative Analyst',
+    period: '2024 – Present',
+    badge: 'Structured Datasets & ETL',
     summary:
-      'Led technical problem curation, competitive programming challenges, and logistical execution for major university fests.',
-    achievements: [
-      'Directed technical contest operations for Spardha 2k24 (flagship university fest with 6,500+ participants managed by 20 officers and 150 volunteers).',
-      'Authored the toughest competitive programming problem statements and automated evaluation rubrics for Spardha 2k24.',
-      'Managed cross-functional student teams, event schedules, and structured event communication flows using Microsoft Suite and Google Workspace tools.',
-      'Orchestrated hackathons, code sprints, and technical workshops to foster competitive programming culture on campus.'
+      'Built schema-normalized acquisition pipelines, entity enrichment workflows, and demographic performance analysis for institutional clients.',
+    workStreams: [
+      {
+        title: 'Indian Higher-Education Dataset (53,000+ Institutions)',
+        description:
+          'Constructed a structured dataset covering 53,000+ colleges across India with normalized attributes for fees, cutoffs, accreditations, and programs.',
+        metric: '53,000+ normalized institutions',
+        skills: ['Python', 'ETL Pipelines', 'Schema Normalization'],
+      },
+      {
+        title: 'Corporate Directory Verification Pipeline',
+        description:
+          'Built compliant data extraction and verification pipelines to structure publicly available corporate contact directories.',
+        skills: ['Python', 'Compliant ETL', 'Data Verification'],
+      },
+      {
+        title: 'Rural vs. Urban Workforce Demographic Analytics',
+        description:
+          'Analyzed employee performance metrics across rural and urban banking branches segmented by age, tenure, gender, and regional cohorts.',
+        skills: ['Pandas', 'Quantitative Analysis', 'Cohort Modeling'],
+      },
     ],
-    skills: ['Technical Problem Design', 'Event Operations', 'Volunteer Management', 'Automated Rubrics']
+    skills: ['Python', 'Pandas', 'ETL Pipelines', 'Data Normalization', 'Statistical Analysis'],
+  },
+];
+
+export const leadershipExperiences: ExperienceEntry[] = [
+  {
+    title: 'Class Representative — Best CR Award',
+    organization: 'VVIT Computer Science & Engineering',
+    location: 'Guntur, India',
+    period: 'November 2023 – April 2026',
+    badge: 'Conferred Dec 31, 2024 by College Principal',
+    summary:
+      'Served as primary academic liaison between CSE students and departmental faculty, earning the Best Class Representative Award.',
+    highlights: [
+      'Awarded Best Class Representative formally by the College Principal on December 31, 2024.',
+      'Coordinated curriculum feedback, academic schedules, and student welfare initiatives across batches.',
+      'Represented student cohorts in departmental academic councils and technical review meetings.',
+    ],
+    skills: ['Academic Liaison', 'Student Representation', 'Coordination'],
   },
   {
-    title: 'IIC Volunteer (Innovation & Outreach)',
-    company: "Institution's Innovation Council (IIC - MHRD / VVIT)",
+    title: 'ACM Officer & Technical Lead (Spardha 2K24)',
+    organization: 'VVIT ACM Student Chapter',
     location: 'Guntur, India',
-    period: 'Nov 2023 – Present',
-    type: 'Institutional Innovation',
+    period: 'April 2024 – April 2025',
+    badge: '6,500+ Participants · 20 Officers · 150 Volunteers',
+    summary:
+      'Directed technical contest design and operational execution for VVIT’s flagship university technology fest.',
+    highlights: [
+      'Authored competitive programming problem sets and automated grading rubrics for Spardha 2K24.',
+      'Coordinated technical contest operations for 6,500+ participants alongside 20 officers and 150 student volunteers.',
+      'Organized campus hackathons, coding sprints, and technical peer workshops.',
+    ],
+    skills: ['Problem Design', 'Contest Operations', 'Team Coordination'],
+  },
+  {
+    title: 'Innovation & Outreach Volunteer',
+    organization: "Institution's Innovation Council (IIC — MHRD / VVIT)",
+    location: 'Guntur, India',
+    period: 'November 2023 – April 2026',
     badge: 'MHRD Innovation Cell',
-    metric: 'Campus Ecosystem & Incubation',
     summary:
-      'Driving student engagement in innovation, organizing technical initiatives, and bridging academia with startup incubation ecosystems.',
-    achievements: [
-      'Designed and delivered high-impact hackathons, webinars, and guest lectures, driving student engagement in innovation while managing outreach, coordination, and on-ground execution.',
-      'Represented the council on incubation visits to different institutes and universities, interacting with startup founders and exploring real-world projects, bringing those insights back to strengthen the entrepreneurship ecosystem on campus.',
-      'Collaborated with student founders and faculty mentors to facilitate prototype development, design-thinking workshops, and startup ideation sprints.'
+      'Supported campus hackathons, startup incubation visits, and design-thinking sprints.',
+    highlights: [
+      'Co-organized hackathons, webinars, and technical guest talks to build student prototyping culture.',
+      'Participated in inter-institute incubation visits, interviewing early-stage founders and sharing lessons with student teams.',
     ],
-    skills: ['Hackathon Organizing', 'Incubation Outreach', 'Startup Ecosystem', 'Guest Lecture Curation']
+    skills: ['Hackathon Operations', 'Incubation Outreach', 'Mentoring'],
   },
   {
     title: 'Foreign Language Club Coordinator',
-    company: 'University Innovation Fellows / VVIT Foreign Language Club',
+    organization: 'VVIT Foreign Language Club / UIF',
     location: 'Guntur, India',
-    period: 'Oct 2023 – Present',
-    type: 'Cultural Leadership',
-    badge: 'UIF & Cultural Exchange',
-    metric: 'Multilingual Community',
+    period: 'October 2023 – April 2026',
+    badge: 'Multilingual Peer Community',
     summary:
-      'Leading cultural exchange, multilingual learning, and inclusive student peer-mentoring programs.',
-    achievements: [
-      'Organized and led engaging language practice sessions, games, and cultural activities to help students explore Japanese, Korean, French, and other foreign languages.',
-      'Mentored new members and coordinated a team of volunteer tutors, fostering an inclusive, collaborative environment for language enthusiasts at VVIT.',
-      'Facilitated cross-cultural understanding, linguistic workshops, and international career readiness sessions.'
+      'Led peer-learning sessions and cultural exchange programs centered on Japanese, Korean, and French.',
+    highlights: [
+      'Facilitated weekly Japanese practice sessions, cultural activities, and study groups alongside volunteer tutors.',
+      'Connected language study with Japanese engineering culture and Kaizen principles.',
     ],
-    skills: ['Multilingual Education', 'Community Building', 'Peer Mentoring', 'Cultural Exchange']
-  }
+    skills: ['Japanese Peer Mentoring', 'Cultural Exchange', 'Community Leadership'],
+  },
 ];
 
-export const mentorLearnings: MentorLearningItem[] = [
+export const mentorExperiences: MentorEntry[] = [
   {
     mentorName: 'Prof. C. Pandu Rangan',
-    mentorRole: 'Pioneering Theoretical Computer Scientist & Former Head of CSE, IIT Madras',
-    program: 'Advanced DSA Master Class & Algorithmic Mentorship',
+    mentorRole: 'Theoretical Computer Scientist & Former Head of CSE, IIT Madras',
+    program: 'Advanced Data Structures & Algorithms Masterclass',
     institution: 'IIT Madras (Online Master Series)',
-    period: 'May 2025 – July 2025',
-    hours: '135+ Hours • 45 Consecutive Days',
-    badge: 'Mastery Under Legend',
+    period: 'May 2025 – July 2025 · 135+ Hours (45 Consecutive Days)',
+    badge: 'First-Principles CS Training',
     summary:
-      'Intensive 135+ hour masterclass in advanced algorithm design, computational complexity, and mathematical problem-solving under legendary IIT Madras Professor C. Pandu Rangan.',
-    coreLearnings: [
-      'Completed 45 consecutive days of daily 3-hour rigorous training in graph algorithms, advanced dynamic programming, flow networks, and NP-completeness.',
-      'Studied directly under a pioneering Indian computer scientist with decades of theoretical computer science research and world-renowned contributions to algorithms.',
-      'Applied advanced algorithmic patterns, space-time invariant analysis, and mathematical proofs to competitive programming and high-throughput system design.',
-      'Deepened mastery in network flows, bipartite matching, amortized complexity analysis, string algorithms, and combinatorial optimization.'
+      'Completed 45 consecutive days of daily 3-hour intensive study in algorithm design, mathematical proofs, and computational complexity.',
+    learnings: [
+      'Trained rigorously in graph algorithms, network flows, bipartite matching, dynamic programming, and NP-completeness proofs.',
+      'Learned to reason from provable invariants and space-time trade-offs rather than pattern-matching memorized solutions.',
+      'Reinforced academic rigor alongside earning recognition as an NPTEL Discipline Star invited to IIT Madras.',
     ],
-    keyPhilosophy:
-      '"Mastery is not about memorizing code solutions - it is about deconstructing complex, intractable problems into provable invariants and first-principles mathematical structures."',
-    tags: ['Graph Theory', 'Dynamic Programming', 'Flow Networks', 'Complexity Proofs', 'Theoretical CS', 'Optimization']
-  }
+    philosophy:
+      'Mastery comes from deconstructing complex, intractable problems into provable invariants and first-principles structure.',
+    tags: ['Graph Theory', 'Network Flows', 'Dynamic Programming', 'Complexity Proofs', 'Invariant Thinking'],
+  },
 ];
 
-export const experience: ExperienceItem[] = [
-  ...workExperience,
-  ...leadershipExperience
+export interface ResearchPrototype {
+  id: 'chimera' | 'know-your-parents' | 'phoenix' | 'koe-yuki';
+  num: string;
+  label: string;
+  title: string;
+  tagline: string;
+  status: string;
+  summary: string;
+  architecturePoints: string[];
+  tech: string[];
+  repoUrl: string;
+  liveUrl?: string;
+  simulationTitle: string;
+  simulationDisclaimer: string;
+}
+
+export const researchPrototypes: ResearchPrototype[] = [
+  {
+    id: 'chimera',
+    num: '01',
+    label: 'NASA Space Apps 2025 · Multi-Agent Research',
+    title: 'Project Chimera',
+    tagline: '5-agent LangGraph orchestration prototype for space-biology literature synthesis.',
+    status: 'Research Prototype · Simulated Demo Below',
+    summary:
+      'Built for the NASA Space Apps Challenge 2025 to explore how structured multi-agent state graphs can cross-reference spaceflight radiation and mitochondrial oxidative stress studies from PubMed.',
+    architecturePoints: [
+      'Models five distinct agent roles (Librarian, Cartographer, Socratic Critic, Analyst, Communicator) inside a deterministic LangGraph StateGraph.',
+      'Includes an explicit verification loop where the Socratic Critic checks retrieved claims against source citations before synthesis.',
+      'Built with Python, LangGraph, FastAPI, ChromaDB, and PubMed / OSDR connectors.',
+    ],
+    tech: ['Python', 'LangGraph', 'FastAPI', 'ChromaDB', 'PubMed API', 'Ollama'],
+    repoUrl: 'https://github.com/Rafi-SBM/Project-Chimera',
+    simulationTitle: 'Illustrative 5-Agent StateGraph Walkthrough',
+    simulationDisclaimer: 'Simulated demonstration — plays back an example 5-stage reasoning trace; no live LLM backend is called from this static page.',
+  },
+  {
+    id: 'know-your-parents',
+    num: '02',
+    label: 'Human Memory · Local-First GraphRAG',
+    title: 'Know Your Parents',
+    tagline: 'Privacy-first family archive and GraphRAG prototype running entirely in the browser / on-device.',
+    status: 'Research Prototype · Live Static App',
+    summary:
+      'An open-source, zero-backend family story archive designed to preserve oral recordings, photographs, timelines, and kinship relationships without sending private family records to third-party servers.',
+    architecturePoints: [
+      'No account, no backend database, no analytics, and full JSON archive export/import portability.',
+      'Combines lexical search, vector similarity, and graph relationship traversal with strict source citation and out-of-bounds query refusal.',
+      'Optional offline speech transcription downloads public model weights locally so audio never leaves the device.',
+    ],
+    tech: ['TypeScript', 'React', 'Local GraphRAG', 'IndexedDB', 'Offline Whisper', 'MIT License'],
+    repoUrl: 'https://github.com/Rafi-SBM/Know-your-Parents',
+    liveUrl: 'https://know-your-parents.vercel.app',
+    simulationTitle: 'Sample Family Memory Graph & Guardrail Explorer',
+    simulationDisclaimer: 'Simulated demonstration — uses fictional sample records to illustrate citation provenance and privacy refusal boundaries.',
+  },
+  {
+    id: 'phoenix',
+    num: '03',
+    label: 'Runtime Resilience · AST Exploration',
+    title: 'Project Phoenix',
+    tagline: 'Experimental self-healing runtime investigating AST fault diagnosis and sandboxed patch verification.',
+    status: 'Experimental Prototype · Simulated Demo Below',
+    summary:
+      'Explores how automated agents can inspect uncaught runtime tracebacks, localize failing AST nodes, generate candidate fixes, and validate them inside isolated sandboxes before applying patches.',
+    architecturePoints: [
+      'Captures structured stack context and maps error sites onto parsed AST nodes.',
+      'Separates candidate patch synthesis from isolated sandbox test verification and rollback checkpoints.',
+      'Studies observability and failure-mode boundaries for autonomous remediation loops.',
+    ],
+    tech: ['Python', 'TypeScript', 'AST Analysis', 'Sandboxed Verification', 'Observability'],
+    repoUrl: 'https://github.com/Rafi-SBM/project-phoenix',
+    simulationTitle: 'Illustrative Exception-to-Sandbox Recovery Trace',
+    simulationDisclaimer: 'Simulated demonstration — steps through an illustrative exception diagnosis and sandbox test sequence.',
+  },
+  {
+    id: 'koe-yuki',
+    num: '04',
+    label: 'Multilingual Voice AI · Real-Time Transport',
+    title: 'koe-Yuki (声・雪)',
+    tagline: 'Multilingual voice agent combining LiveKit transport, Groq Whisper/LLM inference, and Kokoro speech synthesis.',
+    status: 'Personal Demo · Verified 3-Caller Capacity',
+    summary:
+      'Full-stack voice conversation system supporting English, Japanese, Mandarin Chinese, Hindi, Spanish, French, and Italian speech with packaged Kokoro voice previews and documented capacity testing.',
+    architecturePoints: [
+      'Pairs a Next.js voice interface with LiveKit real-time WebRTC audio transport and a Python voice worker.',
+      'Integrates Groq Whisper STT + LLM inference with Kokoro TTS and Upstash rate/capacity controls.',
+      'Includes documented hosting limits, deployment verification, and multi-caller capacity gates.',
+    ],
+    tech: ['Next.js', 'Python', 'LiveKit', 'Groq Whisper', 'Kokoro TTS', 'Upstash Redis'],
+    repoUrl: 'https://github.com/Rafi-SBM/koe-Yuki',
+    liveUrl: 'https://yuki-voice-agent.vercel.app',
+    simulationTitle: '8-Language Voice Transport Pipeline',
+    simulationDisclaimer: 'Interactive pipeline overview — inspects the real audio transport, inference, and voice preview stages documented in Rafi-SBM/koe-Yuki.',
+  },
 ];
 
-export interface HackathonItem {
+export interface OpenSourceTool {
+  name: string;
+  tagline: string;
+  focus: string;
+  tech: string[];
+  liveUrl?: string;
+  repoUrl: string;
+}
+
+export const openSourceTools: OpenSourceTool[] = [
+  {
+    name: 'Mind-Sensei',
+    tagline: 'Local-first cognitive training PWA for focus, working memory, reaction control, and numeric pattern logic with adaptive difficulty and offline caching.',
+    focus: 'Offline PWA · Adaptive Cognitive Training',
+    tech: ['Next.js', 'TypeScript', 'Service Worker', 'Local Storage'],
+    liveUrl: 'https://mind-sensei.vercel.app',
+    repoUrl: 'https://github.com/Rafi-SBM/Mind-Sensei',
+  },
+  {
+    name: 'PySan',
+    tagline: '100% client-side Python dependency analyzer that reads Requires-Dist graphs so you can strip environment bloat without breaking load-bearing packages.',
+    focus: 'In-Browser Dependency Graph · Zero Upload',
+    tech: ['React', 'TypeScript', 'Vite', 'Python Metadata'],
+    liveUrl: 'https://rafi-sbm.github.io/PySan/',
+    repoUrl: 'https://github.com/Rafi-SBM/PySan',
+  },
+  {
+    name: 'Memo no Sekai (メモの世界)',
+    tagline: 'Quiet, local-first encrypted Markdown notebook stored in IndexedDB with structured search, zero telemetry, and device-only default persistence.',
+    focus: 'Local-First Privacy · Encrypted Notebook',
+    tech: ['TypeScript', 'IndexedDB', 'Web Crypto', 'Markdown'],
+    repoUrl: 'https://github.com/Rafi-SBM/Memo_no_Sekai',
+  },
+  {
+    name: 'Shortcut Sensei',
+    tagline: 'Interactive keyboard shortcut trainer featuring 30+ application guides, quizzes, bookmarks, and dark-mode responsive workflows.',
+    focus: 'Productivity · Interactive Learning',
+    tech: ['JavaScript', 'HTML/CSS', 'Firebase'],
+    liveUrl: 'https://shortcut-sensei-1305f.web.app/pages/user/login_page_firebase.html',
+    repoUrl: 'https://github.com/Rafi-SBM/Shortcut-Sensei-build',
+  },
+];
+
+export interface ImmortalityLayer {
+  id: string;
+  num: string;
+  title: string;
+  question: string;
+  description: string;
+  engineeringFocus: string[];
+  groundedWork: string;
+}
+
+export const immortalityLayers: ImmortalityLayer[] = [
+  {
+    id: 'archives',
+    num: '01',
+    title: 'Multimodal Personal Archives',
+    question: 'How do we capture a life before stories fade?',
+    description:
+      'Oral histories, voice recordings, handwritten notes, photographs, and life timelines are fragile and scattered. Preservation begins with lossless, consent-driven capture in open, human-readable formats.',
+    engineeringFocus: [
+      'Local-first storage with portable JSON/media exports and zero vendor lock-in',
+      'Timestamped audio transcription paired with original primary recordings',
+      'Explicit provenance metadata linking every statement to when and where it was recorded',
+    ],
+    groundedWork: 'Know Your Parents & Memo no Sekai',
+  },
+  {
+    id: 'graphs',
+    num: '02',
+    title: 'Personal Knowledge Graphs',
+    question: 'How do isolated artifacts become navigable memory?',
+    description:
+      'Raw files are passive; relationships carry meaning. Structuring people, places, milestones, recurring themes, and values into a graph makes personal history queryable across generations.',
+    engineeringFocus: [
+      'Hybrid lexical, vector, and graph-distance retrieval over episodic records',
+      'Strict distinction between directly evidenced quotes and inferred connections',
+      'Refusal boundaries that protect sensitive, unshared, or non-consented private facts',
+    ],
+    groundedWork: 'GraphRAG Experiments & Ayurvedic Dual-Index RAG',
+  },
+  {
+    id: 'cognition',
+    num: '03',
+    title: 'Cognitive Modeling & Persona Representation',
+    question: 'How can AI reflect someone’s voice without inventing falsehoods?',
+    description:
+      'Representing how a person reasoned, taught, or spoke requires modeling their heuristics and communication style while making clear to the listener what comes from archival evidence versus synthesis.',
+    engineeringFocus: [
+      'Grounded Socratic reasoning loops that cite source memories inline',
+      'Multilingual voice preservation and natural prosody without deceptive impersonation',
+      'Transparent uncertainty reporting when an archive contains no answer',
+    ],
+    groundedWork: 'Project Chimera Verification & koe-Yuki Voice Pipeline',
+  },
+  {
+    id: 'stewardship',
+    num: '04',
+    title: 'Long-Term Preservation & Ethics',
+    question: 'Who holds the keys over 20, 50, or 100 years?',
+    description:
+      'Hardware fails, file formats rot, and startups disappear. True archival longevity is as much about governance, open standards, encryption, and family stewardship as it is about storage.',
+    engineeringFocus: [
+      'Open, self-describing archive schemas that remain readable without proprietary runtimes',
+      'Granular privacy tiers, posthumous consent rules, and revocable access controls',
+      'Durable self-verifying integrity checks and multi-location backup workflows',
+    ],
+    groundedWork: 'Project Phoenix Resilience & Local-First Cryptography',
+  },
+];
+
+export const philosophyDistinctions = [
+  {
+    term: 'Memory',
+    definition: 'Externalized records of lived experience — recordings, writings, photographs, relationships, and timelines.',
+    status: 'Engineerable today with rigorous archives and GraphRAG retrieval.',
+  },
+  {
+    term: 'Identity',
+    definition: 'Continuity of values, reasoning habits, language, and personal narrative across time.',
+    status: 'Partially representable as a grounded persona model — never identical to the living person.',
+  },
+  {
+    term: 'Consciousness',
+    definition: 'First-person subjective experience and biological awareness.',
+    status: 'Not achieved or transferred by current AI. Treating memory archives honestly means never pretending otherwise.',
+  },
+];
+
+export interface HackathonEntry {
   id: string;
   title: string;
   badge: string;
@@ -719,252 +804,292 @@ export interface HackathonItem {
   role: string;
   highlight: string;
   description: string;
-  stats?: { label: string; val: string }[];
+  stats: { label: string; val: string }[];
   images: string[];
 }
 
-export const hackathons: HackathonItem[] = [
+export const hackathons: HackathonEntry[] = [
   {
     id: 'google-agentic',
     title: 'Google Cloud Agentic AI Hackathon',
-    badge: 'Grand Finalist (Top Finalist / 57,000+ Participants)',
-    period: 'Nov 2025',
+    badge: 'Grand Finalist · Top Finalist among 57,000+ Participants',
+    period: 'November 2025',
     location: 'Bengaluru, India',
     role: 'Lead Architect & Agent Engineer',
     highlight: 'Guinness World Record Hackathon Event',
     description:
-      'Engineered an enterprise agentic workflow orchestrating automated multimodal analysis, real-time code verification, and grounded synthesis, competing among 57,000+ developers globally in a Guinness World Record setting event.',
+      'Engineered an enterprise agentic workflow orchestrating automated multimodal analysis, code verification, and grounded synthesis, selected as a Grand Finalist out of 57,000+ developers at Google Cloud, Google for Developers, FI & Hack2Skill.',
     stats: [
-      { label: 'Participants', val: '57K+' },
+      { label: 'Participants', val: '57,000+' },
       { label: 'Standing', val: 'Grand Finalist' },
-      { label: 'Platform', val: 'Google Cloud' }
+      { label: 'Venue', val: 'Bengaluru' },
     ],
     images: [
-      getAsset('/Hackathon Pics/Agentic AI Post/1.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/2.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/3.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/4.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/5.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/6.png'),
-      getAsset('/Hackathon Pics/Agentic AI Post/7.jpg'),
-      getAsset('/Hackathon Pics/Agentic AI Post/8.jpg')
-    ]
+      getAsset('/media/hackathons/google-agentic/01.webp'),
+      getAsset('/media/hackathons/google-agentic/02.webp'),
+      getAsset('/media/hackathons/google-agentic/03.webp'),
+      getAsset('/media/hackathons/google-agentic/04.webp'),
+      getAsset('/media/hackathons/google-agentic/05.webp'),
+      getAsset('/media/hackathons/google-agentic/06.webp'),
+      getAsset('/media/hackathons/google-agentic/07.webp'),
+      getAsset('/media/hackathons/google-agentic/08.webp'),
+    ],
   },
   {
     id: 'nasa-space-apps',
     title: 'NASA Space Apps Challenge 2025',
-    badge: 'Global Problem Solver & Bioscience Lead',
-    period: 'Oct 2025',
+    badge: 'Global Challenge Participant · Bioscience AI Lead',
+    period: 'October 2025',
     location: 'Global',
     role: 'Lead AI Systems Engineer',
-    highlight: 'Deep Space Radiation & Biology AI',
+    highlight: 'Project Chimera · Space Biology',
     description:
-      'Architected Project Chimera: an autonomous 5-agent LangGraph system parsing deep space radiation impacts on human cellular biology, integrating PubMed studies, Socratic verification loops, and mission-control brief generation.',
+      'Architected Project Chimera, a 5-agent LangGraph research prototype analyzing deep-space radiation effects on cellular biology across PubMed and NASA OSDR/GeneLab resources.',
     stats: [
       { label: 'Challenge', val: 'NASA Global' },
-      { label: 'Architecture', val: '5-Agent Graph' },
-      { label: 'Domain', val: 'Space Biology' }
+      { label: 'Topology', val: '5-Agent Graph' },
+      { label: 'Domain', val: 'Space Biology' },
     ],
     images: [
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/1.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/2.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/3.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/4.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/5.jpeg'),
-      getAsset('/Hackathon Pics/NASA Space Apps Challenge 2025/6.jpeg')
-    ]
+      getAsset('/media/hackathons/nasa-space-apps/01.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/02.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/03.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/04.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/05.webp'),
+      getAsset('/media/hackathons/nasa-space-apps/06.webp'),
+    ],
   },
   {
     id: 'anveeshana',
     title: 'Anveeshana National Science & Engineering Fair',
-    badge: 'National Project Demonstrator & Lead Presenter',
-    period: 'Jan 2025',
+    badge: 'National Project Demonstrator',
+    period: 'January 2025',
     location: 'Hyderabad, India',
     role: 'Lead Project Demonstrator',
-    highlight: 'National Science & Engineering Innovation',
+    highlight: 'National Engineering Exhibition',
     description:
-      'Demonstrated high-impact engineering solutions and represented institutional innovations before expert juries at the prestigious Anveeshana National Fair.',
+      'Presented applied engineering prototypes and defended system architecture before technical juries at the national Anveeshana fair.',
     stats: [
-      { label: 'Scope', val: 'National Level' },
-      { label: 'Category', val: 'Engineering Fair' },
-      { label: 'Role', val: 'Lead Presenter' }
+      { label: 'Scope', val: 'National' },
+      { label: 'Location', val: 'Hyderabad' },
+      { label: 'Role', val: 'Lead Presenter' },
     ],
     images: [
-      getAsset('/Hackathon Pics/Anveeshana/0.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/1.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/2.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/4.jpg'),
-      getAsset('/Hackathon Pics/Anveeshana/5.jpg')
-    ]
+      getAsset('/media/hackathons/anveeshana/01.webp'),
+      getAsset('/media/hackathons/anveeshana/02.webp'),
+      getAsset('/media/hackathons/anveeshana/03.webp'),
+      getAsset('/media/hackathons/anveeshana/04.webp'),
+      getAsset('/media/hackathons/anveeshana/05.webp'),
+    ],
   },
   {
     id: 'design-venture',
     title: 'Design Venture Hackathon 2024',
-    badge: 'Design Innovation Lead & Product Architect',
-    period: 'Aug 2024',
+    badge: 'Product Architect & UI Engineer',
+    period: 'August 2024',
     location: 'Andhra Pradesh, India',
-    role: 'Product Designer & UI Engineer',
-    highlight: 'Design Thinking & Rapid Prototyping',
+    role: 'Product Designer & Engineer',
+    highlight: '36-Hour Rapid Prototyping Sprint',
     description:
-      'Engineered end-to-end interactive prototypes focusing on user accessibility, human-computer interaction, and high-fidelity product workflows.',
+      'Built an accessible end-to-end interactive product prototype during a 36-hour design-thinking and engineering sprint.',
     stats: [
-      { label: 'Focus', val: 'Design Thinking' },
-      { label: 'Execution', val: '36h Sprint' },
-      { label: 'Outcome', val: 'Functional Prototype' }
+      { label: 'Focus', val: 'HCI & UX' },
+      { label: 'Format', val: '36h Sprint' },
+      { label: 'Deliverable', val: 'Live Prototype' },
     ],
     images: [
-      getAsset('/Hackathon Pics/Design Venture/1.JPG'),
-      getAsset('/Hackathon Pics/Design Venture/2.JPG'),
-      getAsset('/Hackathon Pics/Design Venture/3.jpg'),
-      getAsset('/Hackathon Pics/Design Venture/4.jpg')
-    ]
-  }
+      getAsset('/media/hackathons/design-venture/01.webp'),
+      getAsset('/media/hackathons/design-venture/02.webp'),
+      getAsset('/media/hackathons/design-venture/03.webp'),
+      getAsset('/media/hackathons/design-venture/04.webp'),
+    ],
+  },
 ];
 
-export const certifications = [
+export const capabilityGroups = [
+  {
+    title: 'Applied & Agentic AI',
+    items: [
+      'LangGraph & Multi-Agent State Machines',
+      'Hybrid RAG (Dense Vector + BM25 + RRF)',
+      'GraphRAG & Personal Knowledge Graphs',
+      'LLM Evaluation, Grounding & Cost Controls',
+      'Whisper Streaming & Kokoro TTS Audio AI',
+      'OCR Extraction & Semantic Chunking',
+    ],
+  },
+  {
+    title: 'Distributed Systems & Backend',
+    items: [
+      'PostgreSQL Schema Design & Migrations',
+      'Redis Caching, Rate Limiting & Queues',
+      'BullMQ Background Jobs & Retry Safety',
+      'FastAPI, Node.js & Express APIs',
+      'WebSockets & Server-Sent Events (SSE)',
+      'Production Reliability & Monitoring',
+    ],
+  },
+  {
+    title: 'Product & Frontend Engineering',
+    items: [
+      'Next.js (App Router / Static Export) & React',
+      'TypeScript & Accessible Semantic HTML',
+      'Shopify Liquid & Storefront Engineering',
+      'Core Web Vitals (LCP, CLS, INP) Tuning',
+      'Vercel Edge Caching & Static Hosting',
+      'Design Systems & Responsive CSS',
+    ],
+  },
+  {
+    title: 'Languages, Cloud & Craft',
+    items: [
+      'Python, TypeScript / JavaScript, SQL, Java, C',
+      'Google Cloud Platform, AWS & Render',
+      'Docker, GitHub Actions & CI/CD',
+      'Turborepo Monorepos & Automated Testing',
+      'Kaizen Incremental Engineering',
+      'Japanese Language (Business & Culture)',
+    ],
+  },
+];
+
+export type CertificationDomain = 'all' | 'ai-cloud' | 'cs-data' | 'japanese-ux';
+
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  year: string;
+  level: string;
+  domain: Exclude<CertificationDomain, 'all'>;
+  link?: string;
+}
+
+export const certifications: CertificationItem[] = [
+  {
+    name: 'Prompt Engineering & Programming with OpenAI',
+    issuer: 'Columbia University (COLUMBIA+)',
+    year: '2025',
+    level: 'Professional',
+    domain: 'ai-cloud',
+    link: 'https://badges.plus.columbia.edu/47239b1d-d790-4f49-9901-e6a156f8237b#acc.PzibpMqd',
+  },
+  {
+    name: 'Responsible & Safe AI Systems',
+    issuer: 'NPTEL',
+    year: '2025',
+    level: 'NPTEL Certified',
+    domain: 'ai-cloud',
+  },
   {
     name: 'Google Cloud Data Analytics Professional',
     issuer: 'Google',
     year: '2025',
     level: 'Professional',
-    link: 'https://www.credly.com/badges/edd1de30-cf84-4b83-b88f-99268fddf9d9'
+    domain: 'ai-cloud',
+    link: 'https://www.credly.com/badges/edd1de30-cf84-4b83-b88f-99268fddf9d9',
   },
   {
     name: 'AWS Academy Cloud Architect',
     issuer: 'Amazon Web Services',
     year: '2024',
     level: 'Professional',
-    link: 'https://www.credly.com/badges/363b4966-c4d1-480f-b6c2-ce71b9c7ddf5/print'
-  },
-  {
-    name: 'Cloud Computing (Top 5% in India)',
-    issuer: 'NPTEL & IIT Kharagpur',
-    year: '2024',
-    level: 'Elite Silver',
-    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL24CS118S105580332703877751'
-  },
-  {
-    name: 'Prompt Engineering & Programming with OpenAI',
-    issuer: 'Columbia University (COLUMBIA+)',
-    year: '2025',
-    level: 'Professional',
-    link: 'https://badges.plus.columbia.edu/47239b1d-d790-4f49-9901-e6a156f8237b#acc.PzibpMqd'
-  },
-  {
-    name: 'Blockchain Applications',
-    issuer: 'NPTEL & IIT Kharagpur',
-    year: '2025',
-    level: 'Elite',
-    link: 'https://internalapp.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS08S64600226504209712'
+    domain: 'ai-cloud',
+    link: 'https://www.credly.com/badges/363b4966-c4d1-480f-b6c2-ce71b9c7ddf5/print',
   },
   {
     name: 'Gemini Certified University Student',
     issuer: 'Google Gemini',
     year: '2025',
     level: 'Specialized',
-    link: 'https://edu.google.accredible.com/8e15cc88-d0f9-4c85-9731-a31a5e3d5046?key=e2dddbc1aef97b03143d482fbf92d9a076c578b7e6697c08ada84d7f711b77cf'
+    domain: 'ai-cloud',
+    link: 'https://edu.google.accredible.com/8e15cc88-d0f9-4c85-9731-a31a5e3d5046?key=e2dddbc1aef97b03143d482fbf92d9a076c578b7e6697c08ada84d7f711b77cf',
   },
   {
-    name: 'Japanese Language Culture I',
-    issuer: 'NPTEL & IIT Kanpur',
-    year: '2023',
-    level: 'Elite Silver',
-    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL23HS120S63630138820060960'
-  },
-  {
-    name: 'Japanese Language Culture II',
-    issuer: 'NPTEL & IIT Kanpur',
-    year: '2023',
-    level: 'Elite Silver',
-    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL23HS123S83630100020060960'
-  },
-  {
-    name: 'Business Japanese & Business Manner (Top 5 in India)',
-    issuer: 'NPTEL & IIT Madras',
+    name: 'Cloud Computing (Top 5% in India)',
+    issuer: 'NPTEL & IIT Kharagpur',
     year: '2024',
     level: 'Elite Silver',
-    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL24HS99S43580042202624814'
+    domain: 'cs-data',
+    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL24CS118S105580332703877751',
   },
   {
     name: 'Data Analytics with Python',
     issuer: 'NPTEL & IIT Roorkee',
     year: '2025',
     level: 'Elite Silver',
-    link: 'https://internalapp.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS17S124600250504209712'
+    domain: 'cs-data',
+    link: 'https://internalapp.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS17S124600250504209712',
+  },
+  {
+    name: 'Blockchain Applications',
+    issuer: 'NPTEL & IIT Kharagpur',
+    year: '2025',
+    level: 'Elite',
+    domain: 'cs-data',
+    link: 'https://internalapp.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS08S64600226504209712',
   },
   {
     name: 'Programming in Java',
     issuer: 'NPTEL & IIT Kharagpur',
     year: '2024',
     level: 'Elite',
-    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL24CS43S105630491630362764'
+    domain: 'cs-data',
+    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL24CS43S105630491630362764',
   },
   {
-    name: 'Frontend Development',
-    issuer: 'Great Learning',
+    name: 'Business Japanese & Business Manner (Top 5 in India)',
+    issuer: 'NPTEL & IIT Madras',
     year: '2024',
-    level: 'Professional',
-    link: 'https://www.mygreatlearning.com/certificate/FRRTXWFA'
+    level: 'Elite Silver',
+    domain: 'japanese-ux',
+    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL24HS99S43580042202624814',
+  },
+  {
+    name: 'Japanese Language Culture I',
+    issuer: 'NPTEL & IIT Kanpur',
+    year: '2023',
+    level: 'Elite Silver',
+    domain: 'japanese-ux',
+    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL23HS120S63630138820060960',
+  },
+  {
+    name: 'Japanese Language Culture II',
+    issuer: 'NPTEL & IIT Kanpur',
+    year: '2023',
+    level: 'Elite Silver',
+    domain: 'japanese-ux',
+    link: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL23HS123S83630100020060960',
   },
   {
     name: 'Foundations of User Experience (UX) Design',
     issuer: 'Google (Coursera)',
     year: '2024',
     level: 'Professional',
-    link: 'https://www.coursera.org/account/accomplishments/verify/SROBW748L210'
+    domain: 'japanese-ux',
+    link: 'https://www.coursera.org/account/accomplishments/verify/SROBW748L210',
+  },
+  {
+    name: 'Frontend Development',
+    issuer: 'Great Learning',
+    year: '2024',
+    level: 'Professional',
+    domain: 'cs-data',
+    link: 'https://www.mygreatlearning.com/certificate/FRRTXWFA',
   },
   {
     name: 'English for Career Development',
     issuer: 'University of Pennsylvania',
     year: '2025',
     level: 'Professional',
-    link: 'https://www.coursera.org/account/accomplishments/verify/5KRVHCUAWT4O'
+    domain: 'japanese-ux',
+    link: 'https://www.coursera.org/account/accomplishments/verify/5KRVHCUAWT4O',
   },
   {
     name: 'International B2B Marketing',
     issuer: 'Coursera',
     year: '2025',
     level: 'Professional',
-    link: 'https://coursera.org/verify/507ECO233YVY'
-  }
+    domain: 'japanese-ux',
+    link: 'https://coursera.org/verify/507ECO233YVY',
+  },
 ];
-
-export const skills = {
-  'Agentic Systems & AI': [
-    'LangGraph & Multi-Agent Swarms',
-    'GraphRAG & Semantic Knowledge Graphs',
-    'FastAPI & Pydantic Validation',
-    'ChromaDB, Pinecone & FAISS Vectors',
-    'OpenAI Whisper & Streaming Audio AI',
-    'Socratic Critic Self-Repair Loops',
-    'Local LLMs (Ollama, HuggingFace)'
-  ],
-  'Full-Stack Architecture': [
-    'Next.js 15 (App Router, SSR/SSG) & React 19',
-    'TypeScript & Web Workers / Streams',
-    'Shopify Liquid, Hydrogen & Storefront APIs',
-    'Turborepo Monorepo Architecture',
-    'WebSockets & Real-time Event Loops',
-    'Node.js AST Parsing & AST Mutation',
-    'TanStack Query & State Architecture',
-    'Vanilla CSS System & Glassmorphism'
-  ],
-  'Cloud, DevOps & Data': [
-    'AWS (EC2)',
-    'Google Cloud Platform (GCP & Vertex AI)',
-    'PostgreSQL, MongoDB & SQLite',
-    'Redis (Distributed Cache & Rate Limiting)',
-    'CI/CD Pipelines & GitHub Actions',
-    'Vercel Edge Network & Serverless',
-    'Core Web Vitals (CWV) & LCP Optimization'
-  ],
-  'Languages & Methodologies': [
-    'Python & TypeScript / JavaScript',
-    'Java & C',
-    'SQL, Bash & Shell Scripting',
-    'Kaizen Incremental Engineering',
-    'RESTful & GraphQL API Standards',
-    'Git Version Control & PR Workflows',
-    'System Design & Technical Architecture'
-  ]
-};
