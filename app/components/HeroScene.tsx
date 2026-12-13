@@ -18,6 +18,14 @@ export default function HeroScene() {
     });
     const initialSize = getSize();
 
+    const probeCanvas = document.createElement('canvas');
+    const hasWebGL = Boolean(
+      probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl')
+    );
+    if (!hasWebGL) {
+      return;
+    }
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
