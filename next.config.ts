@@ -3,8 +3,8 @@ import type { NextConfig } from 'next';
 const isProd = process.env.NODE_ENV === 'production';
 const isVercel = process.env.VERCEL === '1' || process.env.NEXT_PUBLIC_DEPLOY_TARGET === 'vercel';
 const basePath = isProd && !isVercel ? '/my-portfolio' : '';
-const siteUrl = isVercel ? 'https://rafisbm.com/' : 'https://rafi-sbm.github.io/my-portfolio/';
-const siteOrigin = isVercel ? 'https://rafisbm.com' : 'https://rafi-sbm.github.io';
+const siteUrl = 'https://rafisbm.com/';
+const siteOrigin = 'https://rafisbm.com';
 
 const nextConfig: NextConfig = {
   output: 'export',

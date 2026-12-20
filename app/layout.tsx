@@ -17,8 +17,8 @@ const mono = Space_Mono({
 
 const defaultProdBase = process.env.NODE_ENV === 'production' ? '/my-portfolio' : '';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? defaultProdBase;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rafi-sbm.github.io/my-portfolio/';
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://rafi-sbm.github.io';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rafisbm.com/';
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://rafisbm.com';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     siteName: 'Rafi Editions ’26',
     images: [
       {
-        url: `${basePath}/media/og-cover.png`,
+        url: `${SITE_ORIGIN}/media/og-cover.png`,
         width: 1200,
         height: 630,
         alt: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer'
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
     description:
       'Founding AI Engineer at Jaithraya, building AI products and exploring digital memory research.',
-    images: [`${basePath}/media/og-cover.png`]
+    images: [`${SITE_ORIGIN}/media/og-cover.png`]
   },
   robots: {
     index: true,
@@ -104,7 +104,7 @@ const personJsonLd = {
   name: 'Shaik Balaji Mahammad Rafi',
   alternateName: 'Rafi.S.B.M',
   url: SITE_URL,
-  image: `${SITE_ORIGIN}${basePath}/media/profile-rafi.webp`,
+  image: `${SITE_ORIGIN}/media/profile-rafi.webp`,
   jobTitle: 'Founding AI Engineer',
   worksFor: {
     '@type': 'Organization',
