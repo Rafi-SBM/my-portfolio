@@ -15,9 +15,10 @@ const mono = Space_Mono({
   display: 'swap'
 });
 
-const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/my-portfolio' : '';
-const SITE_URL = 'https://rafi-sbm.github.io/my-portfolio/';
+const defaultProdBase = process.env.NODE_ENV === 'production' ? '/my-portfolio' : '';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? defaultProdBase;
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rafi-sbm.github.io/my-portfolio/';
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://rafi-sbm.github.io';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Shaik Balaji Mahammad Rafi', url: 'https://github.com/Rafi-SBM' }],
   creator: 'Shaik Balaji Mahammad Rafi',
-  metadataBase: new URL('https://rafi-sbm.github.io'),
+  metadataBase: new URL(SITE_ORIGIN),
   alternates: {
     canonical: SITE_URL
   },
@@ -103,7 +104,7 @@ const personJsonLd = {
   name: 'Shaik Balaji Mahammad Rafi',
   alternateName: 'Rafi.S.B.M',
   url: SITE_URL,
-  image: `https://rafi-sbm.github.io${basePath}/media/profile-rafi.webp`,
+  image: `${SITE_ORIGIN}${basePath}/media/profile-rafi.webp`,
   jobTitle: 'Founding AI Engineer',
   worksFor: {
     '@type': 'Organization',

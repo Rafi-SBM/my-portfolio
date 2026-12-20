@@ -1,5 +1,5 @@
-const isProd = process.env.NODE_ENV === 'production';
-export const BASE_PATH = isProd ? '/my-portfolio' : '';
+const defaultProdBase = process.env.NODE_ENV === 'production' ? '/my-portfolio' : '';
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? defaultProdBase;
 export const getAsset = (path: string) => `${BASE_PATH}${path.startsWith('/') ? path : '/' + path}`;
 
 export const RESUME_PATH = getAsset('/Resume_Rafi.S.B.M.pdf');
