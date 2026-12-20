@@ -259,6 +259,11 @@ button {
   max-width: 480px;
 }
 
+.form-privacy-note {
+  text-align: right;
+  margin-top: 10px;
+}
+
 .cmd-k-feedback {
   padding: 10px 20px;
   background: rgba(56, 189, 248, 0.12);
@@ -3876,6 +3881,9 @@ button {
     width: auto;
     padding: 12px 24px;
     font-size: 12px;
+  }
+  .form-privacy-note {
+    text-align: left;
   }
 
   .edition-colophon {

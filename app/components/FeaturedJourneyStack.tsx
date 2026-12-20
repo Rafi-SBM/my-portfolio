@@ -384,10 +384,6 @@ export default function FeaturedJourneyStack() {
       <div className="launch-journey-sticky-stage">
         <div className="journey-header-block">
           <h2 className="journey-main-title">Leading with ownership.</h2>
-          <p className="journey-lead-subtitle">
-            A multi-track trajectory spanning founding AI engineering, production commerce systems,
-            scaled data freelancing, campus leadership, and guidance from pioneer researchers.
-          </p>
 
           <div
             className="journey-tracks-nav-bar"

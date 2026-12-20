@@ -1048,19 +1048,7 @@ export default function Portfolio() {
                   >
                     <Github size={15} /> GitHub
                   </a>
-                  <a
-                    href={RESUME_PATH}
-                    download
-                    className="social-pill"
-                    onClick={() => sound.click()}
-                    onMouseEnter={() => sound.hover()}
-                  >
-                    <Download size={15} /> Resume PDF (Apr 2026)
-                  </a>
                 </div>
-                <p className="contact-resume-note">
-                  Note: downloadable PDF reflects the April 2026 baseline prior to joining Jaithraya; latest experience is up to date on this page.
-                </p>
               </div>
 
               <div className="contact-right-col">

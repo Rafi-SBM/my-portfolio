@@ -197,10 +197,10 @@ export default function ContactForm() {
               </>
             )}
           </button>
-          <p className="form-privacy-note">
-            Delivered via EmailJS directly to Rafi. Allowed origins and spam limits are enforced in EmailJS settings.
-          </p>
         </div>
+        <p className="form-privacy-note">
+          Delivered via EmailJS directly to Rafi. Allowed origins and spam limits are enforced in EmailJS settings.
+        </p>
 
         <div aria-live="polite">
           <AnimatePresence>
