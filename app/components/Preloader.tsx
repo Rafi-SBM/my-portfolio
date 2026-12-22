@@ -52,16 +52,6 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
       aria-modal={loaded ? undefined : true}
       aria-label={loaded ? undefined : "Welcome to Shaik Balaji Mahammad Rafi's Portfolio"}
     >
-      {!loaded && (
-        <button
-          type="button"
-          className="preloader-skip-btn"
-          onClick={finishIntro}
-          aria-label="Skip intro animation"
-        >
-          Skip intro
-        </button>
-      )}
       <div className="mac-hello-container">
         <svg
           className="apple-hello-svg"

@@ -1,15 +1,24 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
+import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
   Github,
-  CheckCircle2
+  CheckCircle2,
+  FileText
 } from 'lucide-react';
 import SystemPlayground from './SystemPlayground';
 import { featured, FeaturedSystem } from '../data';
 import { sound } from './AudioEngine';
+
+const VISUAL_TO_CASE_SLUG: Record<FeaturedSystem['visual'], string> = {
+  chimera: 'project-chimera',
+  family: 'know-your-parents',
+  poll: 'live-poll-automation',
+  phoenix: 'project-phoenix'
+};
 
 interface SystemCardProps {
   system: FeaturedSystem;
@@ -59,17 +68,27 @@ function SystemStackCard({ system, style }: SystemCardProps) {
 
           <div className="launch-card-footer">
             <div className="launch-card-actions">
+              <Link
+                href={`/projects/${VISUAL_TO_CASE_SLUG[system.visual]}/`}
+                className="launch-card-btn launch-primary-btn"
+                onClick={() => sound.click()}
+                onMouseEnter={() => sound.hover()}
+              >
+                <FileText size={15} />
+                <span>Read Case Study</span>
+                <ArrowUpRight size={14} />
+              </Link>
               {system.github && (
                 <a
                   href={system.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="launch-card-btn launch-primary-btn"
+                  className="launch-card-btn launch-secondary-btn"
                   onClick={() => sound.click()}
                   onMouseEnter={() => sound.hover()}
                 >
                   <Github size={15} />
-                  <span>Inspect Source Code</span>
+                  <span>Source Code</span>
                   <ArrowUpRight size={14} />
                 </a>
               )}

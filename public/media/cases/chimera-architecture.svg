@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Project Chimera NASA Space Biology 5-Agent Knowledge Engine Architecture">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#0b1521"/>
+    </linearGradient>
+    <marker id="arrowCy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="460" rx="16" fill="url(#cbg)"/>
+  <rect x="1" y="1" width="1118" height="458" rx="15" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="40" y="44" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">SYSTEM ARCHITECTURE // NASA SPACE APPS 2025 KNOWLEDGE GRAPH + 5-AGENT PIPELINE</text>
+  <text x="40" y="72" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700">Project Chimera - Space Biology Multi-Agent Reasoning Engine</text>
+
+  <rect x="44" y="108" width="230" height="190" rx="12" fill="#0d1420" stroke="#334155"/>
+  <text x="62" y="136" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">CLIENT INTERFACES</text>
+  <text x="62" y="162" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="600">Streamlit / React UI</text>
+  <text x="62" y="188" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Role Persona Selector:</text>
+  <text x="62" y="206" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Scientist · Architect · Mgr</text>
+  <text x="62" y="232" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">SSE Activity Logs</text>
+  <text x="62" y="252" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">JWT Auth + Memory</text>
+  <text x="62" y="272" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Knowledge Graph View</text>
+
+  <line x1="274" y1="202" x2="316" y2="202" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCy)"/>
+
+  <rect x="320" y="108" width="470" height="190" rx="12" fill="#0d1420" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="338" y="136" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">5-AGENT ORCHESTRATOR (GOOGLE GEMINI / LANGCHAIN MEMORY)</text>
+
+  <rect x="338" y="156" width="136" height="54" rx="8" fill="#080b12" stroke="#334155"/>
+  <text x="352" y="179" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="600">1. Librarian</text>
+  <text x="352" y="197" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Publication lookup</text>
+
+  <rect x="486" y="156" width="136" height="54" rx="8" fill="#080b12" stroke="#334155"/>
+  <text x="500" y="179" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="600">2. Cartographer</text>
+  <text x="500" y="197" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Knowledge graph link</text>
+
+  <rect x="634" y="156" width="138" height="54" rx="8" fill="#080b12" stroke="#334155"/>
+  <text x="648" y="179" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="600">3. Analyst</text>
+  <text x="648" y="197" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Consensus &amp; gaps</text>
+
+  <rect x="338" y="224" width="210" height="54" rx="8" fill="#080b12" stroke="#334155"/>
+  <text x="352" y="247" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="600">4. Communicator</text>
+  <text x="352" y="265" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Role-tailored brief synthesis</text>
+
+  <rect x="562" y="224" width="210" height="54" rx="8" fill="#080b12" stroke="#c084fc" stroke-opacity="0.45"/>
+  <text x="576" y="247" fill="#c084fc" font-family="sans-serif" font-size="12.5" font-weight="600">5. Orchestrator</text>
+  <text x="576" y="265" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Stateful routing + chat memory</text>
+
+  <line x1="790" y1="202" x2="832" y2="202" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCy)"/>
+
+  <rect x="836" y="108" width="240" height="190" rx="12" fill="#0d1420" stroke="#4ade80" stroke-opacity="0.45"/>
+  <text x="854" y="136" fill="#4ade80" font-family="ui-monospace, monospace" font-size="11">BIOMEDICAL EVIDENCE LAYER</text>
+  <text x="854" y="164" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="600">607 NASA Publications</text>
+  <text x="854" y="190" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">NASA OSDR / GeneLab</text>
+  <text x="854" y="210" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">PubMed radiation studies</text>
+  <text x="854" y="236" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Vector + Hybrid Rerank</text>
+  <text x="854" y="256" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Optional Ollama local run</text>
+
+  <rect x="44" y="324" width="1032" height="96" rx="12" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="64" y="354" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">OUTPUT SYNTHESIS FOCUS</text>
+  <text x="64" y="386" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12.5">Separates Consensus Findings, Cross-Study Contradictions &amp; Research Knowledge Gaps per Scientist/Mission Role</text>
+</svg>

@@ -17,8 +17,10 @@ const mono = Space_Mono({
 
 const defaultProdBase = process.env.NODE_ENV === 'production' ? '/my-portfolio' : '';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? defaultProdBase;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rafisbm.com/';
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://rafisbm.com';
+const CANONICAL_TITLE = 'Shaik Balaji Mahammad Rafi (Rafi S.B.M.) | Founding AI Engineer';
+const CANONICAL_DESCRIPTION =
+  'Official portfolio of Shaik Balaji Mahammad Rafi (Rafi S.B.M.), Founding AI Engineer at Jaithraya. Architecting distributed PostgreSQL & Redis workers, multi-agent LangGraph systems, and personal memory preservation research.';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -28,9 +30,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
-  description:
-    'Portfolio of Shaik Balaji Mahammad Rafi (Rafi.S.B.M), Founding AI Engineer at Jaithraya, building production AI systems, distributed infrastructure, and exploring digital memory research.',
+  title: {
+    default: CANONICAL_TITLE,
+    template: '%s | Rafi S.B.M.'
+  },
+  description: CANONICAL_DESCRIPTION,
   keywords: [
     'Rafi.S.B.M',
     'rafi.s.b.m',
@@ -61,30 +65,28 @@ export const metadata: Metadata = {
   creator: 'Shaik Balaji Mahammad Rafi',
   metadataBase: new URL(SITE_ORIGIN),
   alternates: {
-    canonical: SITE_URL
+    canonical: SITE_ORIGIN
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: SITE_URL,
-    title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
-    description:
-      'Founding AI Engineer at Jaithraya. Applied AI, distributed systems, product engineering, and long-term digital memory research.',
-    siteName: 'Rafi Editions ’26',
+    url: SITE_ORIGIN,
+    title: CANONICAL_TITLE,
+    description: CANONICAL_DESCRIPTION,
+    siteName: 'Shaik Balaji Mahammad Rafi',
     images: [
       {
         url: `${SITE_ORIGIN}/media/og-cover.png`,
         width: 1200,
         height: 630,
-        alt: 'Shaik Balaji Mahammad Rafi — Founding AI Engineer'
+        alt: CANONICAL_TITLE
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shaik Balaji Mahammad Rafi | Founding AI Engineer',
-    description:
-      'Founding AI Engineer at Jaithraya, building AI products and exploring digital memory research.',
+    title: CANONICAL_TITLE,
+    description: CANONICAL_DESCRIPTION,
     images: [`${SITE_ORIGIN}/media/og-cover.png`]
   },
   robots: {
@@ -92,19 +94,22 @@ export const metadata: Metadata = {
     follow: true
   },
   icons: {
-    icon: `${basePath}/favicon.svg`,
-    shortcut: `${basePath}/favicon.svg`,
-    apple: `${basePath}/favicon.svg`
+    icon: [
+      { url: `${basePath}/favicon.svg`, type: 'image/svg+xml' },
+      { url: `${basePath}/icon-96.png`, sizes: '96x96', type: 'image/png' },
+      { url: `${basePath}/favicon.ico`, sizes: 'any' }
+    ],
+    shortcut: `${basePath}/favicon.ico`,
+    apple: `${basePath}/apple-touch-icon.png`
   }
 };
 
-const personJsonLd = {
+const entityPersonJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${SITE_ORIGIN}/#person`,
   name: 'Shaik Balaji Mahammad Rafi',
-  alternateName: 'Rafi.S.B.M',
-  url: SITE_URL,
-  image: `${SITE_ORIGIN}/media/profile-rafi.webp`,
+  alternateName: ['Rafi S.B.M.', 'Rafi SBM', 'S.B.M. Rafi'],
   jobTitle: 'Founding AI Engineer',
   worksFor: {
     '@type': 'Organization',
@@ -113,17 +118,26 @@ const personJsonLd = {
   },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
-    name: 'Vasireddy Venkatadri Institute of Technology (VVIT)'
+    name: 'Vasireddy Venkatadri International Technological University'
   },
-  sameAs: ['https://github.com/Rafi-SBM', 'https://www.linkedin.com/in/rafi-s-b-m/'],
+  url: SITE_ORIGIN,
+  image: `${SITE_ORIGIN}/media/profile-rafi.webp`,
   knowsAbout: [
-    'Artificial Intelligence',
     'Agentic AI',
-    'Distributed Systems',
+    'LangGraph',
     'GraphRAG',
-    'Software Architecture',
-    'Digital Memory Research',
-    'Japanese Language'
+    'Distributed Systems',
+    'PostgreSQL',
+    'Redis',
+    'BullMQ',
+    'TypeScript',
+    'Python'
+  ],
+  sameAs: [
+    'https://in.linkedin.com/in/rafi-s-b-m',
+    'https://www.linkedin.com/in/rafi-s-b-m/',
+    'https://github.com/Rafi-SBM',
+    'https://www.youtube.com/@sbmtech2389'
   ]
 };
 
@@ -137,7 +151,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entityPersonJsonLd) }}
         />
       </head>
       <body className={`${manrope.variable} ${mono.variable}`}>{children}</body>

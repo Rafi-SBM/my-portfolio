@@ -1,0 +1,76 @@
+# Shaik Balaji Mahammad Rafi (Rafi S.B.M.)
+
+> Founding AI Engineer at Jaithraya building distributed PostgreSQL and Redis worker pipelines, multi-agent LLM orchestration systems, and long-horizon personal memory & computational neuroscience infrastructure.
+
+- **Canonical Name**: Shaik Balaji Mahammad Rafi
+- **Known Aliases**: Rafi S.B.M., Rafi SBM, S.B.M. Rafi
+- **Current Role**: Founding AI Engineer at Jaithraya (Oct 2026 - Present)
+- **Canonical Website**: https://rafisbm.com
+- **Primary Contact**: s.b.m.rafi01@gmail.com
+
+---
+
+## Experience
+
+### Jaithraya - Founding AI Engineer (Oct 2026 - Present)
+- Architected distributed PostgreSQL and Redis background worker infrastructure with two-plane BullMQ job queues.
+- Built automated job discovery pipelines spanning 12 ATS platforms with canonical deduplication and grounded Fact-Bank resume synthesis.
+- Achieved an 80% processing time reduction in concurrent LLM matching and resume compilation pipelines.
+- Delivered a 33% query reduction via candidate clustering and deduplication, paired with deterministic matching gates, FinOps guardrails, and full observability.
+
+### Kerala Ayurveda Ltd. - Agentic AI Intern (Jan 2026 - Oct 2026)
+- Contributed to a 52% QoQ PDP-attributed revenue growth (Q2 vs Q1 2026) through high-craft product storytelling and lean storefront engineering.
+- Architected and launched Vaidyam, a 0-to-1 production Shopify storefront featuring custom Liquid snippets, localization drawers, and referral/subscription modules.
+- Built a production blog and serverless article-to-audio pipeline with CDN-cached neural read-aloud (`tts-serverless-service`) and synchronized Web Audio playback.
+- Engineered an adaptive Dosha assessment compressing ~300 classical Prakriti items into a 40-question diagnostic with real-time SVG tri-dosha radar output.
+- Built an OpenAI-compatible FastAPI agentic RAG engine over 35+ classical Ayurvedic texts combining Upstash dense vectors, sparse BM25, Reciprocal Rank Fusion, and DeepEval/Ragas evaluation.
+- Shipped a deterministic Ashtanga yoga and pranayama platform powered by a 10-step engine spanning 242 classical asanas and 32 contraindication categories.
+
+### IIT Ropar - VLED Labs - Summer Intern (May 2025 - Jul 2025)
+- Built a real-time MERN classroom polling platform and WebSocket audio broker decoupled from specific conferencing software.
+- Integrated a 2-stage Whisper-to-LLM pipeline (FastAPI Whisper transcription + LLM poll generation) for live lecture comprehension checks.
+
+---
+
+## Education & Academic Honors
+
+- **B.Tech in Computer Science and Engineering ('26)** - Vasireddy Venkatadri International Technological University (VVIT), 8.97/10 CGPA.
+- **IIT Madras NPTEL Pre-Doc Research Selection (2026)** - Selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc research project: *"Memory, Media, and Affect in an Age of Artificial Intelligence"*.
+- **NPTEL Discipline Star & Business Japanese Top 5 in India** - National academic distinction across computer science and Japanese language coursework.
+- **Google Cloud Agentic AI Day 2025 Grand Finalist** - Selected among 57,000+ participating developers.
+- **ACM Officer** - Organized Spardha 2K24 with 6,500+ participants.
+
+---
+
+## Research Lab & Core Projects
+
+### Active Research Lab
+- **Program**: *Self-Healing, Reproducible Circuit Analysis for Versioned Connectomes*
+- **Mission**: Bridging fault-tolerant distributed software systems and computational neuroscience toward long-horizon structural circuit reproducibility, ethical personal memory preservation, and Digital Immortality foundations (strictly distinguishing verifiable memory abstractions from subjective consciousness).
+- **Details**: https://rafisbm.com/research/
+
+### Selected Systems & Projects
+- **Project Chimera** (`https://rafisbm.com/projects/project-chimera/`): NASA Space Apps 2025 open-source 5-agent engine (Librarian, Cartographer, Analyst, Communicator, Orchestrator) synthesizing consensus, contradictions, and research gaps across 607 space biology publications.
+- **Know Your Parents** (`https://rafisbm.com/projects/know-your-parents/`): MIT-licensed 100% browser-side family story archive using React 19, Dexie/IndexedDB, and offline Transformers.js transcription for ethical personal memory preservation without cloud keys or backend servers.
+- **Live Poll Automation Platform** (`https://rafisbm.com/projects/live-poll-automation/`): pnpm + Turborepo streaming monorepo connecting a React/Vite capture UI, Express WebSocket broker, FastAPI Whisper transcription, and LLM poll generation (IIT Ropar internship).
+- **Project Phoenix** (`https://rafisbm.com/projects/project-phoenix/`): 7-module Python autonomous remediation engine with multi-tier agent memory, AST fault-localization, self-correction loops, sandboxed rollback gates, Ollama testing, and Docker/Kubernetes CI workflows.
+- **PraKul** (`https://prakul.co.in` | `https://rafisbm.com/projects/prakul/`): Built solely end-to-end - Next.js 16 + Turborepo BAMS medical education platform uniting classical Sanskrit curriculum workspaces, Prisma/PostgreSQL, Clerk auth, Razorpay webhooks, Three.js 3D anatomy labs, and deterministic SM-2 study recommendations.
+- **Yuki Voice AI** (`https://rafisbm.com/projects/yuki-voice-agent/`): Full-duplex multilingual voice AI pipeline using LiveKit WebRTC SFU, Silero VAD v5, Whisper Large v3, Groq LLMs, and localized Kokoro-82M ONNX streaming TTS across 7+ languages with custom Japanese G2P normalization.
+- **Vaidyam** (`https://rafisbm.com/projects/vaidyam/`): Production 0-to-1 Shopify storefront with custom Liquid architecture, localization, referral hub, and subscription flows.
+- **PySan** (`https://rafisbm.com/projects/pysan/`): Zero-upload browser-side Python dependency graph analyzer inspecting `Requires-Dist` graphs to prevent deleting load-bearing libraries like `nvidia-cublas`.
+- **Memo no Sekai** (`https://rafisbm.com/projects/memo-no-sekai/`): Next.js 15 local-first Markdown notebook storing memos in IndexedDB with per-memo client-side encryption and opt-in PostgreSQL sync.
+- **Shortcut Sensei** (`https://rafisbm.com/projects/shortcut-sensei/`): 30+ application shortcut learning platform built with React quizzes, Express 5 REST APIs, Supabase/PostgreSQL, and Clerk/OAuth authentication.
+
+---
+
+## Canonical URLs & Verified Profiles
+
+- **Portfolio Home**: https://rafisbm.com
+- **Projects & Case Studies**: https://rafisbm.com/projects/
+- **Research Lab**: https://rafisbm.com/research/
+- **Engineering Journal**: https://rafisbm.com/journal/
+- **LinkedIn**: https://www.linkedin.com/in/rafi-s-b-m/
+- **LinkedIn (Regional Canonical)**: https://in.linkedin.com/in/rafi-s-b-m
+- **GitHub**: https://github.com/Rafi-SBM
+- **YouTube**: https://www.youtube.com/@sbmtech2389
+- **Email**: s.b.m.rafi01@gmail.com

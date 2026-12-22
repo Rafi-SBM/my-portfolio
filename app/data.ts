@@ -1,10 +1,14 @@
-const defaultProdBase = process.env.NODE_ENV === 'production' ? '/my-portfolio' : '';
-export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? defaultProdBase;
-export const getAsset = (path: string) => `${BASE_PATH}${path.startsWith('/') ? path : '/' + path}`;
-
-export const RESUME_PATH = getAsset('/Resume_Rafi.S.B.M.pdf');
-export const PROFILE_PATH = getAsset('/media/profile-rafi.webp');
-export const PROFILE_SM_PATH = getAsset('/media/profile-rafi-sm.webp');
+export {
+  BASE_PATH,
+  SITE_ORIGIN,
+  SITE_URL,
+  getAsset,
+  RESUME_PATH,
+  PROFILE_PATH,
+  PROFILE_SM_PATH,
+  OG_COVER_PATH
+} from './content/assets';
+import { getAsset } from './content/assets';
 
 export interface FeaturedSystem {
   index: string;
@@ -25,12 +29,12 @@ export const featured: FeaturedSystem[] = [
     eyebrow: 'NASA SPACE APPS 2025 // SPACE BIOLOGY',
     title: 'Project Chimera',
     summary:
-      'A 5-agent LangGraph orchestration platform that autonomously synthesizes spaceflight-induced radiation risks, mitochondrial oxidative stress, and cellular senescence across 18+ PubMed genomic datasets.',
+      'A 5-agent research orchestration platform (Librarian, Cartographer, Analyst, Communicator, Orchestrator) synthesizing consensus, contradictions, and gaps across 607 NASA space biology publications.',
     status: 'RESEARCH PROJECT',
     stats: [
       { label: 'Agent Topology', val: '5 Autonomous Roles' },
-      { label: 'Corpus Coverage', val: '18+ PubMed Studies' },
-      { label: 'Validation Approach', val: 'Source Review' }
+      { label: 'Corpus Coverage', val: '607 NASA Studies' },
+      { label: 'Validation Approach', val: 'Persona + Graph' }
     ],
     details: [
       'LangGraph deterministic state machines with Socratic verification loops',
@@ -59,7 +63,7 @@ export const featured: FeaturedSystem[] = [
       'Strict out-of-bounds safety filters protecting confidential personal data'
     ],
     tech: ['TypeScript', 'Next.js', 'Neo4j / NetworkX', 'Whisper', 'Tailwind', 'Web Audio'],
-    github: 'https://github.com/Rafi-SBM/Know-Your-Parents',
+    github: 'https://github.com/Rafi-SBM/Know-your-Parents',
     visual: 'family'
   },
   {
@@ -80,7 +84,7 @@ export const featured: FeaturedSystem[] = [
       'Turborepo monorepo with high-concurrency WebSocket broadcast engine'
     ],
     tech: ['React', 'Node.js', 'FastAPI', 'Whisper AI', 'WebSockets', 'Turborepo', 'MongoDB'],
-    github: 'https://github.com/Rafi-SBM',
+    github: 'https://github.com/Rafi-SBM/poll-automation',
     visual: 'poll'
   },
   {
@@ -101,7 +105,7 @@ export const featured: FeaturedSystem[] = [
       'Audit log telemetry tracking historical code mutations and safety bounds'
     ],
     tech: ['TypeScript', 'Node.js AST', 'Babel Parser', 'Docker Sandboxing', 'FastAPI'],
-    github: 'https://github.com/Rafi-SBM/Project-Phoenix',
+    github: 'https://github.com/Rafi-SBM/project-phoenix',
     visual: 'phoenix'
   }
 ];
@@ -127,9 +131,9 @@ export const additionalProjects: ProjectTool[] = [
   {
     name: 'PraKul',
     tagline:
-      'AI-assisted BAMS Ayurveda medical learning platform integrating NCISM curriculum notes, Sanskrit shloka breakdowns, and active study suites. Co-authored with Prof. (Dr.) Prasanna Kulkarni, Dr. Jyoti Kulkarni, Pranjali K, and Rafi S.B.M.',
-    highlight: 'Co-Author · Education Technology',
-    tech: ['Next.js', 'TypeScript', 'Applied AI', 'Curriculum RAG'],
+      'Digital learning ecosystem for Ayurveda education engineered solely end-to-end (Next.js 16 Turborepo, Prisma/PostgreSQL, SM-2 deterministic study engine, Three.js 3D labs & Razorpay passes) with academic direction from Prof. (Dr.) Prasanna Kulkarni, Dr. Jyoti Kulkarni & Pranjali K.',
+    highlight: 'Sole Engineer · End-to-End Architecture',
+    tech: ['Next.js 16', 'TypeScript', 'Turborepo', 'Prisma / PostgreSQL', 'Three.js', 'Clerk'],
     url: 'https://prakul.co.in/'
   },
   {
@@ -153,7 +157,7 @@ export const additionalProjects: ProjectTool[] = [
     highlight: '2,300+ Shortcuts · Gamified Engine',
     tech: ['React', 'Firebase', 'HTML/CSS', 'Node.js'],
     url: 'https://shortcut-sensei-1305f.web.app/pages/user/login_page_firebase.html',
-    github: 'https://github.com/Rafi-SBM'
+    github: 'https://github.com/Rafi-SBM/Shortcut-Sensei-build'
   },
   {
     name: 'PySan',
@@ -206,9 +210,9 @@ export const kalProjects: KalProjectItem[] = [
     category: 'Clinical AI & Biomechanics Engine',
     badge: 'Flagship Clinical AI • Production Live',
     metrics: [
-      '220+ Classical Asanas Mapped',
-      '100% Medical Contraindication Guardrails',
-      'Dynamic 6-Stage Biomechanical Progression',
+      '242 Classical Asanas Mapped',
+      '32 Contraindication Categories',
+      'Deterministic 10-Step Engine',
       'Live Audio-Visual Breath Pacing Engine'
     ],
     summary:
@@ -244,8 +248,8 @@ export const kalProjects: KalProjectItem[] = [
     category: 'Enterprise LLMs & Dual-Index Hybrid RAG',
     badge: 'OpenAI-Compatible API • Dense + Sparse BM25',
     metrics: [
-      '33 Classical Treatises + 27 Medical Textbooks',
-      'Reciprocal Rank Fusion (RRF) Re-Ranking',
+      '35+ Ayurvedic Texts & References',
+      'DeepEval / Ragas Groundedness Scoring',
       'OpenAI SSE Streaming + Tool Call Traces',
       'Opik Tracing Telemetry (Latency & Cost)'
     ],
@@ -288,9 +292,9 @@ export const kalProjects: KalProjectItem[] = [
     category: 'Production E-Commerce Architecture',
     badge: 'Production Shopify PDP & Storefront',
     metrics: [
+      '52% QoQ PDP Revenue Growth (Q2 vs Q1 2026)',
+      'Vaidyam Storefront Built 0 -> 1',
       'Modular Liquid Component Architecture',
-      'Vaidyam Storefront Built From Scratch',
-      'Flagship Formulations Deployed',
       'Mobile Checkout Conversion Dock'
     ],
     summary:
@@ -314,7 +318,7 @@ export const kalProjects: KalProjectItem[] = [
       }
     ],
     tech: ['Shopify Liquid', 'Vanilla JavaScript', 'Conversion Rate Optimization', 'Core Web Vitals', 'Shopify CDN', 'HTML5/CSS3'],
-    link: 'https://keralaayurveda.com/products/neelibringadi-keram?utm_source=google&utm_medium=cpc&utm_campaign=Google_Shopping_Focus_All_TROAS_PAN_260526&keyword=&product=shopify_ZZ_9694439866681_51079877984569&gad_source=1&gad_campaignid=23877235341&gbraid=0AAAAA-CLweiNo0g3sm4DpNO_96OniNZoc&gclid=CjwKCAjwwL_UBhAjEiwAEhuT5AuVNz1ZPVhvme59vstXQCFeDUpm-hOZw4jK9dcPBPWAIr3KCzHuOBoCdQEQAvD_BwE',
+    link: 'https://keralaayurveda.com/products/neelibringadi-keram',
     linkText: 'View Live Neelibhringadi PDP',
     isFlagship: true
   },
@@ -599,52 +603,52 @@ export const workExperience: ExperienceItem[] = [
   {
     title: 'Founding AI Engineer',
     company: 'Jaithraya',
-    location: 'Remote / India',
-    period: 'Oct 2026 – Present',
+    location: 'Newark, Delaware, USA (Remote)',
+    period: 'Oct 2026 - Present',
     type: 'Full-time',
     badge: 'Founding Engineering & Distributed AI',
     link: 'https://www.jaithraya.com/',
     linkText: 'Visit Jaithraya',
     summary:
-      'Leading product engineering and applied AI systems for an AI career platform automating role discovery, visa-aware eligibility screening, LLM résumé tailoring, and human-assisted application delivery.',
+      'Leading end-to-end engineering of a production AI-powered recruitment platform, owning system architecture, technical strategy, cloud infrastructure, team leadership, and product delivery.',
     achievements: [
-      'Architect and ship end-to-end job discovery, eligibility gating, candidate matching, and structured LLM résumé synthesis pipelines across TypeScript and Node.js.',
-      'Designed distributed background job orchestration with PostgreSQL, Redis, and BullMQ with idempotent retries, failure isolation, and data integrity guarantees.',
-      'Own production infrastructure operations, Render deployments, schema migrations, telemetry, and LLM token/cost optimization across background workers.',
-      'Drive technical planning, code reviews, and release delivery across candidate-facing workflows and internal specialist tooling.'
+      'Architected LLM-driven candidate matching and personalized resume generation pipelines, reducing end-to-end processing time by 80% at unchanged inference costs via concurrent inference, rate-limit orchestration, and deterministic filtering.',
+      'Engineered scalable job discovery infrastructure spanning 12 ATS platforms, reducing daily job-source query requirements by 33% via candidate clustering and cross-source deduplication.',
+      'Designed distributed background job orchestration with PostgreSQL, Redis, and BullMQ with idempotent retries, granular AI/cloud cost attribution, and data integrity guarantees.',
+      'Drive technical planning, code reviews, and release delivery across candidate-facing workflows and internal operator tooling.'
     ],
-    skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Cost Optimization', 'Render', 'System Design']
+    skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Cost Optimization', 'AWS / Cloud', 'System Design']
   },
   {
     title: 'Agentic AI Intern',
     company: 'Kerala Ayurveda Ltd.',
     location: 'Bengaluru, India',
-    period: 'Jan 2026 – Oct 2026',
+    period: 'Jan 2026 - Oct 2026',
     type: 'Internship',
     badge: 'Enterprise AI & Healthcare',
     summary:
-      'Combined applied AI R&D and full-stack commerce engineering across clinical RAG tools, wellness platforms, Shopify storefronts, and edge narration infrastructure.',
+      'Combined Commerce & Product Engineering with Applied AI & Intelligent Systems across production Shopify PDPs, Vaidyam 0->1 storefront, neural read-aloud blogs, clinical RAG, and deterministic wellness tools.',
     achievements: [
-      'Built and launched the Vaidyam Shopify storefront from scratch alongside modular Liquid product detail page engineering for flagship formulations.',
-      'Architected an Agentic RAG pipeline indexing 35+ traditional Ayurvedic texts with OCR extraction, semantic chunking, and clinical tool-calling.',
-      'Built a personalized therapeutic yoga platform with safety guardrails, digital Prakriti/Dosha assessment tools, referral infrastructure, and neural TTS blog audio playback.',
-      'Contributed to product research, competitive analysis, and R&D evaluations guiding consumer wellness feature rollouts.'
+      'Shipped redesigned production Shopify PDPs contributing to 52% QoQ growth in PDP-attributed revenue in Q2 2026 vs. Q1 2026.',
+      'Built and launched the Vaidyam Shopify storefront from 0 -> 1 alongside an end-to-end production blog featuring synchronized highlighting, CDN-cached neural audio, and auto-regeneration on article updates.',
+      'Re-engineered a practitioner-designed Dosha assessment from ~300 questions to 40 with senior Ayurvedic doctors, and built an agentic RAG system over 35+ Ayurvedic texts evaluated with DeepEval/Ragas.',
+      'Designed a personalized Ashtanga yoga platform powered by a 10-step deterministic engine spanning 242 asanas and 32 contraindication categories.'
     ],
-    skills: ['Next.js', 'Agentic RAG', 'OCR Chunking', 'Shopify Liquid', 'Edge TTS', 'Product R&D']
+    skills: ['Next.js', 'Agentic RAG', 'DeepEval / Ragas', 'Shopify Liquid', 'Edge TTS', 'Product R&D']
   },
   {
     title: 'Summer Intern',
-    company: 'DLED - IIT Ropar',
-    location: 'Remote',
-    period: 'May 2025 – July 2025',
+    company: 'IIT Ropar - VLED Labs',
+    location: 'Punjab, India (Remote)',
+    period: 'May 2025 - Jul 2025',
     type: 'Research Internship',
     badge: 'Real-Time Speech AI & LLMs',
     metric: 'Sub-second Streaming',
     summary:
-      'Built end-to-end meeting intelligence systems translating live speech streams into real-time interactive audience polls.',
+      'Built end-to-end classroom intelligence systems translating live spoken lectures into real-time interactive audience polls.',
     achievements: [
-      'Developed an AI-powered poll generation system converting live classroom/meeting speech into real-time interactive audience polls.',
-      'Built full-stack MERN services integrating Whisper transcription, LLM poll extraction, and bidirectional WebSocket broadcasting.',
+      'Engineered a real-time MERN academic polling platform with responsive frontend workflows and low-latency WebSocket state synchronization.',
+      'Developed a 2-stage AI speech-to-poll pipeline (Whisper transcription -> LLM generation) converting live classroom speech into contextual poll questions in real time.',
       'Gained hands-on research and experimentation experience with RAG pipelines, Ollama, LangChain agents, and prompt engineering.',
       'Structured modular workspaces inside a Turborepo monorepo paired with MongoDB persistence and live presenter controls.'
     ],

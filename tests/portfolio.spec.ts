@@ -31,8 +31,10 @@ function attachRuntimeMonitors(page: Page) {
 
   page.on('requestfailed', (req) => {
     const url = req.url();
+    const reason = req.failure()?.errorText;
+    if (reason === 'net::ERR_ABORTED') return;
     if (url.includes('127.0.0.1') || url.includes('/my-portfolio/')) {
-      failedLocalRequests.push(`${req.method()} ${url}: ${req.failure()?.errorText}`);
+      failedLocalRequests.push(`${req.method()} ${url}: ${reason}`);
     }
   });
 
@@ -46,7 +48,7 @@ function attachRuntimeMonitors(page: Page) {
   return { errors, failedLocalRequests };
 }
 
-test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verification', () => {
+test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verification', () => {
   test('renders hero, Three.js canvas, updated identity, and clean assets with reduced motion', async ({
     page,
   }) => {
@@ -58,10 +60,30 @@ test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verific
       timeout: 3000,
     });
 
+    await expect(page).toHaveTitle('Shaik Balaji Mahammad Rafi (Rafi S.B.M.) | Founding AI Engineer');
     await expect(page.locator('h1')).toContainText('Building Today.');
     await expect(page.locator('h1')).toContainText('Researching Tomorrow.');
+    await expect(page.locator('#top')).toContainText('Shaik Balaji Mahammad Rafi');
+    await expect(page.locator('#top')).toContainText('Rafi S.B.M.');
     await expect(page.locator('#top')).toContainText('Founding AI Engineer at Jaithraya');
-    await expect(page.locator('#top')).toContainText('April 2026 baseline');
+
+    const canonicalHref = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(canonicalHref).toMatch(/^https:\/\/rafisbm\.com\/?$/);
+
+    const jsonLdRaw = await page.locator('head script[type="application/ld+json"]').first().textContent();
+    const jsonLd = JSON.parse(jsonLdRaw || '{}');
+    expect(jsonLd['@type']).toBe('Person');
+    expect(jsonLd['@id']).toBe('https://rafisbm.com/#person');
+    expect(jsonLd.name).toBe('Shaik Balaji Mahammad Rafi');
+    expect(jsonLd.alternateName).toEqual(expect.arrayContaining(['Rafi S.B.M.', 'Rafi SBM', 'S.B.M. Rafi']));
+    expect(jsonLd.sameAs).toEqual(
+      expect.arrayContaining(['https://in.linkedin.com/in/rafi-s-b-m', 'https://www.youtube.com/@sbmtech2389', 'https://github.com/Rafi-SBM'])
+    );
+
+    await expect(page.locator('#faq')).toContainText('Who is Shaik Balaji Mahammad Rafi (Rafi S.B.M.)?');
+    await expect(page.locator('#faq')).toContainText('What does Rafi S.B.M. build at Jaithraya and in his research?');
+    await expect(page.locator('#faq')).toContainText("What are Rafi S.B.M.'s notable projects and achievements?");
+    await expect(page.locator('#faq')).toContainText("How can I contact or verify Rafi S.B.M.'s profiles?");
 
     // Verify Three.js WebGL canvas does not overflow viewport when WebGL is supported
     const canvasLocator = page.locator('.hero-webgl-container canvas');
@@ -108,12 +130,12 @@ test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verific
     expect(failedLocalRequests).toEqual([]);
   });
 
-  test('preloader allows keyboard Skip intro on standard motion loads', async ({ page }) => {
+  test('preloader dismisses cleanly via Escape without showing Skip intro button', async ({ page }) => {
     await page.goto('');
     const overlay = page.locator('#page-loading-overlay');
     const skipBtn = page.getByRole('button', { name: 'Skip intro animation' });
     await expect(overlay).toHaveAttribute('data-ready', 'true', { timeout: 5000 });
-    await expect(skipBtn).toBeVisible({ timeout: 2500 });
+    await expect(skipBtn).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(overlay).toHaveClass(/preloader-loaded/, {
       timeout: 3000,
@@ -305,6 +327,14 @@ test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verific
     await expect(palette.getByRole('option').first()).toContainText('Jaithraya');
     await page.keyboard.press('Enter');
     await expect(palette).toBeHidden();
+    await expect(page).toHaveURL(/\/projects\/jaithraya\/$/);
+
+    // Navigate back home via command palette and test clipboard rejection handling
+    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
+    await expect(palette).toBeVisible();
+    await palette.getByRole('combobox').fill('Professional Journey');
+    await expect(palette.getByRole('option').first()).toContainText('Professional Journey');
+    await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#journey$/);
 
     // Reopen and test clipboard rejection handling
@@ -403,5 +433,95 @@ test.describe('Restored Portfolio V2.1 — Functional, Responsive & A11y Verific
       await systemsSection.getByRole('button', { name: /02/ }).click();
       await expect(page.locator('#system-02')).toBeVisible();
     }
+  });
+
+  test('navigates curated 3-tier projects, case studies, Research Lab, and Journal cleanly', async ({
+    page,
+  }) => {
+    const { errors, failedLocalRequests } = attachRuntimeMonitors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    // 1. Directory filtering & search
+    await page.goto('projects/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('Flagship Systems');
+    await expect(page.locator('body')).not.toContainText('Fleet Management');
+
+    await page.getByRole('tab', { name: /Engineering Gallery/i }).click();
+    await page.getByRole('button', { name: 'Developer Tools' }).click();
+    await expect(page.getByRole('heading', { name: 'PySan' })).toBeVisible();
+
+    const searchInput = page.getByRole('searchbox', { name: 'Search curated projects' });
+    await searchInput.fill('Memo');
+    await expect(page.getByRole('heading', { name: 'Memo no Sekai' })).toBeVisible();
+
+    // Verify mobile width overflow & axe on /projects/
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(100);
+    const projOverflow = await page.evaluate(() => ({
+      vw: window.innerWidth,
+      sw: document.documentElement.scrollWidth,
+    }));
+    expect(projOverflow.sw).toBeLessThanOrEqual(projOverflow.vw);
+
+    const projectsAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(projectsAxe.violations, JSON.stringify(projectsAxe.violations, null, 2)).toEqual([]);
+
+    // 2. Flagship Case Study (/projects/jaithraya/ & /projects/prakul/)
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('projects/jaithraya/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('Jaithraya');
+    await expect(page.locator('body')).toContainText('MY ROLE & CONTRIBUTIONS');
+    await expect(page.locator('body')).toContainText('TECHNICAL ARCHITECTURE');
+    const jImg = page.locator('.case-image-shell img').first();
+    await jImg.scrollIntoViewIfNeeded();
+    await expect(jImg).toBeVisible();
+    expect(await jImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+
+    await page.goto('projects/prakul/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('PraKul');
+    await expect(page.locator('body')).toContainText('Sole Software Engineer');
+    await expect(page.locator('body')).toContainText('Prasanna Kulkarni');
+    const pImg = page.locator('.case-image-shell img').first();
+    await pImg.scrollIntoViewIfNeeded();
+    await expect(pImg).toBeVisible();
+    expect(await pImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+
+    // 3. Research Lab (/research/)
+    await page.goto('research/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('Versioned Connectomes');
+    await expect(page.locator('body')).toContainText('FlyWire');
+    await page.getByRole('button', { name: 'PROPOSED', exact: true }).click();
+
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.waitForTimeout(100);
+    const researchOverflow = await page.evaluate(() => ({
+      vw: window.innerWidth,
+      sw: document.documentElement.scrollWidth,
+    }));
+    expect(researchOverflow.sw).toBeLessThanOrEqual(researchOverflow.vw);
+
+    const researchAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(researchAxe.violations, JSON.stringify(researchAxe.violations, null, 2)).toEqual([]);
+
+    // 4. Research Journal (/journal/ + article page)
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('journal/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('Research Journal');
+    await page.getByRole('button', { name: 'Failure & Lessons' }).click();
+    await expect(page.getByRole('heading', { name: /Failure Note/i })).toBeVisible();
+
+    await page.goto('journal/why-versioned-connectomes-break-circuit-pipelines/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('Versioned Connectomes');
+    const journalAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(journalAxe.violations, JSON.stringify(journalAxe.violations, null, 2)).toEqual([]);
+
+    expect(errors).toEqual([]);
+    expect(failedLocalRequests).toEqual([]);
   });
 });

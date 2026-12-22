@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { motion, useScroll, useSpring, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
@@ -9,40 +10,33 @@ import {
   Download,
   Github,
   Linkedin,
-  Menu,
-  X,
-  Volume2,
-  VolumeX,
-  ExternalLink,
+  Youtube,
   Award,
-  Sparkles,
   Cpu,
   Trophy,
   Brain,
   Infinity,
   Database,
-  Network,
-  Briefcase,
-  ChevronDown,
-  Terminal,
-  User
+  FlaskConical,
+  BookOpen
 } from 'lucide-react';
 import Preloader from './components/Preloader';
 const HeroScene = dynamic(() => import('./components/HeroScene'), { ssr: false });
-import FeaturedSystemsStack from './components/FeaturedSystemsStack';
-import FeaturedJourneyStack from './components/FeaturedJourneyStack';
-import HackathonGallery from './components/HackathonGallery';
-import CommandPalette from './components/CommandPalette';
+import { SiteHeader, SiteFooter } from './components/SiteChrome';
+const FeaturedSystemsStack = dynamic(() => import('./components/FeaturedSystemsStack'));
+const FeaturedJourneyStack = dynamic(() => import('./components/FeaturedJourneyStack'));
+const ProjectDirectory = dynamic(() => import('./components/ProjectDirectory'));
+const ResearchJournalList = dynamic(() => import('./components/ResearchJournalList'));
+const HackathonGallery = dynamic(() => import('./components/HackathonGallery'));
 import HolographicCard from './components/HolographicCard';
-import CustomCursor from './components/CustomCursor';
-import ContactForm from './components/ContactForm';
+const CustomCursor = dynamic(() => import('./components/CustomCursor'), { ssr: false });
+const ContactForm = dynamic(() => import('./components/ContactForm'));
 import { sound } from './components/AudioEngine';
 import { navigateToSection } from './lib/navigation';
 import {
   RESUME_PATH,
   PROFILE_PATH,
   PROFILE_SM_PATH,
-  additionalProjects,
   hackathons,
   certifications,
   skills
@@ -70,36 +64,37 @@ const Reveal = ({
   );
 };
 
-interface NavDropdownItem {
-  label: string;
-  href: string;
-  desc: string;
-  icon: React.ReactNode;
-  gradient: string;
-  iconColor: string;
-  badge?: string;
-}
-
-interface NavCategory {
-  id: string;
-  label: string;
-  tagline: string;
-  items: NavDropdownItem[];
-}
-
 export default function Portfolio() {
   const prefersReducedMotion = useReducedMotion();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [audioActive, setAudioActive] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const mobileMenuBtnRef = useRef<HTMLButtonElement | null>(null);
-  const mobileCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [enableHeroScene, setEnableHeroScene] = useState(false);
 
   useEffect(() => {
-    setAudioActive(sound.isEnabled());
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    const activate = () => setEnableHeroScene(true);
 
+    if (typeof win.requestIdleCallback === 'function') {
+      idleId = win.requestIdleCallback(activate, { timeout: 650 });
+    } else {
+      timeoutId = setTimeout(activate, 350);
+    }
+
+    return () => {
+      if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     const handleHashNavigation = () => {
       if (window.location.hash) {
         navigateToSection(window.location.hash, false);
@@ -110,7 +105,7 @@ export default function Portfolio() {
       requestAnimationFrame(handleHashNavigation);
     }
 
-    document.title = 'Shaik Balaji Mahammad Rafi | Founding AI Engineer';
+    document.title = 'Shaik Balaji Mahammad Rafi (Rafi S.B.M.) | Founding AI Engineer';
 
     const handleScroll = () => {
       const heroEl = document.getElementById('top') || document.querySelector('.edition-hero');
@@ -122,162 +117,30 @@ export default function Portfolio() {
       }
     };
 
-    const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpenDropdown(null);
-        setMenuOpen(false);
-      }
-    };
-
     window.addEventListener('hashchange', handleHashNavigation);
     window.addEventListener('popstate', handleHashNavigation);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('keydown', handleGlobalKeyDown);
     handleScroll();
 
     return () => {
       window.removeEventListener('hashchange', handleHashNavigation);
       window.removeEventListener('popstate', handleHashNavigation);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('keydown', handleGlobalKeyDown);
     };
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const focusTimer = setTimeout(() => {
-      mobileCloseBtnRef.current?.focus();
-    }, 30);
-
-    return () => {
-      clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [menuOpen]);
-
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-    closeMenu = false
+    href: string
   ) => {
     sound.click();
     if (!href.startsWith('#')) return;
     e.preventDefault();
-    setOpenDropdown(null);
-    if (closeMenu) {
-      setMenuOpen(false);
-      setTimeout(() => {
-        navigateToSection(href, true);
-      }, 45);
-    } else {
-      navigateToSection(href, true);
-    }
+    navigateToSection(href, true);
   };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-
-  const toggleAudio = () => {
-    const next = sound.toggle();
-    setAudioActive(next);
-  };
-
-  const navCategories: NavCategory[] = [
-    {
-      id: 'overview',
-      label: 'Overview',
-      tagline: 'PROFILE & PHILOSOPHY',
-      items: [
-        {
-          label: 'About Me',
-          href: '#about',
-          desc: 'Academic profile, leadership trajectory & core values',
-          icon: <User size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.15))',
-          iconColor: '#38bdf8'
-        },
-        {
-          label: 'Engineering Philosophy',
-          href: '#mission',
-          desc: 'First-principles manifesto, Kaizen discipline & digital substrate',
-          icon: <Brain size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(147, 51, 234, 0.15))',
-          iconColor: '#c084fc'
-        }
-      ]
-    },
-    {
-      id: 'systems',
-      label: 'Systems & Tools',
-      tagline: 'PRODUCTION ARCHITECTURES',
-      items: [
-        {
-          label: 'Featured Systems',
-          href: '#systems',
-          desc: 'NASA Chimera, GraphRAG, Speech AI & Project Phoenix',
-          icon: <Cpu size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.15))',
-          iconColor: '#38bdf8'
-        },
-        {
-          label: 'Production & Open Source',
-          href: '#tools',
-          desc: 'Jaithraya, PraKul, Vaidyam, Memo no Sekai & PySan',
-          icon: <Terminal size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.15))',
-          iconColor: '#fbbf24'
-        }
-      ]
-    },
-    {
-      id: 'journey',
-      label: 'Journey & Honors',
-      tagline: 'EXPERIENCE & VALIDATION',
-      items: [
-        {
-          label: 'Professional Journey',
-          href: '#journey',
-          desc: 'Work Experience, Freelancing, Leadership & Mentor Learnings',
-          icon: <Briefcase size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(129, 140, 248, 0.22), rgba(56, 189, 248, 0.15))',
-          iconColor: '#818cf8'
-        },
-        {
-          label: 'Hackathons & Honors',
-          href: '#hackathons',
-          desc: 'Google Cloud Grand Finalist & NASA Space Apps Global',
-          icon: <Trophy size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(234, 88, 12, 0.15))',
-          iconColor: '#facc15'
-        }
-      ]
-    },
-    {
-      id: 'expertise',
-      label: 'Expertise',
-      tagline: 'STACK & CERTIFICATION',
-      items: [
-        {
-          label: 'Technical Capabilities',
-          href: '#capabilities',
-          desc: 'Multi-agent swarms, verifiable graph memory & cloud infrastructure',
-          icon: <Network size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.15))',
-          iconColor: '#38bdf8'
-        },
-        {
-          label: 'Verified Certifications',
-          href: '#certifications',
-          desc: 'Google Cloud, AWS, IITs NPTEL & Columbia University',
-          icon: <Award size={17} />,
-          gradient: 'linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(5, 150, 105, 0.15))',
-          iconColor: '#34d399'
-        }
-      ]
-    }
-  ];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -289,256 +152,11 @@ export default function Portfolio() {
       <CustomCursor />
       <motion.div className="scroll-progress-bar" style={{ scaleX }} />
 
-      <header className="edition-header">
-        <a
-          href="#top"
-          className="edition-logo"
-          onClick={(e) => handleAnchorClick(e, '#top')}
-          onMouseEnter={() => sound.hover()}
-        >
-          <span className="logo-box">R</span>
-          <span className="logo-text">
-            <b>RAFI</b> EDITIONS ’26
-          </span>
-        </a>
-
-        <nav className="desktop-nav" aria-label="Main Navigation">
-          {navCategories.map((cat) => {
-            const isOpen = openDropdown === cat.id;
-            return (
-              <div
-                key={cat.id}
-                className={`nav-category-group ${isOpen ? 'open' : ''}`}
-                onMouseEnter={() => {
-                  if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
-                  sound.hover();
-                  setOpenDropdown(cat.id);
-                }}
-                onMouseLeave={() => {
-                  dropdownTimeoutRef.current = setTimeout(() => {
-                    setOpenDropdown(null);
-                  }, 180);
-                }}
-              >
-                <button
-                  type="button"
-                  className={`nav-category-trigger ${isOpen ? 'active' : ''}`}
-                  aria-expanded={isOpen}
-                  onClick={() => {
-                    sound.click();
-                    setOpenDropdown(isOpen ? null : cat.id);
-                  }}
-                >
-                  <span>{cat.label}</span>
-                  <ChevronDown size={13} className="nav-chevron" />
-                </button>
-
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      className="nav-dropdown-menu"
-                      initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <div className="nav-dropdown-header">
-                        <span className="nav-dropdown-tagline">{cat.tagline}</span>
-                        <span className="nav-dropdown-dot" />
-                      </div>
-
-                      <div className="nav-dropdown-items-stack">
-                        {cat.items.map((item) => (
-                          <a
-                            key={item.label}
-                            href={item.href}
-                            className="nav-dropdown-item"
-                            onClick={(e) => handleAnchorClick(e, item.href)}
-                          >
-                            <div
-                              className="nav-item-icon-box"
-                              style={{
-                                background: item.gradient,
-                                color: item.iconColor
-                              }}
-                            >
-                              {item.icon}
-                            </div>
-                            <div className="nav-item-text">
-                              <div className="nav-item-title-row">
-                                <span className="nav-item-title">{item.label}</span>
-                                {item.badge && (
-                                  <span className="nav-item-badge">{item.badge}</span>
-                                )}
-                                <ArrowUpRight size={13} className="nav-item-arrow" />
-                              </div>
-                              <span className="nav-item-desc">{item.desc}</span>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-
-          <a
-            href="#contact"
-            className="nav-category-trigger"
-            onClick={(e) => handleAnchorClick(e, '#contact')}
-            onMouseEnter={() => sound.hover()}
-          >
-            <span>Contact</span>
-          </a>
-        </nav>
-
-        <div className="header-actions">
-          <CommandPalette />
-
-          <button
-            type="button"
-            className="audio-toggle-btn"
-            onClick={toggleAudio}
-            title={audioActive ? 'Mute audio feedback' : 'Enable haptic audio feedback'}
-            aria-label="Toggle audio"
-          >
-            {audioActive ? <Volume2 size={16} /> : <VolumeX size={16} />}
-          </button>
-
-          <a
-            className="resume-pill-btn"
-            href={RESUME_PATH}
-            download
-            onClick={() => sound.click()}
-            onMouseEnter={() => sound.hover()}
-          >
-            <Download size={14} /> Resume
-          </a>
-
-          <button
-            ref={mobileMenuBtnRef}
-            type="button"
-            className="mobile-menu-btn"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => {
-              sound.click();
-              setMenuOpen(!menuOpen);
-            }}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              id="mobile-navigation"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile Navigation"
-              className="mobile-nav-drawer"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-            >
-              <div className="mobile-drawer-topbar">
-                <span className="mobile-nav-group-title">NAVIGATION</span>
-                <button
-                  ref={mobileCloseBtnRef}
-                  type="button"
-                  className="mobile-drawer-close-btn"
-                  onClick={() => {
-                    sound.click();
-                    setMenuOpen(false);
-                    mobileMenuBtnRef.current?.focus();
-                  }}
-                  aria-label="Close Navigation Menu"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <nav className="mobile-nav-categories" aria-label="Mobile Navigation">
-                {navCategories.map((cat) => (
-                  <div key={cat.id} className="mobile-nav-group">
-                    <div className="mobile-nav-group-title">{cat.label}</div>
-                    {cat.items.map((item) => (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        className="mobile-nav-item"
-                        onClick={(e) => handleAnchorClick(e, item.href, true)}
-                      >
-                        <div
-                          className="mobile-nav-item-icon"
-                          style={{
-                            background: item.gradient,
-                            color: item.iconColor
-                          }}
-                        >
-                          {item.icon}
-                        </div>
-                        <div className="mobile-nav-item-content">
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <span className="mobile-nav-item-title">{item.label}</span>
-                            {item.badge && (
-                              <span className="nav-item-badge">{item.badge}</span>
-                            )}
-                          </div>
-                          <span className="mobile-nav-item-desc">{item.desc}</span>
-                        </div>
-                        <ArrowUpRight size={15} className="text-muted" />
-                      </a>
-                    ))}
-                  </div>
-                ))}
-                <div className="mobile-nav-group">
-                  <div className="mobile-nav-group-title">DIRECT CONNECT</div>
-                  <a
-                    href="#contact"
-                    className="mobile-nav-item"
-                    onClick={(e) => handleAnchorClick(e, '#contact', true)}
-                  >
-                    <div className="mobile-nav-item-icon">
-                      <Sparkles size={16} />
-                    </div>
-                    <div className="mobile-nav-item-content">
-                      <span className="mobile-nav-item-title">Contact & Inquiries</span>
-                      <span className="mobile-nav-item-desc">Reach out for engineering roles</span>
-                    </div>
-                    <ArrowUpRight size={15} className="text-muted" />
-                  </a>
-                </div>
-              </nav>
-              <div className="mobile-nav-footer">
-                <a
-                  href="mailto:s.b.m.rafi01@gmail.com"
-                  className="mobile-contact-btn"
-                  onClick={() => sound.click()}
-                >
-                  s.b.m.rafi01@gmail.com
-                </a>
-                <a
-                  href={RESUME_PATH}
-                  download
-                  className="mobile-resume-btn"
-                  onClick={() => sound.click()}
-                >
-                  <Download size={16} /> Download Resume PDF
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+      <SiteHeader isHome />
 
       <main id="content">
         <section className="edition-hero" id="top">
-          <HeroScene />
+          {enableHeroScene ? <HeroScene /> : null}
 
           <div className="hero-monumental-stage">
             <motion.h1
@@ -557,10 +175,16 @@ export default function Portfolio() {
               animate={{ opacity: 1, y: 0 }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.85, delay: 0.4 }}
             >
-              <strong>Shaik Balaji Mahammad Rafi</strong> — Founding AI Engineer at <strong>Jaithraya</strong>.
-              Architecting distributed PostgreSQL &amp; Redis workers, production multi-agent systems,
-              and long-horizon personal memory &amp; digital immortality research.
+              <strong>Shaik Balaji Mahammad Rafi</strong> (<strong>Rafi S.B.M.</strong>) - Founding AI Engineer at <strong>Jaithraya</strong>.
             </motion.p>
+
+            <div className="hero-dimensions-strip" aria-label="Core Positioning Dimensions">
+              <span>Production Engineering</span>
+              <span aria-hidden="true">·</span>
+              <span>Applied AI &amp; Distributed Systems</span>
+              <span aria-hidden="true">·</span>
+              <span>Versioned Connectomes &amp; Digital Memory Research</span>
+            </div>
 
             <motion.div
               className="hero-action-cluster"
@@ -568,23 +192,23 @@ export default function Portfolio() {
               animate={{ opacity: 1, y: 0 }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.75, delay: 0.55 }}
             >
-              <a
-                href="#mission"
+              <Link
+                href="/projects/"
                 className="hero-primary-btn"
-                onClick={(e) => handleAnchorClick(e, '#mission')}
+                onClick={() => sound.click()}
                 onMouseEnter={() => sound.hover()}
               >
-                The Lifelong Mission <Infinity size={15} />
-              </a>
+                Explore Case Studies <ArrowUpRight size={15} />
+              </Link>
 
-              <a
-                href="#systems"
+              <Link
+                href="/research/"
                 className="hero-secondary-btn"
-                onClick={(e) => handleAnchorClick(e, '#systems')}
+                onClick={() => sound.click()}
                 onMouseEnter={() => sound.hover()}
               >
-                Explore Systems <ArrowUpRight size={15} />
-              </a>
+                <FlaskConical size={15} /> Research Lab
+              </Link>
 
               <a
                 href={RESUME_PATH}
@@ -596,20 +220,9 @@ export default function Portfolio() {
                 <Download size={15} /> Resume PDF
               </a>
             </motion.div>
-
-            <p className="hero-resume-note">
-              Résumé PDF reflects the April 2026 baseline prior to joining Jaithraya.
-            </p>
           </div>
 
           <div className="hero-bottom-bar">
-            <div className="hero-statement">
-              <p>
-                <strong>Featured System Architectures</strong> — Production workers at Jaithraya &amp;
-                Kerala Ayurveda alongside open multi-agent research prototypes.
-              </p>
-            </div>
-
             <div className="hero-system-index">
               <a
                 href="#about"
@@ -623,36 +236,36 @@ export default function Portfolio() {
                 onClick={(e) => handleAnchorClick(e, '#mission')}
                 onMouseEnter={() => sound.hover()}
               >
-                <b>01</b> Lifelong Mission
+                <b>01</b> Research Lab &amp; Mission
               </a>
               <a
-                href="#capabilities"
-                onClick={(e) => handleAnchorClick(e, '#capabilities')}
+                href="#tools"
+                onClick={(e) => handleAnchorClick(e, '#tools')}
                 onMouseEnter={() => sound.hover()}
               >
-                <b>02</b> Capabilities Radar
-              </a>
-              <a
-                href="#certifications"
-                onClick={(e) => handleAnchorClick(e, '#certifications')}
-                onMouseEnter={() => sound.hover()}
-              >
-                <b>03</b> Verified Credentials
+                <b>02</b> Case Studies &amp; Tiers
               </a>
               <a
                 href="#journey"
                 onClick={(e) => handleAnchorClick(e, '#journey')}
                 onMouseEnter={() => sound.hover()}
               >
-                <b>04</b> Work Experience
+                <b>03</b> Work Experience
               </a>
               <a
                 href="#hackathons"
                 onClick={(e) => handleAnchorClick(e, '#hackathons')}
                 onMouseEnter={() => sound.hover()}
               >
-                <b>05</b> Global Hackathons
+                <b>04</b> Global Hackathons
               </a>
+              <Link
+                href="/journal/"
+                onClick={() => sound.click()}
+                onMouseEnter={() => sound.hover()}
+              >
+                <b>05</b> Research Journal
+              </Link>
             </div>
           </div>
         </section>
@@ -675,6 +288,8 @@ export default function Portfolio() {
                     sizes="(max-width: 768px) 92vw, 380px"
                     alt="Shaik Balaji Mahammad Rafi"
                     className="profile-img"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -687,25 +302,32 @@ export default function Portfolio() {
               <div className="about-bio-column">
                 <div className="about-bio-text">
                   <p>
-                    I&apos;m <strong>Shaik Balaji Mahammad Rafi</strong>, Founding AI Engineer at{' '}
-                    <strong className="text-highlight">Jaithraya</strong> and a 2026 Computer Science
-                    graduate (B.Tech, VVIT, <strong>8.97 CGPA</strong>). My engineering focuses on
-                    distributed job discovery pipelines, structured LLM document generation, and reliable
-                    PostgreSQL + Redis + BullMQ systems.
+                    <strong>Shaik Balaji Mahammad Rafi</strong> (commonly known as{' '}
+                    <strong>Rafi S.B.M.</strong> or <strong>Rafi SBM</strong>) is Founding AI Engineer
+                    at <strong className="text-highlight">Jaithraya</strong> and a 2026 B.Tech Computer
+                    Science and Engineering graduate of Vasireddy Venkatadri International Technological
+                    University (VVIT, <strong>8.97/10 CGPA</strong>). Previously an Agentic AI Intern
+                    at Kerala Ayurveda Ltd., a Summer Intern at IIT Ropar - VLED Labs, and sole software
+                    engineer of PraKul, he has been recognized as a Google Cloud Agentic AI Day Grand
+                    Finalist, selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc
+                    research project <em>&ldquo;Memory, Media, and Affect in an Age of Artificial
+                    Intelligence&rdquo;</em>, and honored as an NPTEL Discipline Star.
                   </p>
                   <p>
-                    Before leading platform architecture at Jaithraya, I shipped the zero-to-launch{' '}
-                    <strong className="text-highlight">Vaidyam</strong> storefront and Ayurvedic Agentic RAG at{' '}
-                    <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>, engineered a real-time
-                    speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>,
-                    co-authored <strong className="text-highlight">PraKul</strong>, and competed in
-                    Bengaluru as a <strong className="text-highlight">Google Cloud Agentic AI Day Grand Finalist</strong>.
+                    At <strong className="text-highlight">Jaithraya</strong>, I lead distributed job
+                    discovery spanning 12 ATS platforms, deterministic eligibility filtering, and concurrent
+                    LLM resume pipelines cutting end-to-end processing time by 80% on PostgreSQL, Redis,
+                    and BullMQ. Previously, I delivered redesigned production Shopify PDPs (52% QoQ growth
+                    in PDP-attributed revenue Q2 vs Q1 2026), built the zero-to-launch{' '}
+                    <strong className="text-highlight">Vaidyam</strong> storefront, and engineered a
+                    242-asana deterministic yoga platform &amp; Ayurvedic Agentic RAG (DeepEval/Ragas) at{' '}
+                    <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>, plus a real-time
+                    speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>.
                   </p>
                   <p>
                     Guided by <em>Kaizen</em> (continuous incremental improvement), I study Japanese alongside
-                    engineering — earning an <strong>Elite Silver Medal (Top 5 in India)</strong> in Business
-                    Japanese from NPTEL &amp; IIT Madras — while dedicating my long-term research curiosity
-                    to human memory preservation and digital continuity.
+                    engineering while focusing my research direction on reproducible circuit analysis for
+                    versioned connectomes and ethical long-horizon personal memory systems.
                   </p>
                 </div>
 
@@ -737,13 +359,44 @@ export default function Portfolio() {
             <h2 className="mission-main-heading">
               Preserving Human Legacy:
               <br />
-              <span className="hero-gradient-text">Digital Immortality.</span>
+              <span className="hero-gradient-text">Digital Immortality &amp; Connectomes Lab.</span>
             </h2>
             <p className="mission-lead-manifesto">
-              A lifelong applied research direction exploring how multimodal archives, verifiable personal
-              knowledge graphs, and ethical cognitive models might preserve human memory and intellectual
-              continuity across decades.
+              A lifelong applied research direction exploring how verifiable personal memory graphs,
+              fault-tolerant circuit analysis for versioned connectomes, and ethical cognitive models
+              can endure across decades - without confusing engineering substrates with subjective consciousness.
             </p>
+
+            <div className="active-research-callout">
+              <div className="callout-badge-row">
+                <span className="tool-highlight-badge">ACTIVE RESEARCH LAB DIRECTION</span>
+                <span className="research-status-tag status-badge-progress">IN PROGRESS / PROPOSED</span>
+              </div>
+              <h3>Self-Healing, Reproducible Circuit Analysis for Versioned Connectomes</h3>
+              <p>
+                Investigating version-aware DAGs, content-addressed lineage diffs across open EM datasets
+                (FlyWire, H01, MICrONS), and sandbox-gated operator repair so proofreading updates do not
+                silently invalidate downstream circuit findings.
+              </p>
+              <div className="callout-actions">
+                <Link
+                  href="/research/"
+                  className="launch-card-btn launch-primary-btn"
+                  onClick={() => sound.click()}
+                >
+                  <FlaskConical size={15} />
+                  <span>Open Research Lab</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+                <Link
+                  href="/journal/why-versioned-connectomes-break-circuit-pipelines/"
+                  className="case-study-cta-link"
+                  onClick={() => sound.click()}
+                >
+                  Read Research Note <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
 
             <div className="mission-pillars-grid">
               <div className="mission-card">
@@ -764,13 +417,13 @@ export default function Portfolio() {
                 <div className="mission-card-icon">
                   <Brain size={22} className="text-purple" />
                 </div>
-                <h3 className="mission-card-title">Pillar 02: Cognitive Modeling</h3>
+                <h3 className="mission-card-title">Pillar 02: Cognitive &amp; Circuit Modeling</h3>
                 <p className="mission-card-desc">
-                  Studying persona representation as faithful retrieval over an individual&apos;s grounded reasoning style and values — distinct from consciousness transfer itself.
+                  Studying reproducible circuit analysis over versioned connectomes and grounded retrieval over reasoning styles - distinct from consciousness transfer itself.
                 </p>
                 <div className="mission-card-meta">
                   <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Project Chimera Prototypes</span>
+                  <span className="meta-val">Connectomes Lab &amp; Chimera</span>
                 </div>
               </div>
 
@@ -778,9 +431,9 @@ export default function Portfolio() {
                 <div className="mission-card-icon">
                   <Infinity size={22} className="text-emerald" />
                 </div>
-                <h3 className="mission-card-title">Pillar 03: Longevity Substrate</h3>
+                <h3 className="mission-card-title">Pillar 03: Longevity &amp; Self-Healing Substrate</h3>
                 <p className="mission-card-desc">
-                  Resilient, format-agnostic storage architectures designed so personal archives remain readable and verifiable across shifting compute and storage generations.
+                  Content-addressed storage and sandbox-verified repair pipelines designed so archives and scientific analyses survive schema evolution across decades.
                 </p>
                 <div className="mission-card-meta">
                   <span className="meta-tag">GROUNDED IN</span>
@@ -791,7 +444,7 @@ export default function Portfolio() {
 
             <div className="mission-quote-box">
               <p className="mission-quote-text">
-                &ldquo;Memory preservation is an engineering discipline: building ethical, verifiable digital archives so lived wisdom endures beyond biological fragility — while remaining honest about the philosophical boundary between identity, memory, and consciousness.&rdquo;
+                &ldquo;Memory preservation is an engineering discipline: building ethical, verifiable digital archives so lived wisdom endures beyond biological fragility - while remaining honest about the philosophical boundary between identity, memory, and consciousness.&rdquo;
               </p>
               <div className="mission-lineage-tags">
                 <span className="lineage-label">INTELLECTUAL LINEAGE:</span>
@@ -799,9 +452,9 @@ export default function Portfolio() {
                 <span>•</span>
                 <span>Gordon Bell (MyLifeBits)</span>
                 <span>•</span>
-                <span>Ray Kurzweil</span>
+                <span>Dorkenwald / FlyWire</span>
                 <span>•</span>
-                <span>Berggruen Institute</span>
+                <span>Shapson-Coe / H01</span>
               </div>
             </div>
           </Reveal>
@@ -811,59 +464,18 @@ export default function Portfolio() {
 
         <section className="edition-tools-section" id="tools">
           <Reveal>
-            <div className="section-overline">FEATURED PROJECTS &amp; OPEN SOURCE</div>
+            <div className="section-overline">CURATED PROJECTS // THREE-TIER ARCHITECTURE</div>
             <h2 className="section-heading">
-              Production applications.
+              Flagship case studies &amp;
               <br />
-              Engineered for impact.
+              production engineering.
             </h2>
             <p className="section-sub">
-              Production platforms, gamified learning apps, in-browser AST static analyzers, and developer tools.
+              Prioritized into Flagship Case Studies (deep architecture &amp; trade-offs), a filterable
+              Engineering Gallery, and an indexed Archive of prototypes.
             </p>
 
-            <div className="tools-grid">
-              {additionalProjects.map((p) => (
-                <HolographicCard key={p.name} className="tool-card">
-                  <article className="tool-card-inner">
-                    <div className="tool-top-row">
-                      <span className="tool-highlight-badge">{p.highlight}</span>
-                      {p.url && (
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="tool-external-link"
-                          aria-label={`Open ${p.name}`}
-                          onClick={() => sound.click()}
-                          onMouseEnter={() => sound.hover()}
-                        >
-                          <ExternalLink size={16} />
-                        </a>
-                      )}
-                    </div>
-                    <h3 className="tool-name">{p.name}</h3>
-                    <p className="tool-tagline">{p.tagline}</p>
-                    <div className="tool-tech-list">
-                      {p.tech.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
-                    {p.github && (
-                      <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="tool-github-link"
-                        onClick={() => sound.click()}
-                        onMouseEnter={() => sound.hover()}
-                      >
-                        <Github size={14} /> Code <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                  </article>
-                </HolographicCard>
-              ))}
-            </div>
+            <ProjectDirectory compact />
           </Reveal>
         </section>
 
@@ -1005,6 +617,30 @@ export default function Portfolio() {
           </Reveal>
         </section>
 
+        <section className="edition-journal-section" id="journal">
+          <Reveal>
+            <div className="tier-header-row">
+              <div>
+                <div className="section-overline">RESEARCH JOURNAL &amp; ENGINEERING NOTES</div>
+                <h2 className="section-heading">
+                  Writing on systems, failures &amp;
+                  <br />
+                  computational connectomics.
+                </h2>
+              </div>
+              <Link
+                href="/journal/"
+                className="tier-view-all-link"
+                onClick={() => sound.click()}
+              >
+                <BookOpen size={14} /> Open Full Journal <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            <ResearchJournalList compact limit={3} />
+          </Reveal>
+        </section>
+
         <section className="edition-contact-section" id="contact">
           <Reveal>
             <div className="section-overline">INITIATE COLLABORATION</div>
@@ -1048,6 +684,16 @@ export default function Portfolio() {
                   >
                     <Github size={15} /> GitHub
                   </a>
+                  <a
+                    href="https://www.youtube.com/@sbmtech2389"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-pill"
+                    onClick={() => sound.click()}
+                    onMouseEnter={() => sound.hover()}
+                  >
+                    <Youtube size={15} /> YouTube
+                  </a>
                 </div>
               </div>
 
@@ -1056,6 +702,96 @@ export default function Portfolio() {
               </div>
             </div>
           </Reveal>
+        </section>
+
+        <section className="edition-faq-section" id="faq" aria-labelledby="faq-heading">
+          <div className="section-overline">ENTITY OVERVIEW &amp; FAQ</div>
+          <h2 id="faq-heading" className="section-heading">
+            About Rafi S.B.M. &amp; Core Focus
+          </h2>
+
+          <div className="faq-grid faq-grid-two">
+            <article className="faq-card">
+              <h3>Who is Shaik Balaji Mahammad Rafi (Rafi S.B.M.)?</h3>
+              <p>
+                <strong>Shaik Balaji Mahammad Rafi</strong> (also known as{' '}
+                <strong>Rafi S.B.M.</strong>, <strong>Rafi SBM</strong>, or{' '}
+                <strong>S.B.M. Rafi</strong>) is a Founding AI Engineer at{' '}
+                <strong>Jaithraya</strong> and a 2026 B.Tech CSE graduate from Vasireddy Venkatadri
+                International Technological University (VVIT, 8.97/10 CGPA). He previously worked as
+                an Agentic AI Intern at Kerala Ayurveda Ltd., Summer Intern at IIT Ropar - VLED Labs,
+                and was selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc
+                research project on Memory, Media, and Affect in AI.
+              </p>
+            </article>
+
+            <article className="faq-card">
+              <h3>What does Rafi S.B.M. build at Jaithraya and in his research?</h3>
+              <p>
+                At <strong>Jaithraya</strong>, he architects distributed PostgreSQL, Redis, and BullMQ
+                pipelines spanning 12 ATS platforms alongside concurrent LLM candidate matching and
+                resume generation systems (reducing processing time by 80%). In independent research,
+                he investigates{' '}
+                <em>Self-Healing, Reproducible Circuit Analysis for Versioned Connectomes</em> and
+                local-first personal memory preservation toward ethical digital continuity.
+              </p>
+            </article>
+
+            <article className="faq-card">
+              <h3>What are Rafi S.B.M.&apos;s notable projects and achievements?</h3>
+              <p>
+                Notable systems include <strong>PraKul</strong> (built end-to-end),{' '}
+                <strong>Project Chimera</strong> (NASA Space Apps LangGraph &amp; GraphRAG engine),{' '}
+                <strong>Know Your Parents</strong> (zero-cloud local-first family memory archive),{' '}
+                <strong>Yuki</strong> (LiveKit WebRTC &amp; Kokoro-82M voice AI),{' '}
+                <strong>Live Poll Automation Platform</strong> (IIT Ropar),{' '}
+                <strong>Project Phoenix</strong>, and <strong>Vaidyam</strong>. Honors include Google
+                Cloud Agentic AI Day 2025 Grand Finalist (57,000+ developers) and NPTEL Discipline Star.
+              </p>
+            </article>
+
+            <article className="faq-card">
+              <h3>How can I contact or verify Rafi S.B.M.&apos;s profiles?</h3>
+              <p>
+                Email{' '}
+                <a href="mailto:s.b.m.rafi01@gmail.com" className="inline-cyan-link">
+                  s.b.m.rafi01@gmail.com
+                </a>
+                , inspect official profiles on{' '}
+                <a
+                  href="https://in.linkedin.com/in/rafi-s-b-m"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-cyan-link"
+                >
+                  LinkedIn
+                </a>
+                ,{' '}
+                <a
+                  href="https://github.com/Rafi-SBM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-cyan-link"
+                >
+                  GitHub
+                </a>
+                , and{' '}
+                <a
+                  href="https://www.youtube.com/@sbmtech2389"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-cyan-link"
+                >
+                  YouTube (@sbmtech2389)
+                </a>
+                , or send an inquiry via{' '}
+                <a href="#contact" className="inline-cyan-link">
+                  #contact
+                </a>
+                .
+              </p>
+            </article>
+          </div>
         </section>
 
         <AnimatePresence>
@@ -1079,12 +815,7 @@ export default function Portfolio() {
         </AnimatePresence>
       </main>
 
-      <footer className="edition-colophon">
-        <div className="colophon-left">
-          <span>© 2026 SHAIK BALAJI MAHAMMAD RAFI</span>
-          <span>{'// ALL RIGHTS RESERVED'}</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </MotionConfig>
   );
 }

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="PraKul Monorepo and Deterministic Learning Engine Architecture Diagram">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#0c1317"/>
+    </linearGradient>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="660" rx="16" fill="url(#pbg)"/>
+  <rect x="1" y="1" width="1118" height="658" rx="15" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="40" y="44" fill="#4ade80" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">SYSTEM ARCHITECTURE // TURBOREPO + DETERMINISTIC LEARNING ENGINE + 3D LABS</text>
+  <text x="40" y="72" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700">PraKul - Digital Learning Ecosystem for Ayurveda Education (prakul.co.in)</text>
+
+  <!-- Row 1: Monorepo Workspaces -->
+  <rect x="40" y="96" width="1040" height="106" rx="12" fill="#0f151d" stroke="#1e293b"/>
+  <text x="58" y="120" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">NPM WORKSPACES + TURBOREPO MONOREPO (BUILT END-TO-END)</text>
+
+  <rect x="58" y="132" width="248" height="54" rx="8" fill="#090d14" stroke="#4ade80" stroke-opacity="0.45"/>
+  <text x="72" y="154" fill="#4ade80" font-family="sans-serif" font-size="13" font-weight="600">apps/web (@prakul/web)</text>
+  <text x="72" y="172" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Next.js 16 App Router + React 19</text>
+
+  <rect x="320" y="132" width="240" height="54" rx="8" fill="#090d14" stroke="#334155"/>
+  <text x="334" y="154" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">@prakul/design-tokens</text>
+  <text x="334" y="172" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Typed sage tokens + motion CSS</text>
+
+  <rect x="574" y="132" width="240" height="54" rx="8" fill="#090d14" stroke="#334155"/>
+  <text x="588" y="154" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">@prakul/chanting</text>
+  <text x="588" y="172" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Samhita audio + SLO verse engine</text>
+
+  <rect x="828" y="132" width="234" height="54" rx="8" fill="#090d14" stroke="#334155"/>
+  <text x="842" y="154" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">@prakul/shloka-sagara</text>
+  <text x="842" y="172" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Sanskrit library + shared TS</text>
+
+  <line x1="306" y1="202" x2="306" y2="232" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arrowG)"/>
+  <line x1="820" y1="202" x2="820" y2="232" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowC)"/>
+
+  <!-- Row 2: Two Core Pillars (Learning Engine vs 3D Labs & Boundaries) -->
+  <rect x="40" y="236" width="510" height="248" rx="12" fill="#0e161b" stroke="#14532d"/>
+  <text x="58" y="260" fill="#4ade80" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">DETERMINISTIC UNIFIED LEARNING ENGINE</text>
+
+  <rect x="58" y="276" width="474" height="66" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="72" y="298" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">buildRecommendations() Pure Server Pipeline</text>
+  <text x="72" y="317" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">10 Revision -&gt; 20 Continue -&gt; 30 Weak Practice -&gt; 40 Must-Know</text>
+  <text x="72" y="332" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">50 Start Next -&gt; 60 Interactive 3D Lab (capped &amp; deterministic)</text>
+
+  <rect x="58" y="350" width="230" height="58" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="72" y="373" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">SM-2 Spaced Repetition</text>
+  <text x="72" y="391" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">ease · intervalDays · lapses</text>
+
+  <rect x="302" y="350" width="230" height="58" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="316" y="373" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">NCISM Competency Graph</text>
+  <text x="316" y="391" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Must-Know (MK/DK/NK) rules</text>
+
+  <rect x="58" y="420" width="474" height="46" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="72" y="447" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">curriculum-cache · quiz-shuffle · zero fabricated progress</text>
+
+  <!-- Right Card: 3D Labs & Service Boundaries -->
+  <rect x="570" y="236" width="510" height="248" rx="12" fill="#0f1523" stroke="#1e3a5f"/>
+  <text x="588" y="260" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">3D LABORATORIES &amp; PRIVILEGED SERVICE BOUNDARIES</text>
+
+  <rect x="588" y="276" width="230" height="82" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="602" y="299" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">Three.js 3D Labs</text>
+  <text x="602" y="318" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">/anat-physio</text>
+  <text x="602" y="335" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">/sharira-darshana</text>
+  <text x="602" y="349" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">Imperative npm Three engine</text>
+
+  <rect x="832" y="276" width="230" height="82" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="846" y="299" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">Dravyaguna Garden</text>
+  <text x="846" y="318" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Isolated lab surface +</text>
+  <text x="846" y="335" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">GSAP / Lenis scrolling</text>
+  <text x="846" y="349" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">UseLabUsageTracking hooks</text>
+
+  <rect x="588" y="370" width="230" height="96" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="602" y="393" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">Auth &amp; Entitlements</text>
+  <text x="602" y="413" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">@clerk/nextjs +</text>
+  <text x="602" y="430" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Razorpay webhooks</text>
+  <text x="602" y="447" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">Explicit PRAKUL_ENABLE_* gates</text>
+
+  <rect x="832" y="370" width="230" height="96" rx="8" fill="#080c11" stroke="#334155"/>
+  <text x="846" y="393" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="600">Clinic Consultation</text>
+  <text x="846" y="413" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Resend transport +</text>
+  <text x="846" y="430" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">symptom guidance UI</text>
+  <text x="846" y="447" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">Zod input contracts</text>
+
+  <!-- Row 3: PostgreSQL / Prisma Relational Data Layer -->
+  <rect x="40" y="512" width="1040" height="110" rx="12" fill="#0c1017" stroke="#1e293b"/>
+  <text x="58" y="538" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">RELATIONAL DATA LAYER // POSTGRESQL + PRISMA 6 (PUBLISHED-ONLY &amp; ENTITLEMENT-SCOPED)</text>
+
+  <text x="58" y="570" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">User -&gt; Account / Session -&gt; Entitlement -&gt; Subject -&gt; Lesson -&gt; AssessmentQuestion</text>
+  <text x="58" y="596" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">All workspace queries enforce published status + active entitlement scoping + Vitest/Playwright QA suites</text>
+</svg>

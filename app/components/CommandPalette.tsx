@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, type ReactNode } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -14,6 +15,8 @@ import {
   Terminal,
   Briefcase,
   Sparkles,
+  FlaskConical,
+  BookOpen,
   X
 } from 'lucide-react';
 import { sound } from './AudioEngine';
@@ -22,7 +25,7 @@ import { navigateToSection } from '../lib/navigation';
 
 interface CommandItem {
   id: string;
-  category: 'Systems' | 'Experience' | 'Hackathons' | 'Actions' | 'Tools';
+  category: 'Case Studies' | 'Research & Journal' | 'Experience' | 'Hackathons' | 'Actions' | 'Tools';
   title: string;
   subtitle: string;
   action: () => void;
@@ -30,6 +33,8 @@ interface CommandItem {
 }
 
 export default function CommandPalette() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -56,83 +61,124 @@ export default function CommandPalette() {
 
   const closeAndNavigate = (hash: string) => {
     setIsOpen(false);
-    setTimeout(() => {
-      navigateToSection(hash);
-    }, 60);
+    if (pathname === '/' || pathname === '') {
+      setTimeout(() => {
+        navigateToSection(hash);
+      }, 60);
+    } else {
+      router.push(`/${hash}`);
+    }
+  };
+
+  const closeAndRoute = (path: string) => {
+    setIsOpen(false);
+    router.push(path);
   };
 
   const items: CommandItem[] = [
     {
       id: 'jaithraya',
-      category: 'Experience',
-      title: 'Jaithraya — Founding AI Engineer',
-      subtitle: 'Distributed PostgreSQL, Redis, BullMQ & Job Pipeline · Oct 2026 – Present',
-      action: () => closeAndNavigate('#journey'),
+      category: 'Case Studies',
+      title: 'Jaithraya - Founding AI Engineer Case Study',
+      subtitle: 'Distributed PostgreSQL, Redis, BullMQ & Discovery Pipelines · Oct 2026 – Present',
+      action: () => closeAndRoute('/projects/jaithraya/'),
       icon: <Briefcase size={16} />
     },
     {
       id: 'prakul',
-      category: 'Tools',
-      title: 'PraKul (Co-Author & Contributor)',
-      subtitle: 'Production Software Platform · https://prakul.co.in/',
-      action: () => closeAndNavigate('#tools'),
+      category: 'Case Studies',
+      title: 'PraKul - Ayurveda Digital Learning Case Study',
+      subtitle: 'Sole Engineer · Next.js 16 Turborepo, Prisma & 3D Labs · prakul.co.in',
+      action: () => closeAndRoute('/projects/prakul/'),
       icon: <ExternalLink size={16} />
     },
     {
+      id: 'research-lab',
+      category: 'Research & Journal',
+      title: 'Research Lab - Versioned Connectome Circuit Analysis',
+      subtitle: 'Self-Healing, Reproducible Circuit Analysis & Digital Immortality Mission',
+      action: () => closeAndRoute('/research/'),
+      icon: <FlaskConical size={16} />
+    },
+    {
+      id: 'research-journal',
+      category: 'Research & Journal',
+      title: 'Research Journal - Systems, Connectomics & Failures',
+      subtitle: 'Searchable technical notes, postmortems & architecture essays',
+      action: () => closeAndRoute('/journal/'),
+      icon: <BookOpen size={16} />
+    },
+    {
+      id: 'projects-directory',
+      category: 'Case Studies',
+      title: 'All Projects Directory (3 Tiers)',
+      subtitle: 'Flagship Case Studies, Filterable Engineering Gallery & Archive',
+      action: () => closeAndRoute('/projects/'),
+      icon: <Layers size={16} />
+    },
+    {
       id: 'vaidyam',
-      category: 'Tools',
-      title: 'Vaidyam Storefront (Zero-to-Launch)',
+      category: 'Case Studies',
+      title: 'Vaidyam Storefront - Zero-to-Launch Case Study',
       subtitle: 'Kerala Ayurveda Ltd. · Custom Shopify Plus Storefront',
-      action: () => closeAndNavigate('#tools'),
+      action: () => closeAndRoute('/projects/vaidyam/'),
       icon: <Layers size={16} />
     },
     {
       id: 'memo-no-sekai',
       category: 'Tools',
-      title: 'Memo no Sekai — Japanese & English Learning',
-      subtitle: 'Interactive Study System · Built with Web & Spacing Techniques',
-      action: () => closeAndNavigate('#tools'),
+      title: 'Memo no Sekai - Encrypted Offline Notes',
+      subtitle: 'Interactive Study & Note System · AES Offline PWA',
+      action: () => closeAndRoute('/projects/memo-no-sekai/'),
       icon: <Sparkles size={16} />
     },
     {
       id: 'mission',
-      category: 'Systems',
-      title: 'Digital Immortality — Lifelong Research Mission',
+      category: 'Research & Journal',
+      title: 'Digital Immortality - Lifelong Research Mission',
       subtitle: 'Memory Preservation, Personal Knowledge Graphs & Identity Ethics',
       action: () => closeAndNavigate('#mission'),
       icon: <Sparkles size={16} />
     },
     {
       id: 'chimera',
-      category: 'Systems',
-      title: 'Project Chimera',
+      category: 'Case Studies',
+      title: 'Project Chimera - Case Study & Interactive Demo',
       subtitle: 'NASA Space Apps 2025 · 5-Agent Bioscience Reasoning Prototype',
-      action: () => closeAndNavigate('#systems'),
+      action: () => closeAndRoute('/projects/project-chimera/'),
       icon: <Cpu size={16} />
     },
     {
       id: 'family',
-      category: 'Systems',
-      title: 'Know Your Parents',
+      category: 'Case Studies',
+      title: 'Know Your Parents - Case Study & GraphRAG Demo',
       subtitle: 'Local-First Multimodal GraphRAG Memory Archive Prototype',
-      action: () => closeAndNavigate('#systems'),
+      action: () => closeAndRoute('/projects/know-your-parents/'),
       icon: <Layers size={16} />
     },
     {
       id: 'poll',
-      category: 'Systems',
-      title: 'AI Poll Automation Platform',
+      category: 'Case Studies',
+      title: 'Live Poll Automation Platform - IIT Ropar Case Study',
       subtitle: 'IIT Ropar Internship · Real-Time Streaming Whisper AI',
-      action: () => closeAndNavigate('#systems'),
+      action: () => closeAndRoute('/projects/live-poll-automation/'),
       icon: <Terminal size={16} />
     },
     {
       id: 'phoenix',
-      category: 'Systems',
-      title: 'Project Phoenix',
-      subtitle: 'Autonomous Self-Healing Software Recovery Prototype',
-      action: () => closeAndNavigate('#systems'),
+      category: 'Case Studies',
+      title: 'Project Phoenix - Autonomous Recovery Spec',
+      subtitle: 'Experimental AST Fault Recovery & Sandboxed Rollback Gates',
+      action: () => closeAndRoute('/projects/project-phoenix/'),
       icon: <Cpu size={16} />
+    },
+    {
+      id: 'experience-journey',
+      category: 'Experience',
+      title: 'Professional Journey & Mentors',
+      subtitle: 'Work History, Freelancing, Leadership & Mentor Learnings',
+      action: () => closeAndNavigate('#journey'),
+      icon: <Briefcase size={16} />
     },
     {
       id: 'google-hack',
@@ -156,8 +202,8 @@ export default function CommandPalette() {
     {
       id: 'resume',
       category: 'Actions',
-      title: 'Download Resume PDF (April 2026 Edition)',
-      subtitle: 'S.B.M. Rafi · Previous Resume PDF Baseline',
+      title: 'Download Resume PDF',
+      subtitle: 'Shaik Balaji Mahammad Rafi · Updated Curriculum Vitae',
       action: () => {
         const link = document.createElement('a');
         link.href = RESUME_PATH;
@@ -184,7 +230,7 @@ export default function CommandPalette() {
             showTemporaryStatus('Copied s.b.m.rafi01@gmail.com to clipboard.');
           })
           .catch(() => {
-            showTemporaryStatus('Copy failed — reach out at s.b.m.rafi01@gmail.com');
+            showTemporaryStatus('Copy failed - reach out at s.b.m.rafi01@gmail.com');
           });
       },
       icon: <Command size={16} />
