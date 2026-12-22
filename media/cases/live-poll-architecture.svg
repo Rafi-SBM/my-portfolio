@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="IIT Ropar Live Poll Automation Monorepo Architecture Diagram">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#0e1420"/>
+    </linearGradient>
+    <marker id="arrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="500" rx="16" fill="url(#lbg)"/>
+  <rect x="1" y="1" width="1118" height="498" rx="15" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="40" y="44" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">SYSTEM ARCHITECTURE // TURBOREPO SPEECH-TO-POLL STREAMING MONOREPO</text>
+  <text x="40" y="72" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700">Live Poll Automation - IIT Ropar Real-Time Classroom Pipeline</text>
+
+  <rect x="44" y="114" width="220" height="150" rx="12" fill="#0d131f" stroke="#334155"/>
+  <text x="62" y="142" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">apps/frontend</text>
+  <text x="62" y="166" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="600">React + Vite Client</text>
+  <text x="62" y="192" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Live mic audio capture</text>
+  <text x="62" y="212" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Host poll control UI</text>
+  <text x="62" y="232" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Participant vote room</text>
+
+  <line x1="264" y1="189" x2="310" y2="189" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowB)"/>
+
+  <rect x="314" y="114" width="230" height="150" rx="12" fill="#0d131f" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="332" y="142" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">apps/backend</text>
+  <text x="332" y="166" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="600">Express + WS Broker</text>
+  <text x="332" y="192" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">WebSocket audio router</text>
+  <text x="332" y="212" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">REST room/session API</text>
+  <text x="332" y="232" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Room vote fan-out</text>
+
+  <line x1="544" y1="154" x2="594" y2="154" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowB)"/>
+  <line x1="544" y1="224" x2="594" y2="224" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowB)"/>
+
+  <rect x="598" y="114" width="230" height="72" rx="10" fill="#0d131f" stroke="#334155"/>
+  <text x="616" y="138" fill="#c084fc" font-family="ui-monospace, monospace" font-size="11">services/whisper</text>
+  <text x="616" y="160" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="600">FastAPI Whisper Service</text>
+
+  <rect x="598" y="196" width="230" height="72" rx="10" fill="#0d131f" stroke="#334155"/>
+  <text x="616" y="220" fill="#c084fc" font-family="ui-monospace, monospace" font-size="11">services/pollgen-llm</text>
+  <text x="616" y="242" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="600">FastAPI Poll Synthesizer</text>
+
+  <line x1="828" y1="189" x2="870" y2="189" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowB)"/>
+
+  <rect x="874" y="114" width="206" height="150" rx="12" fill="#0c1512" stroke="#4ade80" stroke-opacity="0.45"/>
+  <text x="892" y="142" fill="#4ade80" font-family="ui-monospace, monospace" font-size="11">shared &amp; storage</text>
+  <text x="892" y="166" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="600">MongoDB + Shared</text>
+  <text x="892" y="192" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">shared/types TS contracts</text>
+  <text x="892" y="212" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Poll response store</text>
+  <text x="892" y="232" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Optional local Ollama</text>
+
+  <rect x="44" y="302" width="1036" height="148" rx="12" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="62" y="330" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">END-TO-END STREAMING EXECUTION FLOW</text>
+  <text x="62" y="362" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5">1. Host audio stream -&gt; WS frames -&gt; services/whisper FastAPI transcribes rolling lecture buffers</text>
+  <text x="62" y="392" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5">2. Transcript segment -&gt; services/pollgen-llm structures contextual MCQs &amp; distractors</text>
+  <text x="62" y="422" fill="#4ade80" font-family="ui-monospace, monospace" font-size="12.5">3. Validated polls broadcast via WebSockets -&gt; live student responses stored &amp; aggregated in MongoDB</text>
+</svg>
