@@ -1227,20 +1227,22 @@ button {
 .launch-journey-sticky-stage {
   position: sticky;
   top: 0;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  overflow: visible;
-  padding: 94px 0 36px;
+  overflow: hidden;
+  padding: clamp(78px, 8.8vh, 92px) 0 clamp(16px, 2.2vh, 26px);
 }
 
 .journey-header-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin-bottom: clamp(10px, 1.4vh, 16px);
+  flex-shrink: 0;
 }
 
 .journey-header-eyebrow {
@@ -1254,7 +1256,7 @@ button {
 }
 
 .journey-main-title {
-  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-size: clamp(1.7rem, 2.9vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.04em;
   color: #ffffff;
@@ -1271,9 +1273,9 @@ button {
 .journey-tracks-nav-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 6px;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 5px;
   background: rgba(16, 18, 21, 0.85);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-full);
@@ -1288,13 +1290,13 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 18px;
+  padding: 7px 16px;
   border-radius: var(--radius-full);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -1336,11 +1338,11 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
+  padding: 7px 14px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  margin-top: 10px;
+  margin-top: 4px;
 }
 
 .track-focus-text {
@@ -1364,10 +1366,15 @@ button {
 .launch-journey-viewport-stage {
   position: relative;
   width: 100%;
+  flex: 1 1 0;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.launch-journey-viewport-stage[hidden] {
+  display: none !important;
 }
 
 .launch-lemonade-container {
@@ -1379,15 +1386,18 @@ button {
 
 .launch-lemonade-row {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 70px;
+  grid-template-columns: 0.92fr 1.28fr;
+  gap: clamp(28px, 4vw, 56px);
+  width: 100%;
+  max-height: 100%;
+  min-height: 0;
   align-items: center;
-  padding: 10px 0;
+  padding: 4px 0;
   will-change: filter, opacity, transform;
 }
 
 .launch-row-even {
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.28fr 0.92fr;
 }
 
 .launch-row-even .launch-meta-col {
@@ -1401,7 +1411,9 @@ button {
 .launch-meta-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: center;
+  gap: clamp(8px, 1.1vh, 12px);
+  max-height: 100%;
 }
 
 .launch-track-tag {
@@ -1413,7 +1425,7 @@ button {
 }
 
 .launch-role-title {
-  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.55rem);
   font-weight: 500;
   letter-spacing: -0.04em;
   color: #ffffff;
@@ -1502,15 +1514,20 @@ button {
 }
 
 .launch-details-card {
-  background: linear-gradient(135deg, rgba(16, 20, 28, 0.8) 0%, rgba(10, 13, 19, 0.9) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(135deg, rgba(16, 20, 28, 0.86) 0%, rgba(10, 13, 19, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  padding: 36px 32px;
+  padding: clamp(20px, 2.5vh, 26px) clamp(22px, 2.2vw, 28px);
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   position: relative;
-  overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -1519,18 +1536,21 @@ button {
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.06);
 }
 
-.launch-card-summary {
-  font-size: 18px;
-  line-height: 1.6;
+.launch-details-card .launch-card-summary {
+  font-size: clamp(14.5px, 1.05vw, 16px);
+  line-height: 1.55;
+  font-weight: 500;
   color: var(--text-white);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .launch-bullet-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(8px, 1.1vh, 11px);
   margin: 0;
   padding: 0;
 }
@@ -1538,10 +1558,10 @@ button {
 .launch-bullet-list li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--text-muted);
+  gap: 10px;
+  font-size: clamp(13.5px, 0.98vw, 14.5px);
+  line-height: 1.52;
+  color: #cbd5e1;
 }
 
 .launch-bullet-dash {
@@ -1554,10 +1574,10 @@ button {
 
 .launch-workstreams-viewport {
   position: relative;
-  height: 310px;
-  max-height: 310px;
+  height: min(290px, 34vh);
+  max-height: min(290px, 34vh);
   overflow: hidden;
-  margin-top: 14px;
+  margin-top: 10px;
   padding-bottom: 4px;
 }
 
@@ -4108,14 +4128,15 @@ button {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden;
-  padding: clamp(88px, 9.5vh, 102px) 20px 14px;
+  padding: clamp(78px, 8.8vh, 92px) 20px clamp(16px, 2vh, 22px);
   background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.04) 0%, transparent 70%);
 }
 
@@ -4203,8 +4224,9 @@ button {
 .launch-cards-deck-container {
   position: relative;
   width: min(calc(100% - (var(--page-padding) * 2)), var(--page-width));
-  height: min(calc(100vh - 165px), 680px);
-  min-height: 550px;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 670px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4219,7 +4241,7 @@ button {
   background: #080b12 !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: -14px 0 28px rgba(0, 0, 0, 0.85), -1px 0 0 rgba(255, 255, 255, 0.4), 0 25px 70px rgba(0, 0, 0, 0.9) !important;
-  padding: 20px 26px;
+  padding: clamp(16px, 2vh, 22px) clamp(20px, 2.2vw, 26px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -4250,7 +4272,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   grid-template-rows: minmax(0, 1fr);
-  gap: 26px;
+  gap: 24px;
   height: 100%;
   min-height: 0;
   align-items: stretch;
@@ -4262,20 +4284,25 @@ button {
   justify-content: flex-start;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-width: none;
   padding-right: 6px;
   padding-bottom: 2px;
+}
+
+.launch-card-left::-webkit-scrollbar {
+  display: none;
 }
 
 .launch-card-top-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 4px;
 }
 
 .launch-card-big-num {
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -4323,30 +4350,30 @@ button {
 }
 
 .launch-card-title {
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-size: clamp(1.2rem, 1.85vw, 1.55rem);
   font-weight: 700;
   color: #ffffff;
   line-height: 1.2;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   letter-spacing: -0.01em;
 }
 
-.launch-card-summary {
+.launch-system-card .launch-card-summary {
   font-size: 13px;
-  line-height: 1.46;
+  line-height: 1.44;
   color: #94a3b8;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .launch-card-metrics-table {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 10px;
   background: var(--bg-card);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 @media (max-width: 600px) {
@@ -4378,8 +4405,8 @@ button {
 .launch-card-specs-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-bottom: 10px;
+  gap: 4px;
+  margin-bottom: 8px;
 }
 
 .launch-spec-row {
@@ -4388,7 +4415,7 @@ button {
   gap: 8px;
   font-size: 12px;
   color: #cbd5e1;
-  line-height: 1.35;
+  line-height: 1.34;
 }
 
 .launch-spec-check {
@@ -4400,8 +4427,10 @@ button {
 .launch-card-footer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-top: auto;
+  padding-top: 4px;
+  flex-shrink: 0;
 }
 
 .launch-card-actions {
@@ -4438,7 +4467,8 @@ button {
 .launch-card-tech-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .launch-tech-pill {
@@ -4572,7 +4602,9 @@ button {
 }
 
 .launch-systems-compact .launch-cards-deck-container {
+  flex: none !important;
   height: auto !important;
+  max-height: none !important;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -4595,8 +4627,16 @@ button {
 
 .launch-journey-compact .launch-journey-viewport-stage {
   display: block;
+  flex: none !important;
   min-height: 0;
   margin-top: 24px;
+}
+
+.launch-journey-compact .launch-lemonade-row,
+.launch-journey-compact .launch-details-card {
+  max-height: none;
+  height: auto;
+  overflow: visible;
 }
 
 .launch-journey-compact-list {
@@ -4654,10 +4694,34 @@ button {
   }
 
   .launch-cards-deck-container {
+    flex: none !important;
     height: auto !important;
+    max-height: none !important;
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+
+  .launch-journey-sticky-stage {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 36px 0;
+  }
+
+  .launch-journey-viewport-stage {
+    display: block;
+    flex: none !important;
+    min-height: 0;
+    margin-top: 20px;
+  }
+
+  .launch-lemonade-row,
+  .launch-details-card {
+    max-height: none;
+    height: auto;
+    overflow: visible;
   }
 
   .launch-system-card {
@@ -7336,6 +7400,7 @@ html.light .mission-card,
 html.light .mission-quote-box,
 html.light .active-research-callout,
 html.light .launch-system-card,
+html.light .launch-details-card,
 html.light .tool-card-inner,
 html.light .cert-card,
 html.light .capability-col,
@@ -7400,7 +7465,11 @@ html.light .faq-answer p {
   color: #334155;
 }
 
-html.light .launch-card-summary,
+html.light .launch-details-card .launch-card-summary {
+  color: #0f172a;
+}
+
+html.light .launch-system-card .launch-card-summary,
 html.light .section-sub,
 html.light .mission-lead-manifesto,
 html.light .subpage-lead,
@@ -7507,7 +7576,8 @@ html.light .node-pill-text span,
 html.light .node-role,
 html.light .launch-company-meta,
 html.light .launch-role-desc,
-html.light .launch-bullet-line {
+html.light .launch-bullet-line,
+html.light .launch-bullet-list li {
   color: #334155 !important;
 }
 

@@ -558,19 +558,52 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
       await dismissPreloaderIfVisible(page);
       await page.evaluate(() => {
         const el = document.getElementById('systems');
-        if (el) window.scrollTo(0, el.offsetTop + 200);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top + 200, behavior: 'instant' });
+        }
       });
       await page.waitForTimeout(300);
       const buttonsUnclipped = await page.evaluate(() => {
         const cards = Array.from(document.querySelectorAll('#systems .launch-system-card'));
         return cards.every((card) => {
           const cr = card.getBoundingClientRect();
+          const left = card.querySelector('.launch-card-left')?.getBoundingClientRect();
           const btn = card.querySelector('.launch-primary-btn')?.getBoundingClientRect();
-          if (!btn) return false;
-          return btn.bottom <= cr.bottom - 2;
+          const pills = Array.from(card.querySelectorAll('.launch-tech-pill')).map((p) => p.getBoundingClientRect());
+          if (!btn || !left || pills.length === 0) return false;
+          const pillsFit = pills.every((pr) => pr.bottom <= cr.bottom - 2 && pr.bottom <= left.bottom + 2);
+          return btn.bottom <= cr.bottom - 2 && pillsFit;
         });
       });
       expect(buttonsUnclipped).toBe(true);
+
+      await page.evaluate(() => {
+        const el = document.getElementById('journey');
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top + 120, behavior: 'instant' });
+        }
+      });
+      await page.waitForTimeout(300);
+      for (const trackName of ['Work Experience', 'Freelancing', 'Leadership', 'Learnings from Mentors']) {
+        await page.locator('#journey').getByRole('tab', { name: new RegExp(trackName) }).click();
+        await page.waitForTimeout(250);
+        const journeyUnclipped = await page.evaluate(() => {
+          const vh = window.innerHeight;
+          const panel = Array.from(document.querySelectorAll('#journey [role="tabpanel"]')).find(
+            (el) => !(el as HTMLElement).hidden,
+          );
+          if (!panel) return false;
+          const details = panel.querySelector('.launch-details-card') as HTMLElement | null;
+          const meta = panel.querySelector('.launch-meta-col') as HTMLElement | null;
+          if (!details || !meta) return false;
+          const dr = details.getBoundingClientRect();
+          const mr = meta.getBoundingClientRect();
+          return dr.bottom <= vh - 2 && mr.bottom <= vh - 2 && details.scrollHeight <= details.clientHeight + 2;
+        });
+        expect(journeyUnclipped, `${trackName} clipped at 1280x760`).toBe(true);
+      }
     }
   });
 
