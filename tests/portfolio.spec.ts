@@ -77,13 +77,41 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     expect(jsonLd.name).toBe('Shaik Balaji Mahammad Rafi');
     expect(jsonLd.alternateName).toEqual(expect.arrayContaining(['Rafi S.B.M.', 'Rafi SBM', 'S.B.M. Rafi']));
     expect(jsonLd.sameAs).toEqual(
-      expect.arrayContaining(['https://in.linkedin.com/in/rafi-s-b-m', 'https://www.youtube.com/@sbmtech2389', 'https://github.com/Rafi-SBM'])
+      expect.arrayContaining([
+        'https://www.linkedin.com/in/rafi-s-b-m/',
+        'https://in.linkedin.com/in/rafi-s-b-m',
+        'https://www.youtube.com/@sbmtech2389',
+        'https://github.com/Rafi-SBM',
+      ])
     );
+
+    const renderedHtml = await page.evaluate(() => document.documentElement.outerHTML);
+    expect(renderedHtml).not.toContain('http://rafisbm.com');
 
     await expect(page.locator('#faq')).toContainText('Who is Shaik Balaji Mahammad Rafi (Rafi S.B.M.)?');
     await expect(page.locator('#faq')).toContainText('What does Rafi S.B.M. build at Jaithraya and in his research?');
     await expect(page.locator('#faq')).toContainText("What are Rafi S.B.M.'s notable projects and achievements?");
     await expect(page.locator('#faq')).toContainText("How can I contact or verify Rafi S.B.M.'s profiles?");
+
+    await expect(page.locator('#faq a[href="mailto:s.b.m.rafi01@gmail.com"]')).toBeVisible();
+    for (const url of [
+      'https://www.linkedin.com/in/rafi-s-b-m/',
+      'https://github.com/Rafi-SBM',
+      'https://www.youtube.com/@sbmtech2389',
+    ]) {
+      const profileLink = page.locator(`#faq a[href="${url}"]`);
+      await expect(profileLink).toBeVisible();
+      await expect(profileLink).toHaveAttribute('target', '_blank');
+      await expect(profileLink).toHaveAttribute('rel', /noopener/);
+    }
+
+    for (const endpoint of ['llms.txt', 'robots.txt', 'sitemap.xml']) {
+      const res = await page.request.get(endpoint);
+      expect(res.status(), `${endpoint} returned non-200`).toBe(200);
+      const body = await res.text();
+      expect(body).not.toContain('http://rafisbm.com');
+      expect(body).toContain('https://rafisbm.com');
+    }
 
     // Verify Three.js WebGL canvas does not overflow viewport when WebGL is supported
     const canvasLocator = page.locator('.hero-webgl-container canvas');

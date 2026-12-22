@@ -759,7 +759,7 @@ export default function Portfolio() {
                 </a>
                 , inspect official profiles on{' '}
                 <a
-                  href="https://in.linkedin.com/in/rafi-s-b-m"
+                  href="https://www.linkedin.com/in/rafi-s-b-m/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-cyan-link"

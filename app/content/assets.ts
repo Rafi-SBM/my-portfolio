@@ -10,4 +10,4 @@ export const getAsset = (path: string) =>
 export const RESUME_PATH = getAsset('/Resume_Rafi.S.B.M.pdf');
 export const PROFILE_PATH = getAsset('/media/profile-rafi.webp');
 export const PROFILE_SM_PATH = getAsset('/media/profile-rafi-sm.webp');
-export const OG_COVER_PATH = `${SITE_ORIGIN}${getAsset('/media/og-cover.png')}`;
+export const OG_COVER_PATH = `${SITE_ORIGIN}/media/og-cover.png`;
