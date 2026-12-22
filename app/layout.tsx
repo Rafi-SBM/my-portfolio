@@ -64,9 +64,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Shaik Balaji Mahammad Rafi', url: 'https://github.com/Rafi-SBM' }],
   creator: 'Shaik Balaji Mahammad Rafi',
   metadataBase: new URL(SITE_ORIGIN),
-  alternates: {
-    canonical: SITE_ORIGIN
-  },
   openGraph: {
     type: 'website',
     locale: 'en_US',

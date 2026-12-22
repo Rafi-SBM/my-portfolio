@@ -67,8 +67,14 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     await expect(page.locator('#top')).toContainText('Rafi S.B.M.');
     await expect(page.locator('#top')).toContainText('Founding AI Engineer at Jaithraya');
 
-    const canonicalHref = await page.locator('link[rel="canonical"]').getAttribute('href');
+    const canonicalLinks = page.locator('link[rel="canonical"]');
+    await expect(canonicalLinks).toHaveCount(1);
+    const canonicalHref = await canonicalLinks.getAttribute('href');
     expect(canonicalHref).toMatch(/^https:\/\/rafisbm\.com\/?$/);
+    const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
+    expect(ogUrl).toMatch(/^https:\/\/rafisbm\.com\/?$/);
+    const robotsContent = await page.locator('meta[name="robots"]').getAttribute('content');
+    expect(robotsContent).not.toContain('noindex');
 
     const jsonLdRaw = await page.locator('head script[type="application/ld+json"]').first().textContent();
     const jsonLd = JSON.parse(jsonLdRaw || '{}');
@@ -471,6 +477,10 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
 
     // 1. Directory filtering & search
     await page.goto('projects/', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rafisbm.com/projects/');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://rafisbm.com/projects/');
+    await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/);
     await expect(page.locator('h1')).toContainText('Flagship Systems');
     await expect(page.locator('body')).not.toContainText('Fleet Management');
 
@@ -499,6 +509,8 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     // 2. Flagship Case Study (/projects/jaithraya/ & /projects/prakul/)
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('projects/jaithraya/', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rafisbm.com/projects/jaithraya/');
     await expect(page.locator('h1')).toContainText('Jaithraya');
     await expect(page.locator('body')).toContainText('MY ROLE & CONTRIBUTIONS');
     await expect(page.locator('body')).toContainText('TECHNICAL ARCHITECTURE');
@@ -518,6 +530,10 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
 
     // 3. Research Lab (/research/)
     await page.goto('research/', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rafisbm.com/research/');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://rafisbm.com/research/');
+    await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/);
     await expect(page.locator('h1')).toContainText('Versioned Connectomes');
     await expect(page.locator('body')).toContainText('FlyWire');
     await page.getByRole('button', { name: 'PROPOSED', exact: true }).click();
@@ -538,11 +554,20 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     // 4. Research Journal (/journal/ + article page)
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('journal/', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rafisbm.com/journal/');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://rafisbm.com/journal/');
+    await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/);
     await expect(page.locator('h1')).toContainText('Research Journal');
     await page.getByRole('button', { name: 'Failure & Lessons' }).click();
     await expect(page.getByRole('heading', { name: /Failure Note/i })).toBeVisible();
 
     await page.goto('journal/why-versioned-connectomes-break-circuit-pipelines/', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://rafisbm.com/journal/why-versioned-connectomes-break-circuit-pipelines/'
+    );
     await expect(page.locator('h1')).toContainText('Versioned Connectomes');
     const journalAxe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
