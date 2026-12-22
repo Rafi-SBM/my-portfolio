@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Calendar,
   CheckCircle2,
   Clock,
@@ -88,6 +89,69 @@ export default function JournalArticleView({
                   {sec.paragraphs.map((p, idx) => (
                     <p key={idx}>{p}</p>
                   ))}
+
+                  {sec.bullets && sec.bullets.length > 0 && (
+                    <ul className="article-bullet-list">
+                      {sec.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {sec.links && sec.links.length > 0 && (
+                    <div className="article-refs-row" aria-label="Primary References">
+                      {sec.links.map((refLink) => (
+                        <a
+                          key={refLink.url}
+                          href={refLink.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="article-ref-link"
+                          onClick={() => sound.click()}
+                        >
+                          <span>{refLink.label}</span>
+                          <ArrowUpRight size={13} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
+                  {sec.subsections && sec.subsections.length > 0 && (
+                    <div className="article-subsections-stack">
+                      {sec.subsections.map((sub) => (
+                        <div key={sub.subheading} className="article-subsection-card">
+                          <h3>{sub.subheading}</h3>
+                          {sub.paragraphs?.map((sp, sIdx) => (
+                            <p key={sIdx}>{sp}</p>
+                          ))}
+                          {sub.bullets && sub.bullets.length > 0 && (
+                            <ul className="article-bullet-list">
+                              {sub.bullets.map((sb, sbIdx) => (
+                                <li key={sbIdx}>{sb}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {sub.links && sub.links.length > 0 && (
+                            <div className="article-refs-row">
+                              {sub.links.map((refLink) => (
+                                <a
+                                  key={refLink.url}
+                                  href={refLink.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="article-ref-link"
+                                  onClick={() => sound.click()}
+                                >
+                                  <span>{refLink.label}</span>
+                                  <ArrowUpRight size={13} />
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </section>
               ))}
             </div>

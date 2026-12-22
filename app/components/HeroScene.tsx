@@ -3,6 +3,17 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+interface AxonEdge {
+  a: THREE.Vector3;
+  b: THREE.Vector3;
+}
+
+interface SynapticPulse {
+  edgeIndex: number;
+  t: number;
+  speed: number;
+}
+
 export default function HeroScene() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -48,7 +59,9 @@ export default function HeroScene() {
       }
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x06080a, 0.005);
+      const getIsLight = () => document.documentElement.classList.contains('light');
+      const fog = new THREE.FogExp2(getIsLight() ? 0xf8fafc : 0x06080a, 0.0045);
+      scene.fog = fog;
 
       const camera = new THREE.PerspectiveCamera(
         45,
@@ -63,194 +76,237 @@ export default function HeroScene() {
       renderer.domElement.style.maxWidth = '100%';
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.5 : 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
+      renderer.toneMappingExposure = 1.05;
 
       container.appendChild(renderer.domElement);
 
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-      scene.add(ambientLight);
-
-      const cyanLight = new THREE.PointLight(0x38bdf8, 2.5, 180);
-      cyanLight.position.set(-45, 30, 20);
-      scene.add(cyanLight);
-
-      const violetLight = new THREE.PointLight(0xc084fc, 2.2, 180);
-      violetLight.position.set(45, -30, 20);
-      scene.add(violetLight);
-
-      const coreGroup = new THREE.Group();
-      coreGroup.position.set(0, 0, -26);
-      scene.add(coreGroup);
-
-      const outerGeo = new THREE.IcosahedronGeometry(18, 1);
-      const outerMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.08
-      });
-      const outerCore = new THREE.Mesh(outerGeo, outerMat);
-      coreGroup.add(outerCore);
-
-      const innerGeo = new THREE.OctahedronGeometry(11, 0);
-      const innerMat = new THREE.MeshBasicMaterial({
-        color: 0xc084fc,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.06
-      });
-      const innerCore = new THREE.Mesh(innerGeo, innerMat);
-      coreGroup.add(innerCore);
-
-      const particleCount = isMobileViewport ? 1100 : 3800;
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
-
-      const palette = [
-        new THREE.Color(0x38bdf8),
-        new THREE.Color(0x818cf8),
-        new THREE.Color(0xc084fc),
-        new THREE.Color(0x94a3b8),
-        new THREE.Color(0xffffff)
-      ];
-
-      for (let i = 0; i < particleCount; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const distFromCenter = 38 + Math.random() * 48;
-        const height = (Math.random() - 0.5) * 65;
-        const depth = (Math.random() - 0.5) * 35 - 10;
-
-        positions[i * 3] = Math.cos(angle) * distFromCenter;
-        positions[i * 3 + 1] = Math.sin(angle) * distFromCenter * 0.55 + height * 0.4;
-        positions[i * 3 + 2] = depth;
-
-        const col = palette[Math.floor(Math.random() * palette.length)];
-        colors[i * 3] = col.r;
-        colors[i * 3 + 1] = col.g;
-        colors[i * 3 + 2] = col.b;
-      }
-
-      const particleGeo = new THREE.BufferGeometry();
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-      const makeParticleTexture = () => {
+      const makeRadialTexture = () => {
         const canvas = document.createElement('canvas');
-        canvas.width = 32;
-        canvas.height = 32;
+        canvas.width = 64;
+        canvas.height = 64;
         const ctx = canvas.getContext('2d');
         if (ctx) {
-          const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 15);
+          const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 30);
           grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-          grad.addColorStop(0.3, 'rgba(255, 255, 255, 0.6)');
-          grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.1)');
+          grad.addColorStop(0.24, 'rgba(255, 255, 255, 0.72)');
+          grad.addColorStop(0.65, 'rgba(255, 255, 255, 0.14)');
           grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(16, 16, 15, 0, Math.PI * 2);
+          ctx.arc(32, 32, 30, 0, Math.PI * 2);
           ctx.fill();
         }
         return new THREE.CanvasTexture(canvas);
       };
 
-      const particleTexture = makeParticleTexture();
-      const particleMat = new THREE.PointsMaterial({
-        size: isMobileViewport ? 0.75 : 0.85,
+      const nodeTexture = makeRadialTexture();
+
+      // Central 3D connectome cluster of neurons, axonal fibers, and synaptic pulses
+      const neuronGroup = new THREE.Group();
+      neuronGroup.position.set(0, 0, -14);
+      scene.add(neuronGroup);
+
+      const somaCount = isMobileViewport ? 44 : 74;
+      const somata: THREE.Vector3[] = [];
+      const somaPositions = new Float32Array(somaCount * 3);
+      const somaColors = new Float32Array(somaCount * 3);
+
+      const darkPalette = [
+        new THREE.Color(0x38bdf8),
+        new THREE.Color(0xc084fc),
+        new THREE.Color(0x4ade80),
+        new THREE.Color(0x818cf8)
+      ];
+      const lightPalette = [
+        new THREE.Color(0x0369a1),
+        new THREE.Color(0x6d28d9),
+        new THREE.Color(0x047857),
+        new THREE.Color(0x1d4ed8)
+      ];
+
+      // Deterministic-feeling organic spherical + cortical ribbon distribution
+      for (let i = 0; i < somaCount; i++) {
+        const theta = i * 2.399963229728653; // Golden angle
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / somaCount);
+        const radius = (isMobileViewport ? 14 : 18) + (Math.random() - 0.5) * 14;
+        const x = Math.sin(phi) * Math.cos(theta) * radius * 1.45;
+        const y = Math.cos(phi) * radius * 0.92 + (Math.random() - 0.5) * 4;
+        const z = Math.sin(phi) * Math.sin(theta) * radius * 0.85;
+
+        const v = new THREE.Vector3(x, y, z);
+        somata.push(v);
+        somaPositions[i * 3] = x;
+        somaPositions[i * 3 + 1] = y;
+        somaPositions[i * 3 + 2] = z;
+      }
+
+      // Connect nearby somata into synaptic axonal arborization
+      const edges: AxonEdge[] = [];
+      const maxDist = isMobileViewport ? 15.5 : 17.5;
+      const maxConnectionsPerNode = isMobileViewport ? 4 : 5;
+      const degreeCount = new Array<number>(somaCount).fill(0);
+
+      for (let i = 0; i < somaCount; i++) {
+        for (let j = i + 1; j < somaCount; j++) {
+          if (degreeCount[i] >= maxConnectionsPerNode || degreeCount[j] >= maxConnectionsPerNode) {
+            continue;
+          }
+          const d = somata[i].distanceTo(somata[j]);
+          if (d < maxDist) {
+            edges.push({ a: somata[i], b: somata[j] });
+            degreeCount[i] += 1;
+            degreeCount[j] += 1;
+          }
+        }
+      }
+
+      const axonPositions = new Float32Array(edges.length * 6);
+      const axonColors = new Float32Array(edges.length * 6);
+      edges.forEach((edge, idx) => {
+        axonPositions[idx * 6] = edge.a.x;
+        axonPositions[idx * 6 + 1] = edge.a.y;
+        axonPositions[idx * 6 + 2] = edge.a.z;
+        axonPositions[idx * 6 + 3] = edge.b.x;
+        axonPositions[idx * 6 + 4] = edge.b.y;
+        axonPositions[idx * 6 + 5] = edge.b.z;
+      });
+
+      const somaGeo = new THREE.BufferGeometry();
+      somaGeo.setAttribute('position', new THREE.BufferAttribute(somaPositions, 3));
+      somaGeo.setAttribute('color', new THREE.BufferAttribute(somaColors, 3));
+
+      const somaMat = new THREE.PointsMaterial({
+        size: isMobileViewport ? 2.1 : 2.35,
+        map: nodeTexture,
         vertexColors: true,
-        map: particleTexture,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.92,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
+      const somaPoints = new THREE.Points(somaGeo, somaMat);
+      neuronGroup.add(somaPoints);
 
-      const particlePoints = new THREE.Points(particleGeo, particleMat);
-      scene.add(particlePoints);
+      const axonGeo = new THREE.BufferGeometry();
+      axonGeo.setAttribute('position', new THREE.BufferAttribute(axonPositions, 3));
+      axonGeo.setAttribute('color', new THREE.BufferAttribute(axonColors, 3));
 
-      const shootingStarCount = 3;
-      interface ShootingStar {
-        line: THREE.Line;
-        positions: Float32Array;
-        geometry: THREE.BufferGeometry;
-        material: THREE.LineBasicMaterial;
-        active: boolean;
-        startX: number;
-        startY: number;
-        startZ: number;
-        curX: number;
-        curY: number;
-        curZ: number;
-        vx: number;
-        vy: number;
-        length: number;
-        life: number;
-        maxLife: number;
-        delay: number;
+      const axonMat = new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.34,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const axonLines = new THREE.LineSegments(axonGeo, axonMat);
+      neuronGroup.add(axonLines);
+
+      // Action-potential synaptic pulses traversing axonal pathways
+      const pulseCount = Math.min(edges.length, isMobileViewport ? 18 : 30);
+      const pulses: SynapticPulse[] = [];
+      const pulsePositions = new Float32Array(pulseCount * 3);
+      for (let p = 0; p < pulseCount; p++) {
+        pulses.push({
+          edgeIndex: Math.floor((p / Math.max(pulseCount, 1)) * edges.length),
+          t: Math.random(),
+          speed: 0.25 + Math.random() * 0.45
+        });
       }
 
-      const shootingStars: ShootingStar[] = [];
+      const pulseGeo = new THREE.BufferGeometry();
+      pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePositions, 3));
+      const pulseMat = new THREE.PointsMaterial({
+        size: isMobileViewport ? 2.8 : 3.2,
+        color: 0x7dd3fc,
+        map: nodeTexture,
+        transparent: true,
+        opacity: 0.95,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const pulsePoints = new THREE.Points(pulseGeo, pulseMat);
+      neuronGroup.add(pulsePoints);
 
-      const resetStar = (star: ShootingStar) => {
-        const fromLeft = Math.random() > 0.5;
-        star.startX = fromLeft ? -65 - Math.random() * 25 : 20 + Math.random() * 35;
-        star.startY = 35 + Math.random() * 30;
-        star.startZ = -15 + Math.random() * 10;
-        star.curX = star.startX;
-        star.curY = star.startY;
-        star.curZ = star.startZ;
+      // Peripheral synaptic field dust
+      const dustCount = isMobileViewport ? 360 : 950;
+      const dustPositions = new Float32Array(dustCount * 3);
+      const dustColors = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const distFromCenter = 24 + Math.random() * 52;
+        const height = (Math.random() - 0.5) * 60;
+        dustPositions[i * 3] = Math.cos(angle) * distFromCenter;
+        dustPositions[i * 3 + 1] = Math.sin(angle) * distFromCenter * 0.58 + height * 0.35;
+        dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 32 - 14;
+      }
 
-        const angle = fromLeft
-          ? -Math.PI / 4 + (Math.random() - 0.5) * 0.2
-          : (-3 * Math.PI) / 4 + (Math.random() - 0.5) * 0.2;
-        const speed = 1.6 + Math.random() * 1.2;
-        star.vx = Math.cos(angle) * speed;
-        star.vy = Math.sin(angle) * speed;
-        star.length = 8 + Math.random() * 10;
-        star.maxLife = 40 + Math.random() * 30;
-        star.life = 0;
-        star.active = false;
-        star.delay = Math.random() * 180 + 40;
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+      dustGeo.setAttribute('color', new THREE.BufferAttribute(dustColors, 3));
+      const dustMat = new THREE.PointsMaterial({
+        size: isMobileViewport ? 0.7 : 0.8,
+        vertexColors: true,
+        map: nodeTexture,
+        transparent: true,
+        opacity: 0.5,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const dustPoints = new THREE.Points(dustGeo, dustMat);
+      scene.add(dustPoints);
+
+      const applyPalette = () => {
+        const isLight = getIsLight();
+        const pal = isLight ? lightPalette : darkPalette;
+        const blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+
+        fog.color.setHex(isLight ? 0xf8fafc : 0x06080a);
+
+        for (let i = 0; i < somaCount; i++) {
+          const col = pal[i % pal.length];
+          somaColors[i * 3] = col.r;
+          somaColors[i * 3 + 1] = col.g;
+          somaColors[i * 3 + 2] = col.b;
+        }
+        (somaGeo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
+
+        for (let e = 0; e < edges.length; e++) {
+          const cA = pal[e % pal.length];
+          const cB = pal[(e + 1) % pal.length];
+          axonColors[e * 6] = cA.r;
+          axonColors[e * 6 + 1] = cA.g;
+          axonColors[e * 6 + 2] = cA.b;
+          axonColors[e * 6 + 3] = cB.r;
+          axonColors[e * 6 + 4] = cB.g;
+          axonColors[e * 6 + 5] = cB.b;
+        }
+        (axonGeo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
+
+        for (let d = 0; d < dustCount; d++) {
+          const col = pal[d % pal.length];
+          dustColors[d * 3] = col.r;
+          dustColors[d * 3 + 1] = col.g;
+          dustColors[d * 3 + 2] = col.b;
+        }
+        (dustGeo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
+
+        somaMat.blending = blending;
+        somaMat.opacity = isLight ? 0.72 : 0.92;
+        axonMat.blending = blending;
+        axonMat.opacity = isLight ? 0.22 : 0.34;
+        pulseMat.blending = blending;
+        pulseMat.color.setHex(isLight ? 0x0284c7 : 0x7dd3fc);
+        pulseMat.opacity = isLight ? 0.85 : 0.95;
+        dustMat.blending = blending;
+        dustMat.opacity = isLight ? 0.28 : 0.5;
+
+        somaMat.needsUpdate = true;
+        axonMat.needsUpdate = true;
+        pulseMat.needsUpdate = true;
+        dustMat.needsUpdate = true;
       };
 
-      for (let s = 0; s < shootingStarCount; s++) {
-        const starPositions = new Float32Array(6);
-        const starGeo = new THREE.BufferGeometry();
-        starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-
-        const starMat = new THREE.LineBasicMaterial({
-          color: s % 2 === 0 ? 0xafeeff : 0xffffff,
-          transparent: true,
-          opacity: 0,
-          blending: THREE.AdditiveBlending,
-          linewidth: 2
-        });
-
-        const line = new THREE.Line(starGeo, starMat);
-        scene.add(line);
-
-        const starObj: ShootingStar = {
-          line,
-          positions: starPositions,
-          geometry: starGeo,
-          material: starMat,
-          active: false,
-          startX: 0,
-          startY: 0,
-          startZ: 0,
-          curX: 0,
-          curY: 0,
-          curZ: 0,
-          vx: 0,
-          vy: 0,
-          length: 12,
-          life: 0,
-          maxLife: 60,
-          delay: s * 90 + 30
-        };
-
-        resetStar(starObj);
-        shootingStars.push(starObj);
-      }
+      applyPalette();
 
       let mouseX = 0;
       let mouseY = 0;
@@ -261,7 +317,6 @@ export default function HeroScene() {
         targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
         targetMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
       };
-
       window.addEventListener('pointermove', onPointerMove, { passive: true });
 
       const onResize = () => {
@@ -276,6 +331,28 @@ export default function HeroScene() {
       let animationFrameId = 0;
       let isVisible = true;
       let lastTime = performance.now();
+      const scratchPos = new THREE.Vector3();
+
+      const updatePulses = (delta: number) => {
+        if (edges.length === 0) return;
+        for (let p = 0; p < pulses.length; p++) {
+          const pulse = pulses[p];
+          pulse.t += delta * pulse.speed;
+          if (pulse.t >= 1) {
+            pulse.t = 0;
+            pulse.edgeIndex = (pulse.edgeIndex + 7) % edges.length;
+          }
+          const edge = edges[pulse.edgeIndex];
+          scratchPos.lerpVectors(edge.a, edge.b, pulse.t);
+          pulsePositions[p * 3] = scratchPos.x;
+          pulsePositions[p * 3 + 1] = scratchPos.y;
+          pulsePositions[p * 3 + 2] = scratchPos.z;
+        }
+        (pulseGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
+      };
+
+      // Position initial pulses cleanly even for reduced-motion single-frame render
+      updatePulses(0);
 
       const animate = (currentTime: number = performance.now()) => {
         if (!isVisible && !reducedMotion) return;
@@ -290,57 +367,26 @@ export default function HeroScene() {
         mouseY += (targetMouseY - mouseY) * 0.03;
 
         if (!reducedMotion) {
-          coreGroup.rotation.y += delta * 0.06;
-          coreGroup.rotation.x = THREE.MathUtils.lerp(coreGroup.rotation.x, mouseY * 0.15, 0.05);
-          // Rotate starfield on GPU via object transform rather than mutating buffers on CPU per frame
-          particlePoints.rotation.y += delta * 0.025;
-          particlePoints.rotation.x = Math.sin(currentTime * 0.0002) * 0.04;
-
-          shootingStars.forEach((star) => {
-            if (!star.active) {
-              star.delay -= 1;
-              if (star.delay <= 0) {
-                star.active = true;
-              }
-            } else {
-              star.life += 1;
-              star.curX += star.vx;
-              star.curY += star.vy;
-
-              star.positions[0] = star.curX;
-              star.positions[1] = star.curY;
-              star.positions[2] = star.curZ;
-
-              const normVel = Math.hypot(star.vx, star.vy);
-              const tailX = star.curX - (star.vx / normVel) * star.length;
-              const tailY = star.curY - (star.vy / normVel) * star.length;
-              star.positions[3] = tailX;
-              star.positions[4] = tailY;
-              star.positions[5] = star.curZ;
-
-              const pos = star.geometry.attributes.position as THREE.BufferAttribute;
-              pos.needsUpdate = true;
-
-              const progress = star.life / star.maxLife;
-              if (progress < 0.2) {
-                star.material.opacity = (progress / 0.2) * 0.9;
-              } else {
-                star.material.opacity = (1 - progress) * 0.9;
-              }
-
-              if (star.life >= star.maxLife) {
-                resetStar(star);
-              }
-            }
-          });
+          neuronGroup.rotation.y += delta * 0.048;
+          neuronGroup.rotation.x = THREE.MathUtils.lerp(neuronGroup.rotation.x, mouseY * 0.14, 0.05);
+          dustPoints.rotation.y -= delta * 0.014;
+          updatePulses(delta);
         }
 
-        camera.position.x = mouseX * 2.5;
-        camera.position.y = mouseY * 1.8;
-        camera.lookAt(0, 0, 0);
+        camera.position.x = mouseX * 2.2;
+        camera.position.y = mouseY * 1.6;
+        camera.lookAt(0, 0, -4);
 
         renderer.render(scene, camera);
       };
+
+      const onThemeChange = () => {
+        applyPalette();
+        if (reducedMotion || !isVisible) {
+          renderer.render(scene, camera);
+        }
+      };
+      window.addEventListener('themechange', onThemeChange);
 
       const observer =
         typeof IntersectionObserver !== 'undefined'
@@ -372,18 +418,17 @@ export default function HeroScene() {
         if (animationFrameId) cancelAnimationFrame(animationFrameId);
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('resize', onResize);
+        window.removeEventListener('themechange', onThemeChange);
 
-        particleGeo.dispose();
-        particleMat.dispose();
-        particleTexture.dispose();
-        outerGeo.dispose();
-        outerMat.dispose();
-        innerGeo.dispose();
-        innerMat.dispose();
-        shootingStars.forEach((s) => {
-          s.geometry.dispose();
-          s.material.dispose();
-        });
+        somaGeo.dispose();
+        somaMat.dispose();
+        axonGeo.dispose();
+        axonMat.dispose();
+        pulseGeo.dispose();
+        pulseMat.dispose();
+        dustGeo.dispose();
+        dustMat.dispose();
+        nodeTexture.dispose();
         renderer.dispose();
 
         if (container.contains(renderer.domElement)) {

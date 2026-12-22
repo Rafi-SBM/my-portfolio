@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, Calendar, Clock, Search, Tag } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calendar, ChevronDown, Clock, Search, Tag } from 'lucide-react';
 import HolographicCard from './HolographicCard';
 import { sound } from './AudioEngine';
 import {
@@ -23,13 +23,29 @@ export default function ResearchJournalList({
 }: ResearchJournalListProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | JournalCategory>('All');
   const [selectedTag, setSelectedTag] = useState<string>('All');
+  const [showAllTags, setShowAllTags] = useState(false);
   const [query, setQuery] = useState('');
 
   const allTags = useMemo(() => {
-    const counts = new Set<string>();
-    journalEntries.forEach((e) => e.tags.forEach((t) => counts.add(t)));
-    return ['All', ...Array.from(counts)];
+    const freq = new Map<string, number>();
+    journalEntries.forEach((e) =>
+      e.tags.forEach((t) => freq.set(t, (freq.get(t) ?? 0) + 1))
+    );
+    return Array.from(freq.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([tag]) => tag);
   }, []);
+
+  const primaryTags = useMemo(() => {
+    const base = allTags.slice(0, 6);
+    if (selectedTag !== 'All' && !base.includes(selectedTag)) {
+      return ['All', selectedTag, ...base];
+    }
+    return ['All', ...base];
+  }, [allTags, selectedTag]);
+
+  const visibleTags = showAllTags ? ['All', ...allTags] : primaryTags;
+  const hiddenTagCount = Math.max(0, allTags.length - (primaryTags.length - 1));
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -84,20 +100,42 @@ export default function ResearchJournalList({
             <span className="tag-row-label">
               <Tag size={12} /> Topics:
             </span>
-            {allTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                className={`journal-tag-pill ${selectedTag === tag ? 'active' : ''}`}
-                aria-pressed={selectedTag === tag}
-                onClick={() => {
-                  sound.click();
-                  setSelectedTag(tag);
-                }}
-              >
-                {tag}
-              </button>
-            ))}
+            <div className={`journal-tag-strip ${showAllTags ? 'expanded' : ''}`}>
+              {visibleTags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`journal-tag-pill ${selectedTag === tag ? 'active' : ''}`}
+                  aria-pressed={selectedTag === tag}
+                  onClick={() => {
+                    sound.click();
+                    setSelectedTag(tag);
+                  }}
+                >
+                  {tag}
+                </button>
+              ))}
+              {hiddenTagCount > 0 && (
+                <button
+                  type="button"
+                  className="journal-tag-more-btn"
+                  aria-expanded={showAllTags}
+                  onClick={() => {
+                    sound.click();
+                    setShowAllTags((prev) => !prev);
+                  }}
+                >
+                  <span>{showAllTags ? 'Fewer topics' : `+${hiddenTagCount} topics`}</span>
+                  <ChevronDown
+                    size={13}
+                    style={{
+                      transform: showAllTags ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.2s ease'
+                    }}
+                  />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

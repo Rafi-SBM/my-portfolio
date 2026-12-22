@@ -9,6 +9,7 @@ import {
   FileText,
   ExternalLink,
   Volume2,
+  Sun,
   Cpu,
   Layers,
   Award,
@@ -22,6 +23,7 @@ import {
 import { sound } from './AudioEngine';
 import { RESUME_PATH } from '../data';
 import { navigateToSection } from '../lib/navigation';
+import { toggleTheme } from '../lib/theme';
 
 interface CommandItem {
   id: string;
@@ -234,6 +236,19 @@ export default function CommandPalette() {
           });
       },
       icon: <Command size={16} />
+    },
+    {
+      id: 'theme-toggle',
+      category: 'Actions',
+      title: 'Toggle Light / Dark Theme',
+      subtitle: 'Switch between obsidian dark mode and editorial light mode',
+      action: () => {
+        const next = toggleTheme();
+        sound.click();
+        showTemporaryStatus(`Switched to ${next} mode.`);
+        setIsOpen(false);
+      },
+      icon: <Sun size={16} />
     },
     {
       id: 'audio-toggle',

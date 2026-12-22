@@ -10,6 +10,8 @@ import {
   X,
   Volume2,
   VolumeX,
+  Sun,
+  Moon,
   Award,
   Sparkles,
   Cpu,
@@ -28,6 +30,7 @@ import CommandPalette from './CommandPalette';
 import UniqueFooter from './UniqueFooter';
 import { sound } from './AudioEngine';
 import { navigateToSection } from '../lib/navigation';
+import { applyTheme, getStoredTheme, toggleTheme, type ThemeMode } from '../lib/theme';
 import { RESUME_PATH } from '../data';
 
 interface NavDropdownItem {
@@ -54,6 +57,7 @@ interface SiteHeaderProps {
 export function SiteHeader({ isHome = false }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [audioActive, setAudioActive] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>('dark');
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mobileMenuBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -61,6 +65,7 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
 
   useEffect(() => {
     setAudioActive(sound.isEnabled());
+    setTheme(getStoredTheme());
 
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -69,9 +74,27 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
       }
     };
 
+    const handleThemeEvent = (e: Event) => {
+      const next = (e as CustomEvent<{ theme: ThemeMode }>).detail?.theme;
+      if (next === 'light' || next === 'dark') {
+        setTheme(next);
+      }
+    };
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'rafisbm-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+        applyTheme(e.newValue, false);
+        setTheme(e.newValue);
+      }
+    };
+
     window.addEventListener('keydown', handleGlobalKeyDown);
+    window.addEventListener('themechange', handleThemeEvent);
+    window.addEventListener('storage', handleStorage);
     return () => {
       window.removeEventListener('keydown', handleGlobalKeyDown);
+      window.removeEventListener('themechange', handleThemeEvent);
+      window.removeEventListener('storage', handleStorage);
       if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     };
   }, []);
@@ -93,6 +116,12 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
   const toggleAudio = () => {
     const next = sound.toggle();
     setAudioActive(next);
+  };
+
+  const handleToggleTheme = () => {
+    sound.click();
+    const next = toggleTheme();
+    setTheme(next);
   };
 
   const handleLinkClick = (
@@ -345,6 +374,16 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
 
       <div className="header-actions">
         <CommandPalette />
+
+        <button
+          type="button"
+          className="audio-toggle-btn theme-toggle-btn"
+          onClick={handleToggleTheme}
+          title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+        >
+          {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+        </button>
 
         <button
           type="button"

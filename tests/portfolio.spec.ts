@@ -94,10 +94,29 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     const renderedHtml = await page.evaluate(() => document.documentElement.outerHTML);
     expect(renderedHtml).not.toContain('http://rafisbm.com');
 
-    await expect(page.locator('#faq')).toContainText('Who is Shaik Balaji Mahammad Rafi (Rafi S.B.M.)?');
-    await expect(page.locator('#faq')).toContainText('What does Rafi S.B.M. build at Jaithraya and in his research?');
-    await expect(page.locator('#faq')).toContainText("What are Rafi S.B.M.'s notable projects and achievements?");
-    await expect(page.locator('#faq')).toContainText("How can I contact or verify Rafi S.B.M.'s profiles?");
+    await expect(page.locator('#top .hero-focus-pillars')).toBeVisible();
+
+    await expect(page.locator('#faq')).not.toContainText(
+      'Clear answers covering background, distributed systems work at Jaithraya'
+    );
+    await expect(page.locator('#faq')).toContainText('What are you working on right now?');
+    await expect(page.locator('#faq')).toContainText('Why digital immortality and connectomics?');
+    await expect(page.locator('#faq')).toContainText('Which projects represent your engineering work best?');
+    await expect(page.locator('#faq')).toContainText('What is your background and engineering mindset?');
+    await expect(page.locator('#faq')).toContainText('Where can I reach you or look through your work?');
+    await expect(page.locator('#faq')).toContainText('contact via below form');
+    await expect(page.locator('#hackathons')).not.toContainText(
+      'From breaking Guinness World Records with Google Cloud'
+    );
+
+    const faqFirstBtn = page.locator('#faq-q-1');
+    const faqFifthBtn = page.locator('#faq-q-5');
+    await expect(faqFirstBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(faqFifthBtn).toHaveAttribute('aria-expanded', 'false');
+    await faqFifthBtn.scrollIntoViewIfNeeded();
+    await faqFifthBtn.click();
+    await expect(faqFifthBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(faqFirstBtn).toHaveAttribute('aria-expanded', 'false');
 
     await expect(page.locator('#faq a[href="mailto:s.b.m.rafi01@gmail.com"]')).toBeVisible();
     for (const url of [
@@ -109,6 +128,60 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
       await expect(profileLink).toBeVisible();
       await expect(profileLink).toHaveAttribute('target', '_blank');
       await expect(profileLink).toHaveAttribute('rel', /noopener/);
+    }
+
+    // Verify Light Mode toggle & persistence across reload cleanly
+    const themeBtn = page.getByRole('button', { name: /Switch to light mode/i });
+    await themeBtn.click();
+    await expect(page.locator('html')).toHaveClass(/light/);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8fafc');
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveClass(/light/);
+    await page.getByRole('button', { name: /Switch to dark mode/i }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await dismissPreloaderIfVisible(page);
+
+    const sectionOrderOk = await page.evaluate(() => {
+      const faq = document.getElementById('faq');
+      const contact = document.getElementById('contact');
+      if (!faq || !contact) return false;
+      return faq.compareDocumentPosition(contact) === Node.DOCUMENT_POSITION_FOLLOWING;
+    });
+    expect(sectionOrderOk).toBe(true);
+
+    // Verify mission icons sit horizontally beside their titles
+    const missionIconNextToTitle = await page.evaluate(() => {
+      const row = document.querySelector('.mission-card-header-row');
+      if (!row) return false;
+      const icon = row.querySelector('.mission-card-icon')?.getBoundingClientRect();
+      const title = row.querySelector('.mission-card-title')?.getBoundingClientRect();
+      if (!icon || !title) return false;
+      return icon.right <= title.left + 4 && Math.abs(icon.top - title.top) < 36;
+    });
+    expect(missionIconNextToTitle).toBe(true);
+
+    // Verify Tier 01 carousel sits on a single horizontal row
+    const carouselSingleRow = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll('.flagship-carousel-item'));
+      if (cards.length < 2) return false;
+      const r0 = cards[0].getBoundingClientRect();
+      const r1 = cards[1].getBoundingClientRect();
+      return Math.abs(r0.top - r1.top) < 8 && r1.left > r0.left;
+    });
+    expect(carouselSingleRow).toBe(true);
+
+    // Verify desktop FeaturedSystemsStack header clears the fixed header cleanly
+    const isWide = await page.evaluate(() => window.innerWidth >= 1100);
+    if (isWide) {
+      await page.evaluate(() => document.getElementById('systems')?.scrollIntoView());
+      await page.waitForTimeout(200);
+      const headerClears = await page.evaluate(() => {
+        const nav = document.querySelector('.edition-header')?.getBoundingClientRect();
+        const sysHdr = document.querySelector('.launch-systems-header')?.getBoundingClientRect();
+        if (!nav || !sysHdr) return false;
+        return sysHdr.top >= nav.bottom - 2;
+      });
+      expect(headerClears).toBe(true);
     }
 
     for (const endpoint of ['llms.txt', 'robots.txt', 'sitemap.xml']) {
@@ -449,6 +522,16 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(modalResults.violations, JSON.stringify(modalResults.violations, null, 2)).toEqual([]);
+
+    // Close modal & scan full Light Mode theme contrast/semantics
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: /Switch to light mode/i }).click();
+    await expect(page.locator('html')).toHaveClass(/light/);
+    await page.waitForTimeout(150);
+    const lightResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(lightResults.violations, JSON.stringify(lightResults.violations, null, 2)).toEqual([]);
   });
 
   test('featured systems section renders stacked cards cleanly without clipping', async ({
@@ -466,6 +549,28 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     if ((viewport?.width ?? 1280) <= 1100) {
       await systemsSection.getByRole('button', { name: /02/ }).click();
       await expect(page.locator('#system-02')).toBeVisible();
+    } else {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.setViewportSize({ width: 1280, height: 760 });
+      await page.goto('');
+      await page.locator('#page-loading-overlay[data-ready="true"]').waitFor({ state: 'attached' });
+      await page.keyboard.press('Escape');
+      await dismissPreloaderIfVisible(page);
+      await page.evaluate(() => {
+        const el = document.getElementById('systems');
+        if (el) window.scrollTo(0, el.offsetTop + 200);
+      });
+      await page.waitForTimeout(300);
+      const buttonsUnclipped = await page.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll('#systems .launch-system-card'));
+        return cards.every((card) => {
+          const cr = card.getBoundingClientRect();
+          const btn = card.querySelector('.launch-primary-btn')?.getBoundingClientRect();
+          if (!btn) return false;
+          return btn.bottom <= cr.bottom - 2;
+        });
+      });
+      expect(buttonsUnclipped).toBe(true);
     }
   });
 
@@ -551,7 +656,7 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
       .analyze();
     expect(researchAxe.violations, JSON.stringify(researchAxe.violations, null, 2)).toEqual([]);
 
-    // 4. Research Journal (/journal/ + article page)
+    // 4. Research Journal (/journal/ + article page + Charter v1.0)
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('journal/', { waitUntil: 'networkidle' });
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
@@ -559,8 +664,21 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://rafisbm.com/journal/');
     await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/);
     await expect(page.locator('h1')).toContainText('Research Journal');
+    await expect(page.locator('body')).toContainText('Nine Limitations');
+
+    // Expand & collapse compact Topics bar
+    const moreTopicsBtn = page.getByRole('button', { name: /\+\d+ topics/i });
+    await expect(moreTopicsBtn).toBeVisible();
+    await moreTopicsBtn.click();
+    await expect(page.getByRole('button', { name: 'Fewer topics' })).toBeVisible();
     await page.getByRole('button', { name: 'Failure & Lessons' }).click();
     await expect(page.getByRole('heading', { name: /Failure Note/i })).toBeVisible();
+
+    await page.goto('journal/digital-immortality-lifelong-mission-and-research-charter/', {
+      waitUntil: 'networkidle',
+    });
+    await expect(page.locator('h1')).toContainText('Digital Immortality');
+    await expect(page.locator('body')).toContainText('Limitation 9 - Long-Term Digital Survival and Governance');
 
     await page.goto('journal/why-versioned-connectomes-break-circuit-pipelines/', { waitUntil: 'networkidle' });
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);

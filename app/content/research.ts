@@ -257,9 +257,24 @@ export type JournalCategory =
   | 'Applied AI'
   | 'Failure & Lessons';
 
+export interface JournalLinkRef {
+  label: string;
+  url: string;
+}
+
+export interface JournalSubsection {
+  subheading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  links?: JournalLinkRef[];
+}
+
 export interface JournalSectionBlock {
   heading: string;
   paragraphs: string[];
+  bullets?: string[];
+  links?: JournalLinkRef[];
+  subsections?: JournalSubsection[];
 }
 
 export interface JournalEntry {
@@ -276,6 +291,256 @@ export interface JournalEntry {
 }
 
 export const journalEntries: JournalEntry[] = [
+  {
+    slug: 'digital-immortality-lifelong-mission-and-research-charter',
+    title: 'Digital Immortality: Lifelong Mission, Scientific Baseline & Nine Limitations (Charter v1.0)',
+    category: 'Research Note',
+    publishedAt: '2026-12-21',
+    readingTime: '14 min read',
+    summary:
+      'Version 1.0 of my lifelong research charter investigating whether human memory, personality, and subjective continuity can be preserved scientifically - separating evidence from speculation.',
+    tags: [
+      'Digital Immortality',
+      'Connectomics',
+      'Consciousness',
+      'Memory Systems',
+      'Ethics'
+    ],
+    relatedProjectSlugs: ['know-your-parents', 'project-chimera', 'project-phoenix'],
+    takeaways: [
+      'A convincing AI replica is not proof of a preserved mind: Level 1 legacy is achievable today, whereas whole-brain emulation (Level 4) and continuous digital consciousness (Level 5) remain unproven.',
+      '2024-2026 breakthroughs (FlyWire 139,255 neurons, Harvard-Google 1.4 PB cortex fragment, MICrONS 200k+ cells, IIT vs GNWT comparison, Eon embodied fly, Nature Medicine BCI) expand connectomics without proving consciousness transfer.',
+      'Real entry points for an AI and systems engineer right now lie in connectomics automation, constrained neural modeling, continual memory validation, sparse simulation scaling, and tamper-evident data integrity.'
+    ],
+    sections: [
+      {
+        heading: '1. Mission and Purpose',
+        paragraphs: [
+          'Charter Header: Digital Immortality | Lifelong Mission & Research Charter | Version 1.0 | 21 December 2026.',
+          'My lifelong mission is to investigate whether human consciousness, memory, personality and individual identity can be preserved beyond the limitations of the biological body, through a scientifically grounded digital substrate.',
+          'The ultimate question is not simply whether an AI can imitate a person, but whether that person\'s subjective existence could continue. This is an open research question, not a claim that consciousness transfer is possible. No validated human whole-brain emulation or consciousness transfer has been demonstrated.',
+          'Long-term objective: Contribute original, reproducible research toward understanding and, if scientifically possible, enabling the preservation and continuity of the human mind.',
+          'Research principle: Distinguish observed evidence from models, engineering demonstrations, speculation and philosophical assumptions. A convincing output is not proof of a preserved mind.'
+        ]
+      },
+      {
+        heading: '2. What We Mean by Digital Immortality (Proposed Working Framework)',
+        paragraphs: [
+          'The following five levels are a proposed working framework for the mission, not an established scientific classification. Progress at one level does not establish the feasibility of the next:'
+        ],
+        bullets: [
+          'Level 1 - Digital legacy (achievable): Preserve a person\'s writings, voice, knowledge and personal history using digital records.',
+          'Level 2 - AI personality replica (partially achievable): Build an interactive system that imitates a person\'s communication, knowledge and behavioural traits. It does not establish consciousness or identity continuity.',
+          'Level 3 - Individual neural digital twin (early research): Construct and validate a model of an individual\'s relevant neural structure, states and functional processes. Existing systems capture only selected aspects.',
+          'Level 4 - Human whole-brain emulation (not demonstrated): Reconstruct the cognitive functions of an entire individual brain at a level of fidelity established by rigorous validation.',
+          'Level 5 - Continuous digital consciousness (unproven): Investigate whether subjective experience and personal identity could survive a transition beyond biological neurons. The feasibility and means of validation remain unknown.'
+        ]
+      },
+      {
+        heading: '3. Scientific Baseline: December 2026',
+        paragraphs: [
+          'The most relevant advances establish the feasibility of mapping and modelling increasingly complex neural systems. They do not demonstrate digital immortality:'
+        ],
+        bullets: [
+          '2024 - Adult fruit fly connectome: The FlyWire study reconstructed 139,255 neurons and roughly 50 million chemical synapses in a fruit fly, offering a structural map for computational research.',
+          '2024 - Human cortical reconstruction: A Harvard-Google collaboration reconstructed one cubic millimetre of sampled temporal cortex, containing about 57,000 cells and 150 million synapses (1.4 petabytes). The sample was removed surgically and sectioned; this was not a non-destructive living-brain scan.',
+          '2025 - Mouse visual cortex: The MICrONS study aligned electrical-activity proxies (calcium imaging) for approximately 75,000 neurons with electron-microscopy reconstruction of over 200,000 cells and about half a billion synapses. It links structure with function at regional scale, not the whole mouse brain.',
+          '2025 - Consciousness theories: A large collaborative comparison tested predictions of integrated information theory (IIT) and global neuronal workspace theory (GNWT). Results challenged predictions and did not settle the scientific basis of subjective experience.',
+          '2026 - Embodied virtual fly: Eon Systems reported integration of a fly connectome-based neural model with a simulated body to produce selected feeding, grooming and navigation behaviours. Learned motor controllers and simplifying assumptions were involved; this was not proof of complete emulation or consciousness.',
+          '2026 - Human brain-computer interfaces: A Nature Medicine clinical report demonstrated extended independent use of an implanted interface for speech and cursor control. Such systems decode selected signals, not a person\'s complete internal experience.'
+        ],
+        links: [
+          { label: 'FlyWire Study (Nature, 2024)', url: 'https://www.nature.com/articles/s41586-024-07558-y' },
+          {
+            label: 'Harvard-Google Human Cortex H01 (2024)',
+            url: 'https://research.google/pubs/a-connectomic-study-of-a-petascale-fragment-of-human-cerebral-cortex/'
+          },
+          { label: 'MICrONS Study (Nature, 2025)', url: 'https://www.nature.com/articles/s41586-025-08790-w' },
+          {
+            label: 'IIT vs GNWT Adversarial Collaboration (Nature, 2025)',
+            url: 'https://www.nature.com/articles/s41586-025-08888-1'
+          },
+          { label: 'Eon Systems Embodied Fly Update (2026)', url: 'https://eon.systems/updates/embodied-brain-emulation' },
+          {
+            label: 'Nature Medicine Clinical BCI Report (2026)',
+            url: 'https://www.nature.com/articles/s41591-026-04414-6'
+          }
+        ]
+      },
+      {
+        heading: '4. Nine Fundamental Limitations',
+        paragraphs: [
+          'Every technical roadmap in this mission must confront nine unresolved biological, computational, verification, and philosophical barriers head-on.'
+        ],
+        subsections: [
+          {
+            subheading: 'Limitation 1 - Mapping the Entire Human Brain',
+            paragraphs: [
+              'The human brain has approximately 86 billion neurons and more than 100 trillion connections. Current research cannot reconstruct all synapses of an individual living human brain at the required resolution.'
+            ],
+            bullets: [
+              'Current barriers: MRI and EEG lack synapse-level resolution; conventional implanted recordings cover only selected populations; nanoscale electron microscopy generally requires tissue preparation and sectioning. Segmentation, tracing, error correction, storage and scaling are major additional hurdles.',
+              'Research question: Can sufficiently informative neural structure and function be captured non-destructively, at brain-wide scale, with known uncertainty?',
+              'Research direction: Connectomics; multimodal neural imaging; automated neuron segmentation and synapse detection; compression; inference of hidden circuit structure; validation against biological ground truth.',
+              'Progress criterion: Demonstrate reproducible improvements in reconstruction accuracy, coverage, resolution, safety or throughput on a defined tissue or public benchmark.'
+            ],
+            links: [
+              { label: 'Herculano-Houzel ~86B Neurons Study', url: 'https://onlinelibrary.wiley.com/doi/10.1002/cne.21974' },
+              {
+                label: 'MIT McGovern: Can and Should Consciousness Be Uploaded? (2026)',
+                url: 'https://mcgovern.mit.edu/2026/09/02/can-and-should-consciousness-be-uploaded-to-a-machine/'
+              }
+            ]
+          },
+          {
+            subheading: 'Limitation 2 - How Memories Are Stored and Recovered',
+            paragraphs: [
+              'Memories are not discrete files. They arise from distributed processes involving synaptic plasticity, activity patterns, molecular changes and interactions between brain regions. The complete information needed to recover an individual\'s autobiographical memories, skills and emotional associations is not known.'
+            ],
+            bullets: [
+              'Current barriers: We cannot extract the entire contents of a person\'s memory, distinguish every relevant neural state or faithfully restore those memories in a new substrate. Memory is reconstructive and changes over time.',
+              'Research question: Which neural structures, internal states and mechanisms are necessary to preserve specific learned information?',
+              'Research direction: Memory engrams, hippocampal-cortical interactions, plasticity models, neural decoding, continual learning, and neural representations of episodic and semantic memory.',
+              'Progress criterion: Predict or reproduce experimentally measured learning and recall in a limited model, with held-out tasks and controls distinguishing true recovery from inference or memorization.'
+            ]
+          },
+          {
+            subheading: 'Limitation 3 - Brain Anatomy Is Not Brain Functionality',
+            paragraphs: [
+              'A static connectome shows which cells are connected but may not specify how those connections behave. Functional activity can depend on synaptic strengths, membrane dynamics, neurotransmitters, plasticity, neuromodulation, glia, metabolism and interactions with the body and environment.'
+            ],
+            bullets: [
+              'Current barriers: Biological parameters are heterogeneous and time-varying. Multiple dynamic models may fit the same wiring diagram, and the appropriate fidelity for emulation is unknown.',
+              'Research question: What minimum functional and biological information is sufficient to reproduce a neural circuit\'s causal behaviour?',
+              'Research direction: Spiking neural networks, connectome-constrained models, biophysical simulation, parameter estimation, closed-loop sensorimotor modelling and systematic ablation of biological mechanisms.',
+              'Progress criterion: Predict previously unseen neural activity, interventions and behaviour better than baseline models, and establish which omitted mechanisms materially change outcomes.'
+            ]
+          },
+          {
+            subheading: 'Limitation 4 - Understanding Consciousness',
+            paragraphs: [
+              'Subjective experience remains scientifically unresolved. There is no consensus account explaining which physical or computational processes are necessary and sufficient for consciousness, or whether biological neurons are required. The 2025 adversarial consciousness-theory study illustrates this ongoing uncertainty.'
+            ],
+            bullets: [
+              'Current barriers: Consciousness cannot be directly measured from the outside, and competing theories make overlapping or disputed predictions. Self-reports and observable behaviours alone do not settle whether a system has subjective experience.',
+              'Research question: Which operationally defined, measurable properties are associated with conscious states, and can competing explanations be experimentally distinguished?',
+              'Research direction: Computational consciousness, neurophysiology, causal interventions, theory comparison, philosophy of mind and falsifiable experimental predictions.',
+              'Progress criterion: Pre-register a discriminating prediction and evaluate it with transparent methods and uncertainty; avoid declaring a system conscious based only on its verbal claims.'
+            ]
+          },
+          {
+            subheading: 'Limitation 5 - Copying Versus Transferring Consciousness',
+            paragraphs: [
+              'Suppose a digital reconstruction could recall the same life, express the same personality and behave just like its biological original. If the biological person and digital reconstruction coexist, they could subsequently have different experiences. Behavioural and informational similarity alone cannot establish that the original person\'s first-person experience has continued.'
+            ],
+            bullets: [
+              'Current barriers: There is no agreed criterion for personal continuity under copying, replacement or branching. Neither a perfect replica nor a claim of continuity is proof of literal transfer.',
+              'Research question: Can continuity of subjective identity be defined in a way that is coherent, empirically constrained and distinguishable from creating a new individual?',
+              'Research direction: Personal identity, functionalism, causal and psychological continuity, information preservation, branching thought experiments and conceptual analysis of gradual versus instantaneous replacement.',
+              'Progress criterion: Formalize competing definitions, identify where their predictions differ, and mark clearly which questions are experimentally testable and which remain philosophical.'
+            ]
+          },
+          {
+            subheading: 'Limitation 6 - Computational Power and Efficient Simulation',
+            paragraphs: [
+              'A human-scale simulation could involve enormous numbers of interacting neural components and rapidly changing states. Requirements depend on biological fidelity, time resolution, connectivity, learning rules and whether a simpler functional abstraction suffices.'
+            ],
+            bullets: [
+              'Current barriers: Compute cost, memory capacity and bandwidth, communication overhead, real-time scheduling, energy consumption, numerical accuracy and long-term reliability. An exact hardware requirement or completion date cannot be justified without a validated model.',
+              'Research question: What computational representation preserves the relevant biological functions at an affordable, scalable cost?',
+              'Research direction: Neuromorphic computing, sparse event-driven simulation, distributed graph computation, model reduction, efficient data structures, accelerators and performance profiling.',
+              'Progress criterion: Report simulation speed, memory, energy or cost alongside model fidelity, on reproducible benchmarks; demonstrate scaling rather than merely counting simulated neurons.'
+            ]
+          },
+          {
+            subheading: 'Limitation 7 - Brain-Computer Interfaces',
+            paragraphs: [
+              'BCIs have demonstrated specific communication and control capabilities, including decoding speech intentions. They do not read all thoughts, recover complete memories, capture brain-wide state or transfer consciousness.'
+            ],
+            bullets: [
+              'Current barriers: Limited spatial coverage, signal quality and bandwidth, variable decoding across sessions, invasiveness, biocompatibility, long-term reliability and difficulty writing useful information back into neural circuits.',
+              'Research question: Can neural interfaces capture and interact with the relevant information at increasing coverage, stability and safety?',
+              'Research direction: Non-invasive signal processing, neural representation learning, decoding, encoding, adaptive interfaces, and ethically approved closed-loop neurotechnology research.',
+              'Progress criterion: Improve task-specific decoding accuracy and stability on public or properly consented datasets. Report errors and limitations, and leave clinical or invasive experimentation to qualified research teams.'
+            ]
+          },
+          {
+            subheading: 'Limitation 8 - Verifying Successful Digital Immortality',
+            paragraphs: [
+              'Even if a digital system exhibits the same memories, decisions, emotions and learning patterns as a person, it remains necessary to distinguish a faithful cognitive model from conscious experience and first-person continuity. No universally accepted test establishes all three.'
+            ],
+            bullets: [
+              'Current barriers: There is no known external measurement of subjective identity transfer. Behavioural indistinguishability can be misleading, and evaluators may confuse plausible language generation with genuine recall, understanding or consciousness.',
+              'Research question: What evidence can establish functional fidelity, and what evidence, if any, could support separate claims about consciousness or identity?',
+              'Research direction: Multi-level evaluation of anatomy, neural dynamics, responses to perturbations, learning, memory, generalization, calibrated uncertainty and independent replication. Keep consciousness and continuity claims explicitly separate.',
+              'Progress criterion: Create a benchmark with held-out tasks, baseline comparisons, causal tests, pre-specified failure conditions and independent review. Explicitly state which claims the benchmark cannot support.'
+            ]
+          },
+          {
+            subheading: 'Limitation 9 - Long-Term Digital Survival and Governance',
+            paragraphs: [
+              'Even a functioning digital mind would not be inherently immortal. It would depend on hardware, energy, software, data, operators and social institutions. A failure or unauthorized change could permanently alter or destroy its state.'
+            ],
+            bullets: [
+              'Current barriers: Hardware faults, corruption, cybersecurity threats, obsolete formats, power loss, infrastructure dependency, access control and unresolved rights of any potentially conscious digital entity. Restoring a backup would also raise unresolved identity-continuity questions.',
+              'Research question: How could a digital mind, if ever created, retain integrity, autonomy and recoverability while minimizing harm and protecting consent?',
+              'Research direction: Fault-tolerant distributed systems, cryptography, integrity checks, secure backups, reproducible environments, migration, privacy, governance, consent and legal personhood research.',
+              'Progress criterion: Demonstrate recovery from controlled failures, detection of unauthorized modification, verified data integrity and privacy-respecting access controls. Treat recoverability as engineering evidence, not proof of identity continuity.'
+            ]
+          }
+        ]
+      },
+      {
+        heading: '5. Independent Research Roadmap',
+        paragraphs: [
+          'This roadmap is a proposed sequence for developing relevant expertise and publishable contributions. It is not a deadline for achieving digital immortality:'
+        ],
+        bullets: [
+          'Stage A - Build scientific foundations: Study cellular and systems neuroscience, learning and memory, linear algebra, probability, dynamical systems, signal processing, machine learning, and research methods. Deliverable: A literature map, annotated reading notes and reproducible implementations of elementary neuron and synapse models.',
+          'Stage B - Work with real neural data: Study public connectomes and neural activity datasets; graph analysis; segmentation and reconstruction; model evaluation. Deliverable: Reproduce a published result from FlyWire or MICrONS, document data provenance, test reconstruction or modelling assumptions and publish a reproducible benchmark.',
+          'Stage C - Reconstruct functional circuits: Study spiking networks, neuromodulation, plasticity, connectome-constrained simulations and causal intervention. Deliverable: An open-source virtual circuit that predicts neural or behavioural responses to held-out inputs, including an ablation study and clear limitations.',
+          'Stage D - Advance memory and persistent cognition: Study biologically grounded memory representations, continual learning, generative models, personalized cognition and neural decoding. Deliverable: A controlled experimental system that learns and recalls information over time and quantifies retention, interference, generalization and failure modes. Do not claim that it contains a person\'s consciousness.',
+          'Stage E - Contribute to brain-scale research: Study large-scale neural simulation, neuromorphic and distributed computing, multimodal neurotechnology, consciousness experiments and ethics. Deliverable: Peer-reviewed research with collaborators in neuroscience, neuroengineering and philosophy; develop a validated contribution to one or more fundamental bottlenecks.'
+        ]
+      },
+      {
+        heading: '6. Research Priorities for an AI Engineer',
+        paragraphs: [
+          'An existing AI and software engineering background can provide an immediate entry point into computational neuroscience without requiring a human subject experiment:'
+        ],
+        bullets: [
+          'Connectomics automation: apply segmentation, graph learning and error detection to public structural datasets.',
+          'Neural modelling: build biologically informed spiking simulations and compare their predictions against recorded activity.',
+          'Memory research: evaluate continual learning, retention and recall in controlled networks, separating behavioural imitation from biological validity.',
+          'Efficient emulation: benchmark sparse simulation, graph storage, GPU acceleration and distributed computation.',
+          'Research validation: develop transparent evaluation datasets, failure criteria and reproducibility tools.',
+          'Suggested first project: reproduce a published fruit fly connectome-constrained model for a limited sensorimotor task. Define a baseline, hold out conditions for evaluation, measure prediction accuracy and computational cost, and publish a documented error analysis. This is tractable research, not a claim of consciousness emulation.'
+        ]
+      },
+      {
+        heading: '7. Principles, Boundaries and Ethics',
+        paragraphs: [
+          'Clear scientific and ethical guardrails govern every step of this research charter:'
+        ],
+        bullets: [
+          'Do not equate AI imitation, a stored memory archive or a behavioural replica with personal survival.',
+          'Require informed consent, privacy, lawful data use and qualified institutional oversight for human or animal research.',
+          'Do not perform invasive self-experimentation or attempt destructive brain acquisition. Present-day technologies do not provide validated consciousness transfer.',
+          'Respect the possibility of moral and legal interests of future systems without assuming they are conscious.',
+          'Publish negative findings, assumptions, code, benchmark conditions and the limits of each conclusion.',
+          'Keep biological preservation, functional emulation, subjective consciousness and identity continuity as separate scientific or philosophical claims.'
+        ]
+      },
+      {
+        heading: '8. Living Research Log & 9. The Central Question',
+        paragraphs: [
+          'Living Research Log Protocol: For every future investigation, maintain a record of: the limitation addressed; the research question; relevant literature; the hypothesis; data and methods; the evaluation metrics; experiment outcomes; uncertainty and limitations; the next action; and links to reproducible code or artifacts. Review this charter periodically as the evidence develops, revise hypotheses when experiments contradict them, and do not turn uncertain timelines into promises of immortality.',
+          'The Central Question: Can the living processes that make an individual who they are be preserved in another substrate in such a way that their first-person existence genuinely continues?',
+          'Even if this ultimate objective proves unreachable, advances in brain mapping, neural interfaces, memory science, assistive technology and computational neuroscience can have independent scientific and human value. The mission is to pursue the answer rigorously over a lifetime.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'why-versioned-connectomes-break-circuit-pipelines',
     title: 'Why Versioned Connectomes Break Reproducible Circuit Analysis Pipelines',

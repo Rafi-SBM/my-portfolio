@@ -31,6 +31,7 @@ const HackathonGallery = dynamic(() => import('./components/HackathonGallery'));
 import HolographicCard from './components/HolographicCard';
 const CustomCursor = dynamic(() => import('./components/CustomCursor'), { ssr: false });
 const ContactForm = dynamic(() => import('./components/ContactForm'));
+const FaqSection = dynamic(() => import('./components/FaqSection'));
 import { sound } from './components/AudioEngine';
 import { navigateToSection } from './lib/navigation';
 import {
@@ -45,19 +46,26 @@ import {
 const Reveal = ({
   children,
   delay = 0,
-  y = 35
+  y = 28,
+  x = 0,
+  scale = 1,
+  className
 }: {
   children: React.ReactNode;
   delay?: number;
   y?: number;
+  x?: number;
+  scale?: number;
+  className?: string;
 }) => {
   const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+      initial={prefersReducedMotion ? false : { opacity: 0, y, x, scale }}
+      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
@@ -178,14 +186,6 @@ export default function Portfolio() {
               <strong>Shaik Balaji Mahammad Rafi</strong> (<strong>Rafi S.B.M.</strong>) - Founding AI Engineer at <strong>Jaithraya</strong>.
             </motion.p>
 
-            <div className="hero-dimensions-strip" aria-label="Core Positioning Dimensions">
-              <span>Production Engineering</span>
-              <span aria-hidden="true">·</span>
-              <span>Applied AI &amp; Distributed Systems</span>
-              <span aria-hidden="true">·</span>
-              <span>Versioned Connectomes &amp; Digital Memory Research</span>
-            </div>
-
             <motion.div
               className="hero-action-cluster"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -223,6 +223,27 @@ export default function Portfolio() {
           </div>
 
           <div className="hero-bottom-bar">
+            <motion.ul
+              className="hero-focus-pillars"
+              aria-label="Core Positioning Dimensions"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.7, delay: 0.65 }}
+            >
+              <li>
+                <span className="focus-dot focus-dot-cyan" aria-hidden="true" />
+                <span>Production Engineering</span>
+              </li>
+              <li>
+                <span className="focus-dot focus-dot-purple" aria-hidden="true" />
+                <span>Applied AI &amp; Distributed Systems</span>
+              </li>
+              <li>
+                <span className="focus-dot focus-dot-emerald" aria-hidden="true" />
+                <span>Versioned Connectomes &amp; Digital Memory Research</span>
+              </li>
+            </motion.ul>
+
             <div className="hero-system-index">
               <a
                 href="#about"
@@ -271,87 +292,82 @@ export default function Portfolio() {
         </section>
 
         <section className="edition-about-section" id="about">
-          <Reveal>
+          <Reveal y={24}>
             <div className="section-overline">PROFILE &amp; BACKGROUND</div>
             <h2 className="section-heading">
               Architecting Intelligence.
               <br />
               Driven by Kaizen.
             </h2>
+          </Reveal>
 
-            <div className="about-split-layout">
-              <div className="about-profile-card">
-                <div className="profile-img-frame">
-                  <img
-                    src={PROFILE_PATH}
-                    srcSet={`${PROFILE_SM_PATH} 480w, ${PROFILE_PATH} 1200w`}
-                    sizes="(max-width: 768px) 92vw, 380px"
-                    alt="Shaik Balaji Mahammad Rafi"
-                    className="profile-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-
-                <div className="profile-name-block">
-                  <h3>Shaik Balaji Mahammad Rafi</h3>
-                  <p>Founding AI Engineer at Jaithraya · B.Tech CSE &apos;26</p>
-                </div>
+          <div className="about-split-layout">
+            <div className="about-profile-card">
+              <div className="profile-img-frame">
+                <img
+                  src={PROFILE_PATH}
+                  srcSet={`${PROFILE_SM_PATH} 480w, ${PROFILE_PATH} 1200w`}
+                  sizes="(max-width: 768px) 92vw, 380px"
+                  alt="Shaik Balaji Mahammad Rafi"
+                  className="profile-img"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
-              <div className="about-bio-column">
-                <div className="about-bio-text">
-                  <p>
-                    <strong>Shaik Balaji Mahammad Rafi</strong> (commonly known as{' '}
-                    <strong>Rafi S.B.M.</strong> or <strong>Rafi SBM</strong>) is Founding AI Engineer
-                    at <strong className="text-highlight">Jaithraya</strong> and a 2026 B.Tech Computer
-                    Science and Engineering graduate of Vasireddy Venkatadri International Technological
-                    University (VVIT, <strong>8.97/10 CGPA</strong>). Previously an Agentic AI Intern
-                    at Kerala Ayurveda Ltd., a Summer Intern at IIT Ropar - VLED Labs, and sole software
-                    engineer of PraKul, he has been recognized as a Google Cloud Agentic AI Day Grand
-                    Finalist, selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc
-                    research project <em>&ldquo;Memory, Media, and Affect in an Age of Artificial
-                    Intelligence&rdquo;</em>, and honored as an NPTEL Discipline Star.
-                  </p>
-                  <p>
-                    At <strong className="text-highlight">Jaithraya</strong>, I lead distributed job
-                    discovery spanning 12 ATS platforms, deterministic eligibility filtering, and concurrent
-                    LLM resume pipelines cutting end-to-end processing time by 80% on PostgreSQL, Redis,
-                    and BullMQ. Previously, I delivered redesigned production Shopify PDPs (52% QoQ growth
-                    in PDP-attributed revenue Q2 vs Q1 2026), built the zero-to-launch{' '}
-                    <strong className="text-highlight">Vaidyam</strong> storefront, and engineered a
-                    242-asana deterministic yoga platform &amp; Ayurvedic Agentic RAG (DeepEval/Ragas) at{' '}
-                    <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>, plus a real-time
-                    speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>.
-                  </p>
-                  <p>
-                    Guided by <em>Kaizen</em> (continuous incremental improvement), I study Japanese alongside
-                    engineering while focusing my research direction on reproducible circuit analysis for
-                    versioned connectomes and ethical long-horizon personal memory systems.
-                  </p>
-                </div>
-
-                <div className="about-metrics-grid">
-                  <div className="metric-cell">
-                    <b>8.97</b>
-                    <span>CGPA · B.Tech CSE, VVIT &apos;26</span>
-                  </div>
-                  <div className="metric-cell">
-                    <b>57K+</b>
-                    <span>Competitors · Google Finalist</span>
-                  </div>
-                  <div className="metric-cell">
-                    <b>16</b>
-                    <span>Verified Certifications</span>
-                  </div>
-                  <div className="metric-cell">
-                    <b>Top 5</b>
-                    <span>in India · NPTEL Japanese</span>
-                  </div>
-                </div>
+              <div className="profile-name-block">
+                <h3>Shaik Balaji Mahammad Rafi</h3>
+                <p>Founding AI Engineer at Jaithraya · B.Tech CSE &apos;26</p>
               </div>
             </div>
-          </Reveal>
+
+            <div className="about-bio-column">
+              <Reveal delay={0.08} y={24} className="about-bio-text">
+                <p>
+                  <strong>Shaik Balaji Mahammad Rafi</strong> (commonly known as{' '}
+                  <strong>Rafi S.B.M.</strong> or <strong>Rafi SBM</strong>) is Founding AI Engineer
+                  at <strong className="text-highlight">Jaithraya</strong> and a 2026 B.Tech Computer
+                  Science and Engineering graduate of Vasireddy Venkatadri International Technological
+                  University (VVIT, <strong>8.97/10 CGPA</strong>). Previously an Agentic AI Intern
+                  at Kerala Ayurveda Ltd., a Summer Intern at IIT Ropar - VLED Labs, and sole software
+                  engineer of PraKul, he has been recognized as a Google Cloud Agentic AI Day Grand
+                  Finalist, selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc
+                  research project <em>&ldquo;Memory, Media, and Affect in an Age of Artificial
+                  Intelligence&rdquo;</em>, and honored as an NPTEL Discipline Star.
+                </p>
+                <p>
+                  At <strong className="text-highlight">Jaithraya</strong>, I lead distributed job
+                  discovery spanning 12 ATS platforms, deterministic eligibility filtering, and concurrent
+                  LLM resume pipelines cutting end-to-end processing time by 80% on PostgreSQL, Redis,
+                  and BullMQ. Previously, I delivered redesigned production Shopify PDPs (52% QoQ growth
+                  in PDP-attributed revenue Q2 vs Q1 2026), built the zero-to-launch{' '}
+                  <strong className="text-highlight">Vaidyam</strong> storefront, and engineered a
+                  242-asana deterministic yoga platform &amp; Ayurvedic Agentic RAG (DeepEval/Ragas) at{' '}
+                  <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>, plus a real-time
+                  speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>.
+                </p>
+                <p>
+                  Guided by <em>Kaizen</em> (continuous incremental improvement), I study Japanese alongside
+                  engineering while focusing my research direction on reproducible circuit analysis for
+                  versioned connectomes and ethical long-horizon personal memory systems.
+                </p>
+              </Reveal>
+
+              <div className="about-metrics-grid">
+                {[
+                  { val: '8.97', label: "CGPA · B.Tech CSE, VVIT '26" },
+                  { val: '57K+', label: 'Competitors · Google Finalist' },
+                  { val: '16', label: 'Verified Certifications' },
+                  { val: 'Top 5', label: 'in India · NPTEL Japanese' }
+                ].map((metric, idx) => (
+                  <Reveal key={metric.label} delay={idx * 0.06} y={18} className="metric-cell">
+                    <b>{metric.val}</b>
+                    <span>{metric.label}</span>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="edition-mission-section" id="mission">
@@ -399,47 +415,59 @@ export default function Portfolio() {
             </div>
 
             <div className="mission-pillars-grid">
-              <div className="mission-card">
-                <div className="mission-card-icon">
-                  <Database size={22} className="text-cyan" />
+              <Reveal delay={0.04} y={24} className="mission-card-wrap">
+                <div className="mission-card">
+                  <div className="mission-card-header-row">
+                    <div className="mission-card-icon">
+                      <Database size={20} className="text-cyan" />
+                    </div>
+                    <h3 className="mission-card-title">Pillar 01: Multimodal Archives</h3>
+                  </div>
+                  <p className="mission-card-desc">
+                    High-integrity capture of oral histories, personal writings, and lived context organized into encrypted, verifiable knowledge graphs with explicit consent boundaries.
+                  </p>
+                  <div className="mission-card-meta">
+                    <span className="meta-tag">GROUNDED IN</span>
+                    <span className="meta-val">Know Your Parents Prototype</span>
+                  </div>
                 </div>
-                <h3 className="mission-card-title">Pillar 01: Multimodal Archives</h3>
-                <p className="mission-card-desc">
-                  High-integrity capture of oral histories, personal writings, and lived context organized into encrypted, verifiable knowledge graphs with explicit consent boundaries.
-                </p>
-                <div className="mission-card-meta">
-                  <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Know Your Parents Prototype</span>
-                </div>
-              </div>
+              </Reveal>
 
-              <div className="mission-card">
-                <div className="mission-card-icon">
-                  <Brain size={22} className="text-purple" />
+              <Reveal delay={0.12} y={24} className="mission-card-wrap">
+                <div className="mission-card">
+                  <div className="mission-card-header-row">
+                    <div className="mission-card-icon">
+                      <Brain size={20} className="text-purple" />
+                    </div>
+                    <h3 className="mission-card-title">Pillar 02: Cognitive &amp; Circuit Modeling</h3>
+                  </div>
+                  <p className="mission-card-desc">
+                    Studying reproducible circuit analysis over versioned connectomes and grounded retrieval over reasoning styles - distinct from consciousness transfer itself.
+                  </p>
+                  <div className="mission-card-meta">
+                    <span className="meta-tag">GROUNDED IN</span>
+                    <span className="meta-val">Connectomes Lab &amp; Chimera</span>
+                  </div>
                 </div>
-                <h3 className="mission-card-title">Pillar 02: Cognitive &amp; Circuit Modeling</h3>
-                <p className="mission-card-desc">
-                  Studying reproducible circuit analysis over versioned connectomes and grounded retrieval over reasoning styles - distinct from consciousness transfer itself.
-                </p>
-                <div className="mission-card-meta">
-                  <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Connectomes Lab &amp; Chimera</span>
-                </div>
-              </div>
+              </Reveal>
 
-              <div className="mission-card">
-                <div className="mission-card-icon">
-                  <Infinity size={22} className="text-emerald" />
+              <Reveal delay={0.2} y={24} className="mission-card-wrap">
+                <div className="mission-card">
+                  <div className="mission-card-header-row">
+                    <div className="mission-card-icon">
+                      <Infinity size={20} className="text-emerald" />
+                    </div>
+                    <h3 className="mission-card-title">Pillar 03: Longevity &amp; Self-Healing Substrate</h3>
+                  </div>
+                  <p className="mission-card-desc">
+                    Content-addressed storage and sandbox-verified repair pipelines designed so archives and scientific analyses survive schema evolution across decades.
+                  </p>
+                  <div className="mission-card-meta">
+                    <span className="meta-tag">GROUNDED IN</span>
+                    <span className="meta-val">Project Phoenix Prototype</span>
+                  </div>
                 </div>
-                <h3 className="mission-card-title">Pillar 03: Longevity &amp; Self-Healing Substrate</h3>
-                <p className="mission-card-desc">
-                  Content-addressed storage and sandbox-verified repair pipelines designed so archives and scientific analyses survive schema evolution across decades.
-                </p>
-                <div className="mission-card-meta">
-                  <span className="meta-tag">GROUNDED IN</span>
-                  <span className="meta-val">Project Phoenix Prototype</span>
-                </div>
-              </div>
+              </Reveal>
             </div>
 
             <div className="mission-quote-box">
@@ -489,13 +517,16 @@ export default function Portfolio() {
               <br />
               Recognized on the global stage.
             </h2>
-            <p className="section-sub">
-              From breaking Guinness World Records with Google Cloud to engineering bio-intelligence for NASA.
-            </p>
 
             <div className="hackathons-container">
               {hackathons.map((h, idx) => (
-                <div key={h.id} className={`hackathon-spotlight-card spotlight-${h.id}`}>
+                <Reveal
+                  key={h.id}
+                  y={22}
+                  scale={0.988}
+                  delay={idx * 0.06}
+                  className={`hackathon-spotlight-card spotlight-${h.id}`}
+                >
                   <article className="hack-spotlight-inner">
                     <div className="hack-top-bar">
                       <div className="hack-award-pill">
@@ -530,14 +561,14 @@ export default function Portfolio() {
                       </div>
                     </div>
                   </article>
-                </div>
+                </Reveal>
               ))}
             </div>
           </Reveal>
         </section>
 
         <section className="edition-capabilities-section" id="capabilities">
-          <Reveal>
+          <Reveal y={24}>
             <div className="section-overline">CAPABILITIES RADAR</div>
             <h2 className="section-heading">
               Comprehensive toolkit for
@@ -546,8 +577,8 @@ export default function Portfolio() {
             </h2>
 
             <div className="capabilities-columns">
-              {Object.entries(skills).map(([category, items]) => (
-                <div key={category} className="capability-col">
+              {Object.entries(skills).map(([category, items], colIdx) => (
+                <Reveal key={category} delay={colIdx * 0.06} y={20} className="capability-col">
                   <div className="cap-col-header">
                     <Cpu size={16} />
                     <h3>{category}</h3>
@@ -560,14 +591,14 @@ export default function Portfolio() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </Reveal>
         </section>
 
         <section className="edition-certs-section" id="certifications">
-          <Reveal>
+          <Reveal y={24}>
             <div className="section-overline">VERIFIED CREDENTIALS</div>
             <h2 className="section-heading">
               Continuous mastery &amp;
@@ -579,39 +610,41 @@ export default function Portfolio() {
             </p>
 
             <div className="certs-grid">
-              {certifications.map((c) => (
-                <HolographicCard key={c.name} className="cert-card-wrap">
-                  <a
-                    href={c.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-card"
-                    onClick={() => sound.click()}
-                    onMouseEnter={() => sound.hover()}
-                  >
-                    <div className="cert-top">
-                      <span className="cert-issuer">{c.issuer}</span>
-                      <span className="cert-year">{c.year}</span>
-                    </div>
-                    <h3 className="cert-name">{c.name}</h3>
-                    <div className="cert-foot">
-                      <span
-                        className={`cert-level-badge ${
-                          c.level.includes('Silver')
-                            ? 'level-silver'
-                            : c.level.includes('Professional')
-                            ? 'level-pro'
-                            : 'level-elite'
-                        }`}
-                      >
-                        <Award size={12} /> {c.level}
-                      </span>
-                      <span className="cert-verify-link">
-                        Verify <ArrowUpRight size={13} />
-                      </span>
-                    </div>
-                  </a>
-                </HolographicCard>
+              {certifications.map((c, idx) => (
+                <Reveal key={c.name} delay={(idx % 4) * 0.05} y={16} scale={0.985}>
+                  <HolographicCard className="cert-card-wrap">
+                    <a
+                      href={c.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-card"
+                      onClick={() => sound.click()}
+                      onMouseEnter={() => sound.hover()}
+                    >
+                      <div className="cert-top">
+                        <span className="cert-issuer">{c.issuer}</span>
+                        <span className="cert-year">{c.year}</span>
+                      </div>
+                      <h3 className="cert-name">{c.name}</h3>
+                      <div className="cert-foot">
+                        <span
+                          className={`cert-level-badge ${
+                            c.level.includes('Silver')
+                              ? 'level-silver'
+                              : c.level.includes('Professional')
+                              ? 'level-pro'
+                              : 'level-elite'
+                          }`}
+                        >
+                          <Award size={12} /> {c.level}
+                        </span>
+                        <span className="cert-verify-link">
+                          Verify <ArrowUpRight size={13} />
+                        </span>
+                      </div>
+                    </a>
+                  </HolographicCard>
+                </Reveal>
               ))}
             </div>
           </Reveal>
@@ -641,8 +674,10 @@ export default function Portfolio() {
           </Reveal>
         </section>
 
+        <FaqSection />
+
         <section className="edition-contact-section" id="contact">
-          <Reveal>
+          <Reveal y={28}>
             <div className="section-overline">INITIATE COLLABORATION</div>
             <div className="contact-split-stage">
               <div className="contact-left-col">
@@ -702,96 +737,6 @@ export default function Portfolio() {
               </div>
             </div>
           </Reveal>
-        </section>
-
-        <section className="edition-faq-section" id="faq" aria-labelledby="faq-heading">
-          <div className="section-overline">ENTITY OVERVIEW &amp; FAQ</div>
-          <h2 id="faq-heading" className="section-heading">
-            About Rafi S.B.M. &amp; Core Focus
-          </h2>
-
-          <div className="faq-grid faq-grid-two">
-            <article className="faq-card">
-              <h3>Who is Shaik Balaji Mahammad Rafi (Rafi S.B.M.)?</h3>
-              <p>
-                <strong>Shaik Balaji Mahammad Rafi</strong> (also known as{' '}
-                <strong>Rafi S.B.M.</strong>, <strong>Rafi SBM</strong>, or{' '}
-                <strong>S.B.M. Rafi</strong>) is a Founding AI Engineer at{' '}
-                <strong>Jaithraya</strong> and a 2026 B.Tech CSE graduate from Vasireddy Venkatadri
-                International Technological University (VVIT, 8.97/10 CGPA). He previously worked as
-                an Agentic AI Intern at Kerala Ayurveda Ltd., Summer Intern at IIT Ropar - VLED Labs,
-                and was selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc
-                research project on Memory, Media, and Affect in AI.
-              </p>
-            </article>
-
-            <article className="faq-card">
-              <h3>What does Rafi S.B.M. build at Jaithraya and in his research?</h3>
-              <p>
-                At <strong>Jaithraya</strong>, he architects distributed PostgreSQL, Redis, and BullMQ
-                pipelines spanning 12 ATS platforms alongside concurrent LLM candidate matching and
-                resume generation systems (reducing processing time by 80%). In independent research,
-                he investigates{' '}
-                <em>Self-Healing, Reproducible Circuit Analysis for Versioned Connectomes</em> and
-                local-first personal memory preservation toward ethical digital continuity.
-              </p>
-            </article>
-
-            <article className="faq-card">
-              <h3>What are Rafi S.B.M.&apos;s notable projects and achievements?</h3>
-              <p>
-                Notable systems include <strong>PraKul</strong> (built end-to-end),{' '}
-                <strong>Project Chimera</strong> (NASA Space Apps LangGraph &amp; GraphRAG engine),{' '}
-                <strong>Know Your Parents</strong> (zero-cloud local-first family memory archive),{' '}
-                <strong>Yuki</strong> (LiveKit WebRTC &amp; Kokoro-82M voice AI),{' '}
-                <strong>Live Poll Automation Platform</strong> (IIT Ropar),{' '}
-                <strong>Project Phoenix</strong>, and <strong>Vaidyam</strong>. Honors include Google
-                Cloud Agentic AI Day 2025 Grand Finalist (57,000+ developers) and NPTEL Discipline Star.
-              </p>
-            </article>
-
-            <article className="faq-card">
-              <h3>How can I contact or verify Rafi S.B.M.&apos;s profiles?</h3>
-              <p>
-                Email{' '}
-                <a href="mailto:s.b.m.rafi01@gmail.com" className="inline-cyan-link">
-                  s.b.m.rafi01@gmail.com
-                </a>
-                , inspect official profiles on{' '}
-                <a
-                  href="https://www.linkedin.com/in/rafi-s-b-m/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-cyan-link"
-                >
-                  LinkedIn
-                </a>
-                ,{' '}
-                <a
-                  href="https://github.com/Rafi-SBM"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-cyan-link"
-                >
-                  GitHub
-                </a>
-                , and{' '}
-                <a
-                  href="https://www.youtube.com/@sbmtech2389"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-cyan-link"
-                >
-                  YouTube (@sbmtech2389)
-                </a>
-                , or send an inquiry via{' '}
-                <a href="#contact" className="inline-cyan-link">
-                  #contact
-                </a>
-                .
-              </p>
-            </article>
-          </div>
         </section>
 
         <AnimatePresence>

@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight,
   ExternalLink,
   Github,
   Search,
+  ChevronLeft,
   ChevronRight,
   Layers,
   Archive,
@@ -46,6 +47,30 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
   const [query, setQuery] = useState('');
   const [showArchiveInCompact, setShowArchiveInCompact] = useState(false);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+
+  const syncCarouselButtons = useCallback(() => {
+    const track = carouselRef.current;
+    if (!track) return;
+    setCanScrollPrev(track.scrollLeft > 12);
+    setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 12);
+  }, []);
+
+  useEffect(() => {
+    syncCarouselButtons();
+    window.addEventListener('resize', syncCarouselButtons);
+    return () => window.removeEventListener('resize', syncCarouselButtons);
+  }, [syncCarouselButtons]);
+
+  const scrollCarousel = (dir: -1 | 1) => {
+    const track = carouselRef.current;
+    if (!track) return;
+    sound.click();
+    const step = Math.max(300, Math.round(track.clientWidth * 0.72));
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -137,26 +162,53 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
               <span className="tier-overline">TIER 01 // FLAGSHIP CASE STUDIES</span>
               <h3 className="tier-heading">Deep Technical Systems &amp; Production Ownership</h3>
             </div>
-            {compact && (
-              <Link
-                href="/projects/"
-                className="tier-view-all-link"
-                onClick={() => sound.click()}
-              >
-                Open Full Directory <ArrowUpRight size={14} />
-              </Link>
-            )}
+            <div className="tier-header-actions">
+              <div className="flagship-carousel-nav" role="group" aria-label="Flagship carousel controls">
+                <button
+                  type="button"
+                  className="carousel-arrow-btn"
+                  aria-label="Scroll flagship case studies left"
+                  disabled={!canScrollPrev}
+                  onClick={() => scrollCarousel(-1)}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="carousel-arrow-btn"
+                  aria-label="Scroll flagship case studies right"
+                  disabled={!canScrollNext}
+                  onClick={() => scrollCarousel(1)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              {compact && (
+                <Link
+                  href="/projects/"
+                  className="tier-view-all-link"
+                  onClick={() => sound.click()}
+                >
+                  Open Full Directory <ArrowUpRight size={14} />
+                </Link>
+              )}
+            </div>
           </div>
 
           {filteredFlagships.length === 0 ? (
             <p className="directory-empty-note">No flagship projects match &ldquo;{query}&rdquo;.</p>
           ) : (
-            <div className="flagship-summary-grid">
+            <div
+              ref={carouselRef}
+              className="flagship-carousel-track"
+              onScroll={syncCarouselButtons}
+              aria-label="Flagship case studies carousel"
+            >
               {filteredFlagships.map((p) => {
                 const liveLink = p.links.find((l) => l.kind === 'live');
                 const ghLink = p.links.find((l) => l.kind === 'github');
                 return (
-                  <HolographicCard key={p.slug} className="tool-card flagship-card-accent">
+                  <HolographicCard key={p.slug} className="tool-card flagship-card-accent flagship-carousel-item">
                     <article className="tool-card-inner">
                       <div className="tool-top-row">
                         <span className="tool-highlight-badge">
