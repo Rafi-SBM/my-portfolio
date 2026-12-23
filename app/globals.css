@@ -393,11 +393,11 @@ button {
   position: absolute;
   top: calc(100% + 12px);
   left: 0;
-  min-width: 330px;
+  min-width: 270px;
   background: rgba(11, 14, 20, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  padding: 12px;
+  border-radius: 16px;
+  padding: 8px;
   box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.85),
               0 0 1px 1px rgba(255, 255, 255, 0.08),
               0 0 35px rgba(56, 189, 248, 0.06);
@@ -406,7 +406,7 @@ button {
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
   transform-origin: top left;
 }
 
@@ -499,12 +499,14 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-grow: 1;
 }
 
 .nav-item-title {
   font-size: 14px;
   font-weight: 600;
   color: #ffffff;
+  white-space: nowrap;
   transition: color 0.18s ease;
 }
 
@@ -2407,10 +2409,14 @@ button {
 .edition-contact-section {
   width: min(calc(100% - (var(--page-padding) * 2)), var(--page-width));
   margin: 0 auto;
-  padding: 160px 0 140px;
+  padding: 120px 0 110px;
   background: radial-gradient(circle at 80% 40%, rgba(196, 120, 219, 0.08), transparent 55%),
     var(--bg-black);
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.subpage-shell + .edition-contact-section {
+  padding: 96px 0;
 }
 
 .contact-split-stage {
@@ -4546,6 +4552,25 @@ button {
   overflow-y: auto;
 }
 
+.launch-playground-body .system-playground-card {
+  margin-bottom: 0;
+  padding: 20px;
+}
+
+.launch-playground-body .agent-graph-nodes {
+  gap: 8px;
+}
+
+.launch-playground-body .agent-node-card {
+  padding: 12px 8px;
+}
+
+.launch-playground-body .node-name {
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
 .launch-systems-scroll-hint {
   margin-top: 14px;
   z-index: 50;
@@ -4617,7 +4642,26 @@ button {
   height: auto !important;
 }
 
-.launch-systems-compact .launch-systems-scroll-hint {
+.launch-systems-compact .launch-playground-body .system-playground-card {
+  margin-bottom: 0;
+  padding: 20px;
+}
+
+.launch-playground-body .agent-graph-nodes {
+  gap: 8px;
+}
+
+.launch-playground-body .agent-node-card {
+  padding: 12px 8px;
+}
+
+.launch-playground-body .node-name {
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.launch-systems-scroll-hint {
   display: none;
 }
 
@@ -4741,7 +4785,26 @@ button {
     gap: 20px;
   }
 
-  .launch-systems-scroll-hint {
+  .launch-playground-body .system-playground-card {
+  margin-bottom: 0;
+  padding: 20px;
+}
+
+.launch-playground-body .agent-graph-nodes {
+  gap: 8px;
+}
+
+.launch-playground-body .agent-node-card {
+  padding: 12px 8px;
+}
+
+.launch-playground-body .node-name {
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.launch-systems-scroll-hint {
     display: none;
   }
 
@@ -7290,6 +7353,7 @@ html.light {
   --accent-purple: #6d28d9;
   --accent-emerald: #047857;
   --accent-amber: #b45309;
+  --holo-glare: rgba(3, 105, 161, 0.14);
 }
 
 html.light body {
@@ -7395,35 +7459,141 @@ html.light .hero-system-index a {
   border-bottom-color: rgba(15, 23, 42, 0.22);
 }
 
+html.light ::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-color: #f8fafc;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.light * {
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
 html.light .about-profile-card,
 html.light .mission-card,
 html.light .mission-quote-box,
 html.light .active-research-callout,
 html.light .launch-system-card,
 html.light .launch-details-card,
-html.light .tool-card-inner,
+html.light .tool-card,
 html.light .cert-card,
 html.light .capability-col,
 html.light .hackathon-spotlight-card,
 html.light .contact-form-card,
+html.light .edition-contact-form-wrapper,
 html.light .case-hero-panel,
 html.light .case-panel,
 html.light .article-body-block,
 html.light .journal-filter-toolbar,
 html.light .directory-controls-bar,
-html.light .nav-dropdown-panel,
-html.light .mobile-nav-drawer,
-html.light .cmd-k-modal,
-html.light .kal-human-dialog,
 html.light .archive-row-card,
 html.light .related-journal-card,
 html.light .case-page-link {
   background: #ffffff !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
-  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: none !important;
 }
 
-html.light .launch-playground-frame,
+html.light .tool-card-inner {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.light .tool-card:hover {
+  background: #ffffff !important;
+  border-color: rgba(3, 105, 161, 0.36) !important;
+  box-shadow: 0 12px 28px rgba(3, 105, 161, 0.08) !important;
+}
+
+html.light .hackathon-spotlight-card:hover,
+html.light .spotlight-google-agentic:hover {
+  box-shadow: none !important;
+}
+
+html.light .nav-dropdown-panel,
+html.light .nav-dropdown-menu,
+html.light .mobile-nav-drawer,
+html.light .cmd-k-modal,
+html.light .kal-human-dialog {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1) !important;
+}
+
+html.light .nav-dropdown-item:hover {
+  background: rgba(3, 105, 161, 0.06);
+  border-color: rgba(3, 105, 161, 0.16);
+}
+
+html.light .nav-item-icon-box {
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: none;
+}
+
+html.light .nav-dropdown-item:hover .nav-item-icon-box {
+  box-shadow: none;
+}
+
+html.light .nav-item-title,
+html.light .stat-num,
+html.light .hack-role-subtitle,
+html.light .hack-role-subtitle b,
+html.light .flagship-mini-stat b,
+html.light .archive-row-title-line h4,
+html.light .capability-items li,
+html.light .bar-left,
+html.light .log-text,
+html.light .phoenix-card h4 {
+  color: #0f172a !important;
+}
+
+html.light .phoenix-card p {
+  color: #334155 !important;
+}
+
+html.light .terminal-top {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html.light .hack-period-tag,
+html.light .cert-issuer,
+html.light .terminal-dots {
+  color: #475569 !important;
+}
+
+html.light .hack-stat-pill {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html.light .hack-top-bar {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html.light .nav-category-trigger:hover,
+html.light .nav-category-trigger.active {
+  color: #0369a1;
+  background: rgba(3, 105, 161, 0.08);
+}
+
+html.light .launch-playground-frame {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: none !important;
+}
+
+html.light .launch-playground-body {
+  background: #f8fafc !important;
+}
+
 html.light .demo-window,
 html.light .playground-viewport,
 html.light .track-card-box,
@@ -7431,6 +7601,29 @@ html.light .launch-lemonade-row,
 html.light .launch-workstream-box {
   background: #f1f5f9 !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: none !important;
+}
+
+html.light .edition-contact-section {
+  background: radial-gradient(circle at 80% 40%, rgba(109, 40, 217, 0.05), transparent 55%),
+    var(--bg-black);
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html.light .contact-email-link {
+  color: #0f172a !important;
+  border-bottom-color: rgba(15, 23, 42, 0.35);
+}
+
+html.light .contact-email-link:hover {
+  color: #0369a1 !important;
+  border-bottom-color: #0369a1;
+}
+
+html.light .social-pill:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
 }
 
 html.light .launch-systems-nav-pills,
@@ -7512,11 +7705,71 @@ html.light .back-to-top-floating {
   border-color: rgba(15, 23, 42, 0.2);
 }
 
+html.light .form-field label {
+  color: #334155 !important;
+}
+
+html.light .form-privacy-note,
+html.light .contact-resume-note,
+html.light .hero-resume-note {
+  color: #475569 !important;
+}
+
+html.light .form-input,
+html.light .form-textarea,
 html.light .form-field input,
 html.light .form-field textarea {
-  background: #f8fafc;
-  color: #0f172a;
-  border-color: rgba(15, 23, 42, 0.18);
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+html.light .form-input::placeholder,
+html.light .form-textarea::placeholder {
+  color: #64748b;
+}
+
+html.light .form-input:focus,
+html.light .form-textarea:focus {
+  background: #ffffff !important;
+  border-color: #0369a1 !important;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.14) !important;
+}
+
+html.light .form-submit-btn {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html.light .form-submit-btn:hover:not(:disabled) {
+  background: #0369a1;
+  box-shadow: none;
+}
+
+html.light .form-alert-banner.success {
+  color: #047857;
+  border-color: rgba(4, 120, 87, 0.35);
+}
+
+html.light .form-alert-banner.error {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+html.light .playground-action-btn,
+html.light .stream-toggle-btn,
+html.light .chaos-trigger-btn {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html.light .playground-action-btn:hover,
+html.light .stream-toggle-btn:hover,
+html.light .chaos-trigger-btn:hover {
+  background: #0369a1;
+  box-shadow: none;
 }
 
 html.light .text-highlight,
@@ -7593,10 +7846,13 @@ html.light .family-node-pill,
 html.light .family-citation-display,
 html.light .live-poll-card,
 html.light .poll-option-btn,
-html.light .phoenix-stage-card {
+html.light .phoenix-card,
+html.light .phoenix-stage-card,
+html.light .audio-wave-wrap {
   background: #ffffff !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
   color: #0f172a !important;
+  box-shadow: none !important;
 }
 
 html.light .agent-node-card.active,

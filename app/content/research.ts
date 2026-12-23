@@ -83,7 +83,7 @@ export const activeResearchProgram = {
       id: 'RO-04',
       title: 'Connection to Lifelong Digital Immortality & Personal Archives',
       description:
-        'Contrast biological structural connectomics with personal semantic memory graphs (explored in Know Your Parents): establishing formal boundaries between high-integrity memory substrates, reproducible cognitive abstractions, and subjective consciousness.',
+        'Contrast biological structural connectomics with personal semantic archives (Know Your Parents) and reconstructive critique-gated agent memory (ContextForge): establishing formal boundaries between high-integrity memory substrates, reproducible cognitive abstractions, and subjective consciousness.',
       status: 'EXPLORATORY'
     }
   ] as ResearchObjective[],
@@ -216,6 +216,17 @@ export const activeResearchProgram = {
   ] as ResearchReference[],
   experimentLogs: [
     {
+      id: 'EXP-004',
+      date: '2026-12-20',
+      title: 'ContextForge Reconstructive Memory Smoke Benchmark (Seed 7)',
+      hypothesis:
+        'Replacing naive raw trajectory replay with utility-scored hybrid retrieval, accept/adapt/reject critique, and CoT-free redacted write-back prevents stale negative transfer after context shifts.',
+      status: 'EXPLORATORY',
+      observation:
+        'In a deterministic seed-7 smoke harness across 34 pytest checks, raw_replay dropped to 50% completion with 2 negative transfers while reconstructive_memory preserved 100% completion with 0 negative transfers (scoped as an engineering smoke test, not brain-scale validation).',
+      relatedJournalSlug: 'graphrag-citation-guardrails-personal-memory-archives'
+    },
+    {
       id: 'EXP-003',
       date: '2026-12-18',
       title: 'Taxonomy of Analysis Breakages Across Connectome Materialization Deltas',
@@ -229,12 +240,12 @@ export const activeResearchProgram = {
     {
       id: 'EXP-002',
       date: '2026-11-24',
-      title: 'Bounded AST Remediation Safety Envelope (Carry-over from Project Phoenix)',
+      title: 'Bounded Remediation Safety Envelope (Carry-over from Project Phoenix)',
       hypothesis:
-        'Unconstrained LLM hot-patching introduces regressions unless gated by deterministic property invariants and isolated rollback.',
+        'Unconstrained self-healing actions risk cascading state regressions unless gated by consistency constraints, rollback mechanisms, and isolated verification.',
       status: 'EXPLORATORY',
       observation:
-        'Evaluated AST repair failure modes in prototype software harnesses; confirmed patch localization + pre-post assertion gates are mandatory before applying self-healing to scientific pipelines.',
+        'Evaluated bounded remediation and rollback strategies in Python simulation harnesses (Project Phoenix); confirmed explicit invariant checks and rollback safety are mandatory before adapting self-healing to scientific pipelines.',
       relatedJournalSlug: 'postmortem-why-self-healing-ast-needs-sandbox-gates'
     },
     {
@@ -306,7 +317,7 @@ export const journalEntries: JournalEntry[] = [
       'Memory Systems',
       'Ethics'
     ],
-    relatedProjectSlugs: ['know-your-parents', 'project-chimera', 'project-phoenix'],
+    relatedProjectSlugs: ['know-your-parents', 'contextforge', 'project-chimera', 'project-phoenix'],
     takeaways: [
       'A convincing AI replica is not proof of a preserved mind: Level 1 legacy is achievable today, whereas whole-brain emulation (Level 4) and continuous digital consciousness (Level 5) remain unproven.',
       '2024-2026 breakthroughs (FlyWire 139,255 neurons, Harvard-Google 1.4 PB cortex fragment, MICrONS 200k+ cells, IIT vs GNWT comparison, Eon embodied fly, Nature Medicine BCI) expand connectomics without proving consciousness transfer.',
@@ -550,7 +561,7 @@ export const journalEntries: JournalEntry[] = [
     summary:
       'Large EM connectomes change across proofreading releases. Without content-addressed lineage diffs and contract invariants, downstream circuit analyses fail silently.',
     tags: ['Connectomics', 'Reproducibility', 'Self-Healing Systems', 'Graph Versioning'],
-    relatedProjectSlugs: ['project-phoenix', 'project-chimera', 'know-your-parents'],
+    relatedProjectSlugs: ['project-phoenix', 'project-aether', 'project-chimera', 'contextforge', 'know-your-parents'],
     takeaways: [
       'A connectome release is a mutable evolutionary snapshot - splits, merges, and synapse updates rewrite root IDs continuously.',
       'Silent scientific drift (stale IDs dropping quietly in joins) is more dangerous than an explicit runtime exception.',
@@ -574,7 +585,7 @@ export const journalEntries: JournalEntry[] = [
       {
         heading: '3. Bringing Self-Healing Verification Into Scientific DAGs',
         paragraphs: [
-          'In earlier prototype work on Project Phoenix, we saw that unbounded AI patching is unsafe - yet localized AST adaptation gated by strict test invariants works well when schema assumptions shift. Applying that principle carefully to versioned connectome workflows offers a pragmatic path: localize breakage to affected subgraphs, resolve lineage IDs transparently, and refuse promotion unless scientific assertions pass.'
+          'In earlier prototype work on Project Phoenix, we saw that unbounded self-healing is unsafe - rule, ML, and AST/code-modification candidates require explicit rollback mechanisms and strict verification invariants before mutating live state. Applying that principle carefully to versioned connectome workflows offers a pragmatic path: localize breakage to affected subgraphs, resolve lineage IDs transparently, and refuse promotion unless scientific assertions pass.'
         ]
       }
     ]
@@ -588,7 +599,7 @@ export const journalEntries: JournalEntry[] = [
     summary:
       'Architectural lessons from running high-volume asynchronous ingestion, deterministic eligibility screening, and structured document synthesis on PostgreSQL, Redis, and BullMQ.',
     tags: ['Distributed Systems', 'BullMQ', 'PostgreSQL', 'Redis', 'LLM Engineering'],
-    relatedProjectSlugs: ['jaithraya'],
+    relatedProjectSlugs: ['jaithraya', 'loadforge-ai'],
     takeaways: [
       'Filter noisily and deterministically before paying for a single LLM token.',
       'Canonical deduplication keys in PostgreSQL + Redis prevent duplicate worker storms across overlapping scrape runs.',
@@ -620,7 +631,7 @@ export const journalEntries: JournalEntry[] = [
     summary:
       'Lessons from Know Your Parents: why personal memory systems require immutable source provenance, relational graph distance, and explicit refusal boundaries instead of persona roleplay.',
     tags: ['GraphRAG', 'Memory Systems', 'Digital Immortality', 'Privacy'],
-    relatedProjectSlugs: ['know-your-parents'],
+    relatedProjectSlugs: ['know-your-parents', 'contextforge'],
     takeaways: [
       'Fine-tuning biographical facts directly into LLM weights destroys consent revocability and encourages hallucinated memories.',
       'Combining NetworkX relational hops with timestamped oral-recording hashes keeps answers verifiable.',
@@ -651,7 +662,7 @@ export const journalEntries: JournalEntry[] = [
     summary:
       'Engineering postmortem from Project Phoenix on why syntactic patch plausibility is a trap - and how isolated Docker sandboxes and rollback invariants became mandatory.',
     tags: ['Self-Healing', 'AST', 'Failure Postmortem', 'Verification'],
-    relatedProjectSlugs: ['project-phoenix'],
+    relatedProjectSlugs: ['project-phoenix', 'project-aether'],
     takeaways: [
       'LLMs frequently patch a stack trace by swallowing or altering surrounding invariants unless constrained.',
       'Static syntax checks pass many subtle semantic regressions.',
@@ -661,14 +672,14 @@ export const journalEntries: JournalEntry[] = [
       {
         heading: '1. What Went Wrong in Early Repair Prototypes',
         paragraphs: [
-          'Early iterations of Project Phoenix attempted to repair uncaught runtime exceptions directly from stack traces and source context. While small syntax and null-guard errors patched cleanly, broader refactors occasionally bypassed business checks simply to stop the immediate crash.',
+          'Earlier experiments built toward Project Phoenix examined automated fault remediation directly from error traces and source analysis. While simple null-guard or restart recovery paths succeeded in isolated harnesses, broader automated code rewrites risked bypassing surrounding business invariants just to silence the immediate error.',
           'In an unattended runtime, silencing an assertion is far worse than failing loudly.'
         ]
       },
       {
         heading: '2. The Architectural Fix: Narrow Blast Radius + Mandatory Rollback',
         paragraphs: [
-          'Introducing deterministic sandbox verification before any hot-swap, alongside explicit diff size caps and audit logging, reframed self-healing as bounded remediation - a lesson I am now extending carefully to scientific data pipelines in versioned connectomics.'
+          'Combining bounded remediation strategies, isolated verification harnesses, explicit rollback mechanisms, and structured audit logging reframed self-healing around verifiable safety guarantees - a lesson now extending into scientific DAG validation for versioned connectomes.'
         ]
       }
     ]
@@ -680,20 +691,20 @@ export const journalEntries: JournalEntry[] = [
     publishedAt: '2026-06-19',
     readingTime: '5 min read',
     summary:
-      'Comparing lessons across Project Chimera (space biology) and Kerala Ayurveda RAG (classical treatises): why exact nomenclature breaks pure vector embeddings.',
+      'Architectural lessons comparing graph-guided scientific search in Project Chimera and hybrid dense + BM25 RRF retrieval across classical Ayurvedic treatises.',
     tags: ['Information Retrieval', 'BM25', 'Reciprocal Rank Fusion', 'RAG'],
     relatedProjectSlugs: ['project-chimera', 'ayurveda-rag-api'],
     takeaways: [
-      'Exact gene names (`SOD2`), Sanskrit herb compounds, and classical chapter markers defeat pure dense embedding retrieval.',
-      'Reciprocal Rank Fusion merges sparse BM25 precision with semantic recall reliably with zero extra tuning fragility.',
-      'Pre-synthesis cleanup of OCR artifacts improves downstream citation accuracy substantially.'
+      'Exact gene markers, Sanskrit herb formulations, and classical chapter names expose weaknesses in dense-only vector similarity search.',
+      'Reciprocal Rank Fusion merges sparse BM25 precision with semantic vector recall cleanly in Ayurvedic clinical retrieval.',
+      'Pre-synthesis cleanup of OCR artifacts improves downstream citation clarity substantially.'
     ],
     sections: [
       {
         heading: '1. Where Pure Dense Vector Search Breaks Down',
         paragraphs: [
-          'Across both NASA OSDR space-biology literature (Project Chimera) and 35+ classical Ayurvedic treatises (Kerala Ayurveda RAG), rare domain tokens carry decisive meaning. Semantic embeddings flatten subtle spelling distinctions between related formulations or gene isoforms.',
-          'Pairing sparse BM25 lexical scoring with dense vectors via Reciprocal Rank Fusion consistently surfaced exact technical passages without sacrificing natural-language query flexibility.'
+          'Across biomedical literature workflows (such as our 607-publication NASA space-biology corpus in Project Chimera) and 35+ classical Ayurvedic treatises (Kerala Ayurveda RAG), rare domain tokens carry decisive meaning. Pure semantic embeddings flatten subtle distinctions between related compounds or study endpoints.',
+          'While Project Chimera paired multi-agent role routing with a Neo4j knowledge graph, Kerala Ayurveda RAG solved exact-term recall by merging sparse BM25 lexical scoring with Upstash dense vectors via Reciprocal Rank Fusion.'
         ]
       },
       {

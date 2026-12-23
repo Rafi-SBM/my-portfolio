@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="Project Raseed Flutter Firebase Gemini Architecture">
+  <defs>
+    <linearGradient id="rsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#111520"/>
+    </linearGradient>
+    <style>
+      .kicker { font: 700 11px monospace; fill: #38bdf8; letter-spacing: 2px; }
+      .title { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .boxTitle { font: 700 14px system-ui, sans-serif; fill: #f8fafc; }
+      .boxText { font: 400 11.5px monospace; fill: #cbd5e1; }
+      .amber { font: 700 10.5px monospace; fill: #fbbf24; }
+    </style>
+  </defs>
+  <rect width="1120" height="470" rx="20" fill="url(#rsBg)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="44" class="kicker">PROJECT RASEED // TEAM MUGIWARA NO ICHIMI (GOOGLE AGENTIC AI DAY 2025)</text>
+  <text x="40" y="74" class="title">Cross-Platform Flutter Receipt Wallet, Firebase Sync &amp; AI Assistant</text>
+
+  <rect x="40" y="114" width="330" height="210" rx="14" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="58" y="142" class="kicker">FLUTTER MULTI-PLATFORM CLIENT</text>
+  <text x="58" y="168" class="boxTitle">receipt_manager App</text>
+  <text x="58" y="194" class="boxText">- Google Sign-In + Firebase Auth</text>
+  <text x="58" y="216" class="boxText">- Camera / Gallery receipt picker</text>
+  <text x="58" y="238" class="boxText">- Interactive swipe WalletScreen</text>
+  <text x="58" y="260" class="boxText">- Chatbot, Smart Actions &amp; QR view</text>
+  <text x="58" y="282" class="boxText">- Google Wallet pass prototype</text>
+
+  <line x1="370" y1="180" x2="420" y2="180" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="370" y1="265" x2="420" y2="265" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <rect x="420" y="114" width="310" height="98" rx="12" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="438" y="142" class="boxTitle">Firebase Services</text>
+  <text x="438" y="164" class="boxText">Firestore `wallet_passes` sync</text>
+  <text x="438" y="186" class="boxText">Firebase Storage receipt uploads</text>
+
+  <rect x="420" y="226" width="310" height="98" rx="12" fill="#161410" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="438" y="254" class="amber">FASTAPI + GEMINI SERVICE HOOKS</text>
+  <text x="438" y="276" class="boxText">Receipt extraction, `/smart-actions`</text>
+  <text x="438" y="298" class="boxText">&amp; chatbot query endpoints (local)</text>
+
+  <rect x="760" y="114" width="320" height="210" rx="14" fill="#0f141c" stroke="rgba(255,255,255,0.16)"/>
+  <text x="778" y="142" class="kicker">TEAM &amp; PROTOTYPE HONESTY</text>
+  <text x="778" y="168" class="boxTitle">Collaborative Hackathon Build</text>
+  <text x="778" y="194" class="boxText">Team: Mugiwara no Ichimi</text>
+  <text x="778" y="216" class="boxText">Members: Rafi S.B.M., itzz-keerthi,</text>
+  <text x="778" y="236" class="boxText">githubjerin, SreejithMVarma</text>
+  <text x="778" y="264" class="boxText">Status: Flutter client implemented;</text>
+  <text x="778" y="284" class="boxText">Wallet pass &amp; Python server are</text>
+  <text x="778" y="304" class="boxText">hackathon prototypes/separate svc.</text>
+
+  <rect x="40" y="352" width="1040" height="80" rx="14" fill="#0c1018" stroke="rgba(255,255,255,0.14)"/>
+  <text x="62" y="382" class="kicker">EVENT CONTEXT</text>
+  <text x="62" y="406" class="boxText">Built for Google Cloud Agentic AI Day Hackathon (July 2025, Hack2skill / Fi Money track) targeting cross-platform receipt intelligence.</text>
+</svg>

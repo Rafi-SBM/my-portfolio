@@ -8,9 +8,6 @@ import {
   ArrowUpRight,
   ArrowUp,
   Download,
-  Github,
-  Linkedin,
-  Youtube,
   Award,
   Cpu,
   Trophy,
@@ -30,7 +27,6 @@ const ResearchJournalList = dynamic(() => import('./components/ResearchJournalLi
 const HackathonGallery = dynamic(() => import('./components/HackathonGallery'));
 import HolographicCard from './components/HolographicCard';
 const CustomCursor = dynamic(() => import('./components/CustomCursor'), { ssr: false });
-const ContactForm = dynamic(() => import('./components/ContactForm'));
 const FaqSection = dynamic(() => import('./components/FaqSection'));
 import { sound } from './components/AudioEngine';
 import { navigateToSection } from './lib/navigation';
@@ -337,14 +333,13 @@ export default function Portfolio() {
                 </p>
                 <p>
                   At <strong className="text-highlight">Jaithraya</strong>, I lead distributed job
-                  discovery spanning 12 ATS platforms, deterministic eligibility filtering, and concurrent
-                  LLM resume pipelines cutting end-to-end processing time by 80% on PostgreSQL, Redis,
-                  and BullMQ. Previously, I delivered redesigned production Shopify PDPs (52% QoQ growth
-                  in PDP-attributed revenue Q2 vs Q1 2026), built the zero-to-launch{' '}
+                  discovery across ATS feeds, deterministic eligibility filtering, and concurrent
+                  LLM résumé pipelines engineered on PostgreSQL, Redis, and BullMQ to reduce end-to-end
+                  turnaround without inflating model costs. Previously, I delivered redesigned production
+                  Shopify PDPs supporting QoQ revenue growth at Kerala Ayurveda Ltd., built the zero-to-launch{' '}
                   <strong className="text-highlight">Vaidyam</strong> storefront, and engineered a
-                  242-asana deterministic yoga platform &amp; Ayurvedic Agentic RAG (DeepEval/Ragas) at{' '}
-                  <strong className="text-highlight">Kerala Ayurveda Ltd.</strong>, plus a real-time
-                  speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>.
+                  242-asana deterministic yoga platform &amp; Ayurvedic Agentic RAG (DeepEval/Ragas) alongside
+                  a real-time speech-to-poll platform at <strong className="text-highlight">IIT Ropar</strong>.
                 </p>
                 <p>
                   Guided by <em>Kaizen</em> (continuous incremental improvement), I study Japanese alongside
@@ -428,7 +423,15 @@ export default function Portfolio() {
                   </p>
                   <div className="mission-card-meta">
                     <span className="meta-tag">GROUNDED IN</span>
-                    <span className="meta-val">Know Your Parents Prototype</span>
+                    <span className="meta-val">
+                      <Link href="/projects/know-your-parents/" className="inline-cyan-link">
+                        Know Your Parents
+                      </Link>
+                      {' + '}
+                      <Link href="/projects/contextforge/" className="inline-cyan-link">
+                        ContextForge
+                      </Link>
+                    </span>
                   </div>
                 </div>
               </Reveal>
@@ -446,7 +449,7 @@ export default function Portfolio() {
                   </p>
                   <div className="mission-card-meta">
                     <span className="meta-tag">GROUNDED IN</span>
-                    <span className="meta-val">Connectomes Lab &amp; Chimera</span>
+                    <span className="meta-val">Connectomes Lab, Chimera &amp; ContextForge</span>
                   </div>
                 </div>
               </Reveal>
@@ -675,69 +678,6 @@ export default function Portfolio() {
         </section>
 
         <FaqSection />
-
-        <section className="edition-contact-section" id="contact">
-          <Reveal y={28}>
-            <div className="section-overline">INITIATE COLLABORATION</div>
-            <div className="contact-split-stage">
-              <div className="contact-left-col">
-                <p className="contact-subhead">Ready to engineer high-impact intelligence?</p>
-                <h2 className="contact-main-heading">
-                  Let’s build
-                  <br />
-                  together.
-                </h2>
-
-                <a
-                  className="contact-email-link"
-                  href="mailto:s.b.m.rafi01@gmail.com"
-                  onClick={() => sound.click()}
-                  onMouseEnter={() => sound.hover()}
-                >
-                  <span>s.b.m.rafi01@gmail.com</span>
-                  <ArrowUpRight className="contact-arrow" />
-                </a>
-
-                <div className="contact-links-row">
-                  <a
-                    href="https://www.linkedin.com/in/rafi-s-b-m/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-pill"
-                    onClick={() => sound.click()}
-                    onMouseEnter={() => sound.hover()}
-                  >
-                    <Linkedin size={15} /> LinkedIn
-                  </a>
-                  <a
-                    href="https://github.com/Rafi-SBM"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-pill"
-                    onClick={() => sound.click()}
-                    onMouseEnter={() => sound.hover()}
-                  >
-                    <Github size={15} /> GitHub
-                  </a>
-                  <a
-                    href="https://www.youtube.com/@sbmtech2389"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-pill"
-                    onClick={() => sound.click()}
-                    onMouseEnter={() => sound.hover()}
-                  >
-                    <Youtube size={15} /> YouTube
-                  </a>
-                </div>
-              </div>
-
-              <div className="contact-right-col">
-                <ContactForm />
-              </div>
-            </div>
-          </Reveal>
-        </section>
 
         <AnimatePresence>
           {showBackToTop && (

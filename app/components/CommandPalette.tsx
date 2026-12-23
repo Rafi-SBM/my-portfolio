@@ -81,8 +81,8 @@ export default function CommandPalette() {
     {
       id: 'jaithraya',
       category: 'Case Studies',
-      title: 'Jaithraya - Founding AI Engineer Case Study',
-      subtitle: 'Distributed PostgreSQL, Redis, BullMQ & Discovery Pipelines · Oct 2026 – Present',
+      title: 'Jaithraya - Proprietary Production System',
+      subtitle: 'Founding AI Engineer · PostgreSQL, Redis & BullMQ Workflows · Oct 2026 - Present',
       action: () => closeAndRoute('/projects/jaithraya/'),
       icon: <Briefcase size={16} />
     },
@@ -93,6 +93,70 @@ export default function CommandPalette() {
       subtitle: 'Sole Engineer · Next.js 16 Turborepo, Prisma & 3D Labs · prakul.co.in',
       action: () => closeAndRoute('/projects/prakul/'),
       icon: <ExternalLink size={16} />
+    },
+    {
+      id: 'contextforge',
+      category: 'Case Studies',
+      title: 'ContextForge - Reconstructive Agent Memory Runtime',
+      subtitle: '8-stage critique-gated memory · pgvector / Milvus / Redis · CoT-free write-back',
+      action: () => closeAndRoute('/projects/contextforge/'),
+      icon: <Layers size={16} />
+    },
+    {
+      id: 'project-aether',
+      category: 'Case Studies',
+      title: 'Project Aether - Rust Transactional Runtime',
+      subtitle: 'Policy engine, tar quarantine undo/redo, SHA-256 SQLite WAL & stdio worker',
+      action: () => closeAndRoute('/projects/project-aether/'),
+      icon: <Terminal size={16} />
+    },
+    {
+      id: 'loadforge-ai',
+      category: 'Case Studies',
+      title: 'LoadForge AI - Fault Injection & k6 Reliability Lab',
+      subtitle: 'Cloudflare Workers + D1 control plane, allowlisted k6 & Toxiproxy scenarios',
+      action: () => closeAndRoute('/projects/loadforge-ai/'),
+      icon: <Cpu size={16} />
+    },
+    {
+      id: 'universal-browser-search-api',
+      category: 'Case Studies',
+      title: 'Universal Web Search & Browser API',
+      subtitle: '9 FastAPI routers, MCP JSON-RPC 2024-11-05, SSRF guards & Next.js playground',
+      action: () => closeAndRoute('/projects/universal-browser-search-api/'),
+      icon: <Search size={16} />
+    },
+    {
+      id: 'four-in-a-row',
+      category: 'Case Studies',
+      title: '4-in-a-Row - Go WebSocket & Kafka Multiplayer',
+      subtitle: 'Gorilla WebSockets, 10s tactical bot fallback, 30s reconnect & Kafka analytics',
+      action: () => closeAndRoute('/projects/four-in-a-row/'),
+      icon: <Cpu size={16} />
+    },
+    {
+      id: 'aurascribe',
+      category: 'Case Studies',
+      title: 'AuraScribe - Local-First Speech Transcription Studio',
+      subtitle: '16 kHz PCM WAV in IndexedDB, TXT/JSON/SRT/VTT exports & faster-whisper sidecar',
+      action: () => closeAndRoute('/projects/aurascribe/'),
+      icon: <Volume2 size={16} />
+    },
+    {
+      id: 'project-raseed',
+      category: 'Case Studies',
+      title: 'Project Raseed - Google Agentic AI Day Receipt Manager',
+      subtitle: 'Team Mugiwara no Ichimi · Flutter + Firebase client & multimodal parsing flows',
+      action: () => closeAndRoute('/projects/project-raseed/'),
+      icon: <Award size={16} />
+    },
+    {
+      id: 'dilsedaan',
+      category: 'Case Studies',
+      title: 'DilSeDaan - Blockchain Donation Accountability Prototype',
+      subtitle: '4 Solidity OpenZeppelin contracts, Express/MongoDB API & Ethers v6 client',
+      action: () => closeAndRoute('/projects/dilsedaan/'),
+      icon: <Layers size={16} />
     },
     {
       id: 'research-lab',
@@ -153,8 +217,8 @@ export default function CommandPalette() {
     {
       id: 'family',
       category: 'Case Studies',
-      title: 'Know Your Parents - Case Study & GraphRAG Demo',
-      subtitle: 'Local-First Multimodal GraphRAG Memory Archive Prototype',
+      title: 'Know Your Parents - Case Study & Memory Demo',
+      subtitle: 'Browser-First React 19 + Dexie/IndexedDB + Earlier GraphRAG Prototype',
       action: () => closeAndRoute('/projects/know-your-parents/'),
       icon: <Layers size={16} />
     },
@@ -170,7 +234,7 @@ export default function CommandPalette() {
       id: 'phoenix',
       category: 'Case Studies',
       title: 'Project Phoenix - Autonomous Recovery Spec',
-      subtitle: 'Experimental AST Fault Recovery & Sandboxed Rollback Gates',
+      subtitle: 'Python 7-Module Self-Correction, Meta-Learning RL & Rollback Controls',
       action: () => closeAndRoute('/projects/project-phoenix/'),
       icon: <Cpu size={16} />
     },

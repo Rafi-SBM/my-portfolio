@@ -49,10 +49,6 @@ export default function ProjectsDirectoryPage() {
             <h1 className="subpage-main-heading">
               Flagship Systems, Engineering Builds &amp; Archive
             </h1>
-            <p className="subpage-lead">
-              Organized by depth and maturity rather than raw repository volume - separating production
-              systems and flagship research architectures from applied developer tools and early prototypes.
-            </p>
           </header>
 
           <ProjectDirectory />

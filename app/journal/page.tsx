@@ -47,10 +47,6 @@ export default function JournalIndexPage() {
           <header className="directory-hero-block">
             <span className="section-overline">TECHNICAL WRITING &amp; EXPERIMENT NOTES</span>
             <h1 className="subpage-main-heading">Research Journal</h1>
-            <p className="subpage-lead">
-              Architectural notes, distributed systems lessons, failure postmortems, and scientific
-              notes bridging production software and computational connectomics.
-            </p>
           </header>
 
           <ResearchJournalList />

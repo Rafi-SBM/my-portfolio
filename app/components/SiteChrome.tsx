@@ -27,7 +27,7 @@ import {
   FolderGit2
 } from 'lucide-react';
 import CommandPalette from './CommandPalette';
-import UniqueFooter from './UniqueFooter';
+import CollaborationSection from './CollaborationSection';
 import { sound } from './AudioEngine';
 import { navigateToSection } from '../lib/navigation';
 import { applyTheme, getStoredTheme, toggleTheme, type ThemeMode } from '../lib/theme';
@@ -223,6 +223,14 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
           iconColor: '#fbbf24'
         },
         {
+          label: 'ContextForge & Aether',
+          href: '/projects/contextforge/',
+          desc: 'Reconstructive agent memory & Rust transactional orchestration runtime',
+          icon: <Cpu size={17} />,
+          gradient: 'linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.15))',
+          iconColor: '#a855f7'
+        },
+        {
           label: 'Interactive System Decks',
           href: '/#systems',
           desc: 'Live runnable simulations for Chimera, GraphRAG, Poll & Phoenix',
@@ -320,11 +328,6 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
                     exit={{ opacity: 0, y: 8, scale: 0.97 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <div className="nav-dropdown-header">
-                      <span className="nav-dropdown-tagline">{cat.tagline}</span>
-                      <span className="nav-dropdown-dot" />
-                    </div>
-
                     <div className="nav-dropdown-items-stack">
                       {cat.items.map((item) => (
                         <Link
@@ -342,15 +345,9 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
                           >
                             {item.icon}
                           </div>
-                          <div className="nav-item-text">
-                            <div className="nav-item-title-row">
-                              <span className="nav-item-title">{item.label}</span>
-                              {item.badge && (
-                                <span className="nav-item-badge">{item.badge}</span>
-                              )}
-                              <ArrowUpRight size={13} className="nav-item-arrow" />
-                            </div>
-                            <span className="nav-item-desc">{item.desc}</span>
+                          <div className="nav-item-title-row">
+                            <span className="nav-item-title">{item.label}</span>
+                            <ArrowUpRight size={13} className="nav-item-arrow" />
                           </div>
                         </Link>
                       ))}
@@ -527,5 +524,5 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
 }
 
 export function SiteFooter() {
-  return <UniqueFooter />;
+  return <CollaborationSection />;
 }

@@ -81,6 +81,7 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
         p.title,
         p.shortTitle,
         p.tagline,
+        p.classification,
         p.category,
         p.role,
         ...p.tech,
@@ -422,6 +423,11 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
                       ))}
                     </div>
                     <div className="archive-links-row">
+                      {item.architectureModules.length > 0 && (
+                        <Link href={`/projects/${item.slug}/`} onClick={() => sound.click()}>
+                          Case Study <ArrowUpRight size={12} />
+                        </Link>
+                      )}
                       {item.links.map((l) => (
                         <a
                           key={l.url}

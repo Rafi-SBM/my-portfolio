@@ -728,4 +728,174 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     expect(errors).toEqual([]);
     expect(failedLocalRequests).toEqual([]);
   });
+
+  test('validates all 8 new curated projects, tiers, cross-links, images, and responsive layout', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const { errors, failedLocalRequests } = attachRuntimeMonitors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    await page.goto('projects/', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('tab', { name: /All \(29\)/i })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Flagship Case Studies \(8\)/i })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Engineering Gallery \(15\)/i })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Archive \(6\)/i })).toBeVisible();
+
+    const pageHtml = await page.content();
+    expect(pageHtml).not.toContain('REpo-01');
+    expect(pageHtml).not.toContain('REpo-02');
+    expect(pageHtml).not.toContain('192.168.32.150');
+
+    const newRoutes = [
+      { slug: 'contextforge', heading: 'ContextForge', snippet: 'Private Research Project' },
+      { slug: 'project-aether', heading: 'Project Aether', snippet: '73 #[test]' },
+      { slug: 'loadforge-ai', heading: 'LoadForge AI', snippet: '45 pytest' },
+      { slug: 'universal-browser-search-api', heading: 'Universal Search & Browser API', snippet: '47.94 RPS' },
+      { slug: 'four-in-a-row', heading: '4-in-a-Row', snippet: 'Gorilla WebSocket' },
+      { slug: 'aurascribe', heading: 'AuraScribe', snippet: 'Semaphore(2)' },
+      { slug: 'project-raseed', heading: 'Project Raseed', snippet: 'Team Mugiwara no Ichimi' },
+      { slug: 'dilsedaan', heading: 'DilSeDaan', snippet: 'chainId: 1337' },
+    ];
+
+    for (const item of newRoutes) {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(`projects/${item.slug}/`, { waitUntil: 'networkidle' });
+      await expect(page.locator('h1')).toContainText(item.heading);
+      await expect(page.locator('body')).toContainText(item.snippet);
+
+      const imgs = page.locator('.case-image-shell img');
+      const count = await imgs.count();
+      expect(count).toBeGreaterThan(0);
+      for (let i = 0; i < count; i += 1) {
+        const img = imgs.nth(i);
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toBeVisible();
+        await expect
+          .poll(async () =>
+            img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)
+          )
+          .toBe(true);
+      }
+
+      if (item.slug === 'contextforge') {
+        await expect(
+          page.locator('main a.related-journal-card[href*="/projects/know-your-parents"]')
+        ).toBeVisible();
+        await expect(
+          page.locator('main a.related-journal-card[href*="/research"]').first()
+        ).toBeVisible();
+        await expect(
+          page.locator('main a.related-journal-card[href*="/#mission"]')
+        ).toBeVisible();
+      }
+
+      for (const vp of [
+        { width: 390, height: 844 },
+        { width: 768, height: 1024 },
+      ]) {
+        await page.setViewportSize(vp);
+        await page.waitForTimeout(60);
+        const overflow = await page.evaluate(() => ({
+          vw: window.innerWidth,
+          sw: document.documentElement.scrollWidth,
+        }));
+        expect(overflow.sw, `${item.slug} overflow at ${vp.width}px`).toBeLessThanOrEqual(overflow.vw);
+      }
+    }
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('projects/contextforge/', { waitUntil: 'networkidle' });
+    const cfAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(cfAxe.violations, JSON.stringify(cfAxe.violations, null, 2)).toEqual([]);
+
+    expect(errors).toEqual([]);
+    expect(failedLocalRequests).toEqual([]);
+  });
+
+  test('enforces Jaithraya confidentiality, accurate project claims, and private classifications', async ({
+    page,
+  }) => {
+    const forbiddenJaithraya = [
+      'RawJobCapture',
+      'JobOccurrence',
+      'JobDedupeGroup',
+      'FreshJobPoolCurrent',
+      'cq.jd-analysis',
+      'cq.tailoring',
+      'cq.quality-gate',
+      'cq.render',
+      'cq.submission',
+      'Fact-Bank',
+      'PROCESS_ROLE',
+      'express-async-errors',
+      'apps/user-ui',
+      'apps/operator-ui',
+      'cost-dashboard',
+      'jobs-explorer',
+      'packages/resume-renderer',
+      'ADR-000',
+      'Plane 1',
+      'Plane 2',
+      '12 ATS platforms',
+      '80% faster',
+      '52% QoQ',
+    ];
+    const forbiddenInaccurate = [
+      'Socratic Critic',
+      'Socratic verification loops',
+      '5-agent LangGraph',
+      '24,800-node',
+      'Node.js AST',
+      'Babel Parser',
+      'multi-crate',
+      'fileships',
+    ];
+
+    for (const route of [
+      '',
+      'projects/',
+      'projects/jaithraya/',
+      'projects/project-chimera/',
+      'projects/project-phoenix/',
+      'projects/project-aether/',
+      'projects/know-your-parents/',
+      'projects/aurascribe/',
+    ]) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      const html = await page.content();
+      for (const term of [...forbiddenJaithraya, ...forbiddenInaccurate]) {
+        expect(html, `Forbidden term "${term}" leaked in ${route}`).not.toContain(term);
+      }
+    }
+
+    await page.goto('projects/jaithraya/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.private-repo-pill')).toContainText(
+      'Proprietary Production System - Founding AI Engineer'
+    );
+    await expect(page.locator('a[href="https://www.jaithraya.com/"]').first()).toBeVisible();
+
+    await page.goto('projects/contextforge/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#contact')).toContainText('INITIATE COLLABORATION');
+    await expect(page.locator('body')).not.toContainText('RETURN TO ORIGIN');
+
+    await page.goto('projects/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#contact')).toContainText('INITIATE COLLABORATION');
+    await expect(page.locator('body')).not.toContainText('Organized by depth and maturity rather than raw repository volume');
+    await expect(page.locator('body')).not.toContainText('RETURN TO ORIGIN');
+
+    await page.goto('research/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#contact')).toContainText('INITIATE COLLABORATION');
+    await expect(page.locator('body')).not.toContainText('RETURN TO ORIGIN');
+
+    await page.goto('journal/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#contact')).toContainText('INITIATE COLLABORATION');
+    await expect(page.locator('body')).not.toContainText('Architectural notes, distributed systems lessons, failure postmortems');
+    await expect(page.locator('body')).not.toContainText('RETURN TO ORIGIN');
+
+    await page.goto('projects/project-chimera/', { waitUntil: 'networkidle' });
+    await expect(page.locator('body')).toContainText('Orchestrator');
+  });
 });

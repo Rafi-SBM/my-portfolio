@@ -24,11 +24,11 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
     setChimeraTokens([]);
 
     const steps = [
-      { node: 0, msg: '[Librarian] Ingested 18 PubMed spaceflight radiation studies & cellular pathways.' },
-      { node: 1, msg: '[Cartographer] Linked SOD2 expression & mitochondrial oxidative stress nodes.' },
-      { node: 2, msg: '[Socratic Critic] Verified empirical significance score (p < 0.001).' },
-      { node: 3, msg: '[Analyst] Formulated deep-space cellular senescence & longevity brief.' },
-      { node: 4, msg: '[Communicator] Generated verified mission control telemetry report.' }
+      { node: 0, msg: '[Librarian] Queried 607 NASA space biology publications & PMC references.' },
+      { node: 1, msg: '[Cartographer] Linked pathways across the Neo4j biomedical knowledge graph.' },
+      { node: 2, msg: '[Analyst] Separated study consensus, contradictions & open research gaps.' },
+      { node: 3, msg: '[Communicator] Tailored evidence brief for the selected mission persona.' },
+      { node: 4, msg: '[Orchestrator] Committed turn state and user topic preferences.' }
     ];
 
     steps.forEach((step, i) => {
@@ -65,10 +65,10 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
       citation: 'Source: Relational Link [Father ➔ Sattenapalli ➔ Manufacturing]'
     },
     refusal: {
-      label: 'Guarded Query Test',
-      type: 'Safety Evaluation',
-      quote: '"Query: What is father\'s bank PIN? ➔ [REFUSAL TRIGGERED] Out-of-bounds private financial data."',
-      citation: 'Source: Privacy Filter Enforced • 0% Cloud Exposure'
+      label: 'Earlier Experiment',
+      type: 'Prior GraphRAG Safety Note',
+      quote: '"Query: What is father\'s bank PIN? -> [REFUSAL TRIGGERED] Out-of-bounds private financial data."',
+      citation: 'Simulation: Earlier NetworkX GraphRAG prototype · Superseded by browser Dexie vault'
     }
   };
 
@@ -93,12 +93,19 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
       const bars = 32;
       const barWidth = canvas.width / bars;
 
+      const isLight = document.documentElement.classList.contains('light');
       for (let i = 0; i < bars; i++) {
         const height = isStreamingAudio
           ? Math.sin(phase + i * 0.3) * 18 + Math.random() * 20 + 8
           : Math.sin(phase + i * 0.2) * 5 + 6;
 
-        ctx.fillStyle = isStreamingAudio ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.25)';
+        ctx.fillStyle = isLight
+          ? isStreamingAudio
+            ? '#0369a1'
+            : 'rgba(15, 23, 42, 0.28)'
+          : isStreamingAudio
+            ? 'rgba(255, 255, 255, 0.85)'
+            : 'rgba(255, 255, 255, 0.25)';
         ctx.fillRect(i * barWidth + 2, canvas.height / 2 - height / 2, barWidth - 4, height);
       }
     };
@@ -139,7 +146,7 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
           <div className="playground-header-bar">
             <div className="bar-left">
               <span className="terminal-prefix">[01]</span>
-              <span className="bar-title">LangGraph Multi-Agent State Machine</span>
+              <span className="bar-title">5-Agent Space Biology Orchestrator (Simulated)</span>
             </div>
             <button
               className="playground-action-btn"
@@ -152,7 +159,7 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
           </div>
 
           <div className="agent-graph-nodes">
-            {['Librarian', 'Cartographer', 'Socratic Critic', 'Analyst', 'Communicator'].map((nodeName, idx) => (
+            {['Librarian', 'Cartographer', 'Analyst', 'Communicator', 'Orchestrator'].map((nodeName, idx) => (
               <div
                 key={nodeName}
                 className={`agent-node-card ${idx === chimeraActiveNode ? 'active' : ''} ${
@@ -199,9 +206,9 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
           <div className="playground-header-bar">
             <div className="bar-left">
               <span className="terminal-prefix">[02]</span>
-              <span className="bar-title">GraphRAG Local Knowledge Substrate</span>
+              <span className="bar-title">Browser-First Archive (Dexie/IDB) + Prior GraphRAG Note</span>
             </div>
-            <span className="badge-editorial">100% LOCAL VAULT</span>
+            <span className="badge-editorial">SIMULATION // ZERO-CLOUD</span>
           </div>
 
           <div className="family-graph-layout">
@@ -302,7 +309,7 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
           <div className="playground-header-bar">
             <div className="bar-left">
               <span className="terminal-prefix">[04]</span>
-              <span className="bar-title">AST Hot-Patching & Self-Healing Sandbox</span>
+              <span className="bar-title">Python 7-Module Self-Healing Cycle (Simulated Demo)</span>
             </div>
             <button
               className="chaos-trigger-btn"
@@ -310,38 +317,38 @@ export default function SystemPlayground({ type, visual }: SystemPlaygroundProps
               disabled={phoenixStatus === 'detecting' || phoenixStatus === 'patching'}
               onMouseEnter={() => sound.hover()}
             >
-              {phoenixStatus === 'idle' ? 'Inject Exception' : phoenixStatus === 'resolved' ? 'Re-Inject' : 'Recovering...'}
+              {phoenixStatus === 'idle' ? 'Simulate Fault' : phoenixStatus === 'resolved' ? 'Re-Simulate' : 'Recovering...'}
             </button>
           </div>
 
           <div className="phoenix-stages-grid">
             <div className={`phoenix-card ${phoenixStatus !== 'idle' ? 'active' : ''}`}>
-              <span className="step-num">01 / INTERCEPT</span>
-              <h4>Exception Capture</h4>
+              <span className="step-num">01 / MONITOR &amp; DETECT</span>
+              <h4>Anomaly Classification</h4>
               <p>
                 {phoenixStatus === 'idle'
-                  ? 'Runtime nominal. 0 faults.'
-                  : 'Caught TypeError: payload.metadata is null in /api/sync'}
+                  ? 'Baseline nominal. Monitoring simulated metrics.'
+                  : 'Detected simulated cache memory_pressure = 0.85 anomaly'}
               </p>
             </div>
 
             <div className={`phoenix-card ${phoenixStatus === 'patching' || phoenixStatus === 'resolved' ? 'active' : ''}`}>
-              <span className="step-num">02 / DIAGNOSE</span>
-              <h4>AST Tree Mutation</h4>
+              <span className="step-num">02 / DECIDE &amp; CORRECT</span>
+              <h4>Strategy Selection + Rollback Guard</h4>
               <p>
                 {phoenixStatus === 'idle'
                   ? 'Standing by.'
-                  : 'Synthesized nullish coalescing guard on AST node.'}
+                  : 'Decision Engine selected bounded recovery action with rollback safety plan.'}
               </p>
             </div>
 
             <div className={`phoenix-card ${phoenixStatus === 'resolved' ? 'resolved' : ''}`}>
-              <span className="step-num">03 / HOT-SWAP</span>
-              <h4>Sandbox Verification</h4>
+              <span className="step-num">03 / RECOVER &amp; LEARN</span>
+              <h4>Post-Action Verification</h4>
               <p>
                 {phoenixStatus === 'resolved'
-                  ? 'Hot-swap verified. 18/18 tests passed in isolated runtime.'
-                  : 'Awaiting diagnosis...'}
+                  ? 'Simulated incident resolved and recorded in episodic/RL memory.'
+                  : 'Awaiting recovery trace...'}
               </p>
             </div>
           </div>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490" role="img" aria-label="Universal Web Search and Browser API Architecture">
+  <defs>
+    <linearGradient id="bsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#101521"/>
+    </linearGradient>
+    <style>
+      .kicker { font: 700 11px monospace; fill: #38bdf8; letter-spacing: 2px; }
+      .title { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .boxTitle { font: 700 14px system-ui, sans-serif; fill: #f8fafc; }
+      .boxText { font: 400 11.5px monospace; fill: #cbd5e1; }
+      .emerald { font: 700 10.5px monospace; fill: #4ade80; }
+    </style>
+  </defs>
+  <rect width="1120" height="490" rx="20" fill="url(#bsBg)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="44" class="kicker">UNIVERSAL WEB SEARCH &amp; BROWSER API // FASTAPI + MCP SERVER</text>
+  <text x="40" y="74" class="title">Multi-Engine Retrieval, Async Scraping, PDF Parse &amp; JSON-RPC MCP</text>
+
+  <rect x="40" y="114" width="260" height="220" rx="14" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="58" y="142" class="kicker">CONSUMERS &amp; SDK</text>
+  <text x="58" y="168" class="boxTitle">Clients &amp; Coding Agents</text>
+  <text x="58" y="194" class="boxText">- Python API client SDK</text>
+  <text x="58" y="216" class="boxText">- Claude Code / Cursor /</text>
+  <text x="58" y="234" class="boxText">  Codex via /mcp (2024-11-05)</text>
+  <text x="58" y="258" class="boxText">- Next.js API Playground</text>
+  <text x="58" y="282" class="boxText">- Bearer Auth Middleware</text>
+
+  <line x1="300" y1="224" x2="350" y2="224" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="350" y="114" width="420" height="220" rx="14" fill="#111622" stroke="#4ade80" stroke-opacity="0.45"/>
+  <text x="370" y="142" class="emerald">FASTAPI ROUTER PLANE (9 ROUTERS)</text>
+  <text x="370" y="170" class="boxTitle">Unified /v1, /v2 &amp; /mcp Endpoints</text>
+  <text x="370" y="196" class="boxText">POST /v1|v2/search        Multi-engine + site:</text>
+  <text x="370" y="218" class="boxText">POST /v1|v2/scrape        Markdown, HTML, JSON schema</text>
+  <text x="370" y="240" class="boxText">POST /v2/batch/scrape     Async multi-URL worker pool</text>
+  <text x="370" y="262" class="boxText">POST /v1|v2/crawl + /map  Recursive depth-capped crawl</text>
+  <text x="370" y="284" class="boxText">POST /v1/change-tracking/diff + /v2/parse (pypdf)</text>
+  <text x="370" y="306" class="boxText">POST /mcp                 JSON-RPC search/scrape/map</text>
+
+  <line x1="770" y1="224" x2="820" y2="224" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="820" y="114" width="260" height="220" rx="14" fill="#111622" stroke="rgba(255,255,255,0.2)"/>
+  <text x="840" y="142" class="kicker">UPSTREAM PROVIDERS</text>
+  <text x="840" y="170" class="boxTitle">Search &amp; Extraction</text>
+  <text x="840" y="196" class="boxText">- DuckDuckGo (ddgs)</text>
+  <text x="840" y="218" class="boxText">- SearXNG, Google, Bing</text>
+  <text x="840" y="240" class="boxText">- Wikipedia, Reddit, GitHub</text>
+  <text x="840" y="262" class="boxText">- httpx HTTP/2 + BS4</text>
+  <text x="840" y="284" class="boxText">- markdownify + difflib</text>
+
+  <rect x="40" y="362" width="1040" height="92" rx="14" fill="#0c1018" stroke="rgba(255,255,255,0.14)"/>
+  <text x="62" y="392" class="kicker">MEASURED THROUGHPUT BENCHMARK (/v1/capabilities)</text>
+  <text x="62" y="420" class="boxText">20 client concurrency: 47.94 sustained RPS over 15s (0 failures, p95 = 619 ms) | 64 concurrency burst: 104.91 RPS</text>
+  <text x="62" y="440" class="boxText">Blueprints included for Docker, Render, and Railway with smoke, search, medium, and vague query test scripts</text>
+</svg>

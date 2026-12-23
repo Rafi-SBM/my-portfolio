@@ -73,7 +73,7 @@ export default function HolographicCard({
           borderRadius: 'inherit',
           pointerEvents: 'none',
           zIndex: 10,
-          background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, ${glareColor}, transparent 65%)`,
+          background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, var(--holo-glare, ${glareColor}), transparent 65%)`,
           opacity: glarePos.opacity,
           transition: 'opacity 0.25s ease'
         }}

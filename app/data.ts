@@ -29,7 +29,7 @@ export const featured: FeaturedSystem[] = [
     eyebrow: 'NASA SPACE APPS 2025 // SPACE BIOLOGY',
     title: 'Project Chimera',
     summary:
-      'A 5-agent research orchestration platform (Librarian, Cartographer, Analyst, Communicator, Orchestrator) synthesizing consensus, contradictions, and gaps across 607 NASA space biology publications.',
+      'A 5-agent research orchestration prototype (Librarian, Cartographer, Analyst, Communicator, Orchestrator) synthesizing consensus, contradictions, and knowledge gaps across 607 NASA space biology publications.',
     status: 'RESEARCH PROJECT',
     stats: [
       { label: 'Agent Topology', val: '5 Autonomous Roles' },
@@ -37,32 +37,32 @@ export const featured: FeaturedSystem[] = [
       { label: 'Validation Approach', val: 'Persona + Graph' }
     ],
     details: [
-      'LangGraph deterministic state machines with Socratic verification loops',
-      'Dual-vector PubMed indexing over radiation-induced mitochondrial pathways',
-      'Automated telemetry brief generation for mission-critical biology teams'
+      'Sequential 5-agent Python orchestration across Librarian, Cartographer, Analyst, Communicator, and Orchestrator roles',
+      'Neo4j knowledge graph and SQLAlchemy persistence linking spaceflight biology publications',
+      'Persona-tailored evidence briefs (Scientist, Architect, Manager) with optional JWT chat memory'
     ],
-    tech: ['Python', 'LangGraph', 'FastAPI', 'ChromaDB', 'PubMed API', 'Streamlit'],
+    tech: ['Python', 'FastAPI', 'LangChain', 'Google Gemini', 'Neo4j', 'React / Streamlit'],
     github: 'https://github.com/Rafi-SBM/Project-Chimera',
     visual: 'chimera'
   },
   {
     index: '02',
-    eyebrow: 'PRIVATE MULTIMODAL MEMORY // LOCAL MINDFILES',
+    eyebrow: 'PRIVATE MULTIMODAL MEMORY // BROWSER-FIRST',
     title: 'Know Your Parents',
     summary:
-      'A privacy-first GraphRAG desktop engine that ingests oral histories, voice recordings, and family archives into a structured, queryable knowledge graph with strict boundary guardrails.',
+      'A 100% browser-side family story archive built with React 19, Vite, Dexie/IndexedDB, and optional on-device Transformers.js transcription - evolving beyond an earlier local FastAPI/NetworkX GraphRAG research prototype.',
     status: 'RESEARCH PROTOTYPE',
     stats: [
-      { label: 'Architecture', val: 'Zero-Cloud GraphRAG' },
-      { label: 'Privacy Standard', val: '100% On-Device' },
-      { label: 'Safety Design', val: 'Query Boundaries' }
+      { label: 'Current Runtime', val: 'React + Dexie/IDB' },
+      { label: 'Audio Privacy', val: 'Local Transformers.js' },
+      { label: 'Prior Prototype', val: 'GraphRAG Experiment' }
     ],
     details: [
-      'Whisper transcription pipeline extracting timestamped episodic quotes',
-      'Entity relationship graph mapping kinship, geographic moves, and careers',
-      'Strict out-of-bounds safety filters protecting confidential personal data'
+      'MIT browser-first vault persisting oral histories, stories, and photos in IndexedDB with zero backend or cloud keys',
+      'Optional client-side speech transcription downloads public model weights locally via @huggingface/transformers',
+      'Follows an earlier experimental NetworkX GraphRAG prototype exploring citation grounding and query refusal limits'
     ],
-    tech: ['TypeScript', 'Next.js', 'Neo4j / NetworkX', 'Whisper', 'Tailwind', 'Web Audio'],
+    tech: ['React 19', 'TypeScript', 'Vite', 'Dexie / IndexedDB', '@huggingface/transformers', 'Zod'],
     github: 'https://github.com/Rafi-SBM/Know-your-Parents',
     visual: 'family'
   },
@@ -89,22 +89,22 @@ export const featured: FeaturedSystem[] = [
   },
   {
     index: '04',
-    eyebrow: 'AUTONOMOUS SOFTWARE RUNTIME // RESILIENCE',
+    eyebrow: 'AUTONOMOUS PYTHON RUNTIME // SELF-HEALING',
     title: 'Project Phoenix',
     summary:
-      'An experimental self-repairing execution engine that intercepts uncaught runtime exceptions, inspects AST stack traces, and synthesizes verified hot-patches with the goal of reducing process restarts.',
+      'A 7-module Python autonomous self-healing architecture pairing EventBus coordination, 4-tier agent memory, anomaly/mismatch detection, self-correction feedback loops, and rollback mechanisms with Docker/K8s CI.',
     status: 'EXPERIMENTAL PROTOTYPE',
     stats: [
-      { label: 'Approach', val: 'AST Repair' },
-      { label: 'Patch Verification', val: 'Isolated Sandbox' },
-      { label: 'Research Goal', val: 'Runtime Recovery' }
+      { label: 'Core Engine', val: '7 Python Modules' },
+      { label: 'Decision Modes', val: '4 Risk Strategies + RL' },
+      { label: 'Demo Scope', val: '5-Fault Simulation' }
     ],
     details: [
-      'Dynamic AST mutation parsing runtime call sites and dependency errors',
-      'Isolated sandbox validation ensuring patch safety before memory hot-swapping',
-      'Audit log telemetry tracking historical code mutations and safety bounds'
+      'EventBus, MessageQueue, StateManager, and 4-tier ShortTerm/LongTerm/Episodic/Semantic memory',
+      'Self-Correction Engine and Q-Learning adaptation across rule, ML, hybrid, and rollback recovery actions',
+      'FastAPI control surface plus pytest and Docker/Kubernetes CI test harnesses'
     ],
-    tech: ['TypeScript', 'Node.js AST', 'Babel Parser', 'Docker Sandboxing', 'FastAPI'],
+    tech: ['Python', 'FastAPI', 'Self-Healing Core', 'Pytest / Chaos', 'Docker / K8s', 'Ollama'],
     github: 'https://github.com/Rafi-SBM/project-phoenix',
     visual: 'phoenix'
   }
@@ -123,8 +123,8 @@ export const additionalProjects: ProjectTool[] = [
   {
     name: 'Jaithraya',
     tagline:
-      'Career technology platform combining job discovery, visa eligibility screening, LLM-tailored résumés, distributed BullMQ job pipelines, and human-assisted application tracking.',
-    highlight: 'Current Role · Founding AI Engineer',
+      'Proprietary production platform for visa-friendly job discovery, tailored résumés, distributed asynchronous worker pipelines, and human-assisted application tracking.',
+    highlight: 'Proprietary Production System - Founding AI Engineer',
     tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ'],
     url: 'https://www.jaithraya.com/'
   },
@@ -292,7 +292,7 @@ export const kalProjects: KalProjectItem[] = [
     category: 'Production E-Commerce Architecture',
     badge: 'Production Shopify PDP & Storefront',
     metrics: [
-      '52% QoQ PDP Revenue Growth (Q2 vs Q1 2026)',
+      'Quarter-over-Quarter PDP Revenue Impact (Q2 vs Q1 2026)',
       'Vaidyam Storefront Built 0 -> 1',
       'Modular Liquid Component Architecture',
       'Mobile Checkout Conversion Dock'
@@ -612,10 +612,10 @@ export const workExperience: ExperienceItem[] = [
     summary:
       'Leading end-to-end engineering of a production AI-powered recruitment platform, owning system architecture, technical strategy, cloud infrastructure, team leadership, and product delivery.',
     achievements: [
-      'Architected LLM-driven candidate matching and personalized resume generation pipelines, reducing end-to-end processing time by 80% at unchanged inference costs via concurrent inference, rate-limit orchestration, and deterministic filtering.',
-      'Engineered scalable job discovery infrastructure spanning 12 ATS platforms, reducing daily job-source query requirements by 33% via candidate clustering and cross-source deduplication.',
-      'Designed distributed background job orchestration with PostgreSQL, Redis, and BullMQ with idempotent retries, granular AI/cloud cost attribution, and data integrity guarantees.',
-      'Drive technical planning, code reviews, and release delivery across candidate-facing workflows and internal operator tooling.'
+      'Architected concurrent LLM candidate matching and grounded résumé tailoring pipelines with deterministic pre-filtering and rate-limit orchestration to substantially cut end-to-end processing turnaround without inflating inference cost.',
+      'Engineered scalable multi-platform ATS discovery, candidate clustering, and cross-source deduplication pipelines to eliminate duplicate scraping and improve match quality.',
+      'Designed distributed PostgreSQL, Redis, and BullMQ background execution with idempotent retries, granular AI/cloud cost attribution, and data integrity guarantees.',
+      'Drive technical planning, code reviews, and release delivery across candidate workflows and internal operational tooling.'
     ],
     skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'LLM Cost Optimization', 'AWS / Cloud', 'System Design']
   },
@@ -629,7 +629,7 @@ export const workExperience: ExperienceItem[] = [
     summary:
       'Combined Commerce & Product Engineering with Applied AI & Intelligent Systems across production Shopify PDPs, Vaidyam 0->1 storefront, neural read-aloud blogs, clinical RAG, and deterministic wellness tools.',
     achievements: [
-      'Shipped redesigned production Shopify PDPs contributing to 52% QoQ growth in PDP-attributed revenue in Q2 2026 vs. Q1 2026.',
+      'Shipped redesigned production Shopify PDPs that supported quarter-over-quarter PDP-attributed revenue growth in 2026.',
       'Built and launched the Vaidyam Shopify storefront from 0 -> 1 alongside an end-to-end production blog featuring synchronized highlighting, CDN-cached neural audio, and auto-regeneration on article updates.',
       'Re-engineered a practitioner-designed Dosha assessment from ~300 questions to 40 with senior Ayurvedic doctors, and built an agentic RAG system over 35+ Ayurvedic texts evaluated with DeepEval/Ragas.',
       'Designed a personalized Ashtanga yoga platform powered by a 10-step deterministic engine spanning 242 asanas and 32 contraindication categories.'
@@ -806,7 +806,7 @@ export const hackathons: HackathonItem[] = [
     role: 'Lead AI Systems Engineer',
     highlight: 'Deep Space Radiation & Biology AI',
     description:
-      'Architected Project Chimera: an autonomous 5-agent LangGraph system parsing deep space radiation impacts on human cellular biology, integrating PubMed studies, Socratic verification loops, and mission-control brief generation.',
+      'Architected Project Chimera: a 5-agent research orchestration prototype (Librarian, Cartographer, Analyst, Communicator, Orchestrator) using FastAPI, LangChain, Google Gemini, Neo4j, and React / Streamlit to synthesize consensus, contradictions, and research gaps across 607 space biology publications.',
     stats: [
       { label: 'Challenge', val: 'NASA Global' },
       { label: 'Architecture', val: '5-Agent Graph' },
@@ -988,9 +988,9 @@ export const skills = {
     'LangGraph & Multi-Agent Swarms',
     'GraphRAG & Semantic Knowledge Graphs',
     'FastAPI & Pydantic Validation',
-    'ChromaDB, Pinecone & FAISS Vectors',
+    'Hybrid Dense + Sparse BM25 & RRF Retrieval',
     'OpenAI Whisper & Streaming Audio AI',
-    'Socratic Critic Self-Repair Loops',
+    'Autonomous Self-Correction & RL Loops',
     'Local LLMs (Ollama, HuggingFace)'
   ],
   'Full-Stack Architecture': [
@@ -999,7 +999,7 @@ export const skills = {
     'Shopify Liquid, Hydrogen & Storefront APIs',
     'Turborepo Monorepo Architecture',
     'WebSockets & Real-time Event Loops',
-    'Node.js AST Parsing & AST Mutation',
+    'Python Static Analysis & Code Safety (PySan / libcst)',
     'TanStack Query & State Architecture',
     'Vanilla CSS System & Glassmorphism'
   ],

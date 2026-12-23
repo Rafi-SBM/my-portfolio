@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { sound } from './AudioEngine';
-import type { CuratedProject } from '../content/projects';
+import { getProjectBySlug, type CuratedProject } from '../content/projects';
 import { journalEntries } from '../content/research';
 
 const SystemPlayground = dynamic(() => import('./SystemPlayground'), { ssr: false });
@@ -36,6 +36,10 @@ export default function CaseStudyView({
   const relatedNotes = journalEntries.filter((j) =>
     j.relatedProjectSlugs.includes(project.slug)
   );
+  const relatedProjects = (project.relatedProjectSlugs ?? [])
+    .map((slug) => getProjectBySlug(slug))
+    .filter((p): p is CuratedProject => Boolean(p));
+  const researchConnections = project.researchConnections ?? [];
 
   return (
     <>
@@ -101,9 +105,10 @@ export default function CaseStudyView({
                 </a>
               ))}
 
-              {project.links.length === 0 && (
+              {(project.links.length === 0 || project.classificationLabel) && (
                 <span className="private-repo-pill">
-                  <Lock size={14} /> Proprietary / Internal Delivery - Public Source Unavailable
+                  <Lock size={14} />{' '}
+                  {project.classificationLabel || project.classification}
                 </span>
               )}
             </div>
@@ -262,11 +267,51 @@ export default function CaseStudyView({
                       </div>
                     ) : item.src ? (
                       <div className="case-image-shell">
-                        <img src={item.src} alt={item.caption} loading="lazy" />
+                        <img src={item.src} alt={item.caption} />
                       </div>
                     ) : null}
                     <p className="case-evidence-caption">{item.caption}</p>
                   </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* CONNECTED SYSTEMS & RESEARCH LINKS */}
+          {(relatedProjects.length > 0 || researchConnections.length > 0) && (
+            <section className="case-panel case-wide-panel" aria-label="Connected Systems and Research">
+              <span className="case-section-kicker">CONNECTED SYSTEMS &amp; RESEARCH</span>
+              <h2>Related Architectures &amp; Mission Context</h2>
+              <div className="related-journal-grid">
+                {researchConnections.map((conn) => (
+                  <Link
+                    key={conn.href}
+                    href={conn.href}
+                    className="related-journal-card"
+                    onClick={() => sound.click()}
+                  >
+                    <div className="related-journal-meta">
+                      <span>Research Link</span>
+                      <span>Mission &amp; Lab</span>
+                    </div>
+                    <h3>{conn.label}</h3>
+                    <p>{conn.desc}</p>
+                  </Link>
+                ))}
+                {relatedProjects.map((rel) => (
+                  <Link
+                    key={rel.slug}
+                    href={`/projects/${rel.slug}/`}
+                    className="related-journal-card"
+                    onClick={() => sound.click()}
+                  >
+                    <div className="related-journal-meta">
+                      <span>{rel.tier.toUpperCase()}</span>
+                      <span>{rel.timeframe}</span>
+                    </div>
+                    <h3>{rel.shortTitle}</h3>
+                    <p>{rel.tagline}</p>
+                  </Link>
                 ))}
               </div>
             </section>

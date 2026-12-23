@@ -16,7 +16,7 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'What are you working on right now?',
     renderAnswer: () => (
       <p>
-        I&apos;m the Founding AI Engineer at <strong>Jaithraya</strong>. Day to day, I build and run our distributed PostgreSQL, Redis, and BullMQ pipelines - handling job discovery across 12 ATS platforms, eligibility filtering, and concurrent LLM resume synthesis.
+        I&apos;m the Founding AI Engineer at <strong>Jaithraya</strong>. Day to day, I build and run our distributed PostgreSQL, Redis, and BullMQ pipelines for visa-friendly job discovery, deterministic eligibility filtering, and concurrent LLM résumé tailoring.
       </p>
     )
   },

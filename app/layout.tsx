@@ -20,7 +20,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? defaultProdBase;
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://rafisbm.com';
 const CANONICAL_TITLE = 'Shaik Balaji Mahammad Rafi (Rafi S.B.M.) | Founding AI Engineer';
 const CANONICAL_DESCRIPTION =
-  'Official portfolio of Shaik Balaji Mahammad Rafi (Rafi S.B.M.), Founding AI Engineer at Jaithraya. Architecting distributed PostgreSQL & Redis workers, multi-agent LangGraph systems, and personal memory preservation research.';
+  'Official portfolio of Shaik Balaji Mahammad Rafi (Rafi S.B.M.), Founding AI Engineer at Jaithraya. Architecting distributed PostgreSQL & Redis workers, multi-agent AI workflows, and personal memory preservation research.';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -121,7 +121,7 @@ const entityPersonJsonLd = {
   image: `${SITE_ORIGIN}/media/profile-rafi.webp`,
   knowsAbout: [
     'Agentic AI',
-    'LangGraph',
+    'Multi-Agent Systems',
     'GraphRAG',
     'Distributed Systems',
     'PostgreSQL',

@@ -79,6 +79,14 @@ export default function ResearchLabView() {
                 <span>Memory Prototype: Know Your Parents</span>
                 <ArrowUpRight size={14} />
               </Link>
+              <Link
+                href="/projects/contextforge/"
+                className="hero-secondary-btn"
+                onClick={() => sound.click()}
+              >
+                <span>Memory Runtime: ContextForge</span>
+                <ArrowUpRight size={14} />
+              </Link>
             </div>
           </header>
 
