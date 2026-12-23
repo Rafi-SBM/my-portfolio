@@ -13,13 +13,13 @@
 ## Experience
 
 ### Jaithraya - Founding AI Engineer (Oct 2026 - Present)
-- Architected distributed PostgreSQL and Redis background worker infrastructure with two-plane BullMQ job queues.
-- Built automated job discovery pipelines spanning 12 ATS platforms with canonical deduplication and grounded Fact-Bank resume synthesis.
-- Achieved an 80% processing time reduction in concurrent LLM matching and resume compilation pipelines.
-- Delivered a 33% query reduction via candidate clustering and deduplication, paired with deterministic matching gates, FinOps guardrails, and full observability.
+- **Classification**: Proprietary Production System - Founding AI Engineer
+- Architected distributed PostgreSQL and Redis background worker infrastructure with BullMQ queues.
+- Built automated multi-platform ATS job discovery and canonical deduplication alongside deterministic eligibility gates and grounded résumé tailoring.
+- Engineered concurrent LLM matching and document compilation workflows that substantially reduced end-to-end processing turnaround at controlled inference cost, paired with FinOps visibility and PII redaction.
 
 ### Kerala Ayurveda Ltd. - Agentic AI Intern (Jan 2026 - Oct 2026)
-- Contributed to a 52% QoQ PDP-attributed revenue growth (Q2 vs Q1 2026) through high-craft product storytelling and lean storefront engineering.
+- Shipped redesigned production Shopify PDPs that supported quarter-over-quarter PDP-attributed revenue growth in 2026.
 - Architected and launched Vaidyam, a 0-to-1 production Shopify storefront featuring custom Liquid snippets, localization drawers, and referral/subscription modules.
 - Built a production blog and serverless article-to-audio pipeline with CDN-cached neural read-aloud (`tts-serverless-service`) and synchronized Web Audio playback.
 - Engineered an adaptive Dosha assessment compressing ~300 classical Prakriti items into a 40-question diagnostic with real-time SVG tri-dosha radar output.
@@ -50,10 +50,18 @@
 - **Details**: https://rafisbm.com/research/
 
 ### Selected Systems & Projects
-- **Project Chimera** (`https://rafisbm.com/projects/project-chimera/`): NASA Space Apps 2025 open-source 5-agent engine (Librarian, Cartographer, Analyst, Communicator, Orchestrator) synthesizing consensus, contradictions, and research gaps across 607 space biology publications.
-- **Know Your Parents** (`https://rafisbm.com/projects/know-your-parents/`): MIT-licensed 100% browser-side family story archive using React 19, Dexie/IndexedDB, and offline Transformers.js transcription for ethical personal memory preservation without cloud keys or backend servers.
-- **Live Poll Automation Platform** (`https://rafisbm.com/projects/live-poll-automation/`): pnpm + Turborepo streaming monorepo connecting a React/Vite capture UI, Express WebSocket broker, FastAPI Whisper transcription, and LLM poll generation (IIT Ropar internship).
-- **Project Phoenix** (`https://rafisbm.com/projects/project-phoenix/`): 7-module Python autonomous remediation engine with multi-tier agent memory, AST fault-localization, self-correction loops, sandboxed rollback gates, Ollama testing, and Docker/Kubernetes CI workflows.
+- **ContextForge** (`https://rafisbm.com/projects/contextforge/`): Private Research Project - 8-stage reconstructive memory runtime (`Observation -> Hybrid Retrieval -> Critique -> Reconstruction -> Typed Action -> Utility Update -> CoT-free Redacted Write-back`) with Postgres/pgvector, Redis, optional Milvus, 34 `pytest` tests across 9 files (audited Oct 2026 revision), and a deterministic Seed-7 smoke benchmark.
+- **Project Aether** (`https://rafisbm.com/projects/project-aether/`): Private Engineering Project - single-crate Rust orchestration runtime (`aeth` / `aether`) with restrictive policy merge, canonical path checks, tar quarantine undo/redo, SHA-256 hash-chained SQLite WAL journals, and 73 `#[test]` definitions across `src/` and `tests/` (audited Oct 2026 revision).
+- **LoadForge AI** (`https://rafisbm.com/projects/loadforge-ai/`): Private Engineering Project - dual-plane fault-injection lab pairing Next.js + Cloudflare Workers/D1 with a Python/Compose runner (8 local scenarios, allowlisted k6 compilation, Toxiproxy, and 45 `pytest` functions across 15 test modules on Oct 2026 revision).
+- **Project Chimera** (`https://rafisbm.com/projects/project-chimera/`): Public Open-Source Project (NASA Space Apps 2025) - 5-agent orchestrator (`Librarian`, `Cartographer`, `Analyst`, `Communicator`, `Orchestrator`) using FastAPI, LangChain, Google Gemini, Neo4j, and React/Streamlit over 607 space biology publications.
+- **Know Your Parents** (`https://rafisbm.com/projects/know-your-parents/`): Public Open-Source Project (MIT) - browser-first family story archive using React 19, Vite, Dexie/IndexedDB, and optional on-device `@huggingface/transformers` transcription (evolving from an earlier local NetworkX GraphRAG prototype).
+- **Live Poll Automation Platform** (`https://rafisbm.com/projects/live-poll-automation/`): Public Open-Source Project - pnpm + Turborepo streaming monorepo connecting a React/Vite capture UI, Express WebSocket broker, FastAPI Whisper transcription, and LLM poll generation (IIT Ropar internship).
+- **Universal Web Search & Browser API** (`https://rafisbm.com/projects/universal-browser-search-api/`): Public Open-Source Project - 9-router FastAPI scraping/search/crawl/parse/MCP JSON-RPC (`2024-11-05`) server + Next.js playground; `/v1/capabilities` local router benchmark measured 47.94 RPS sustained and 104.91 RPS peak.
+- **4-in-a-Row** (`https://rafisbm.com/projects/four-in-a-row/`): Public Open-Source Project - Go + Gorilla WebSocket multiplayer engine with 10s tactical bot fallback, 30s reconnect state recovery, PostgreSQL persistence, and decoupled Kafka analytics consumer.
+- **AuraScribe** (`https://rafisbm.com/projects/aurascribe/`): Experimental Prototype - browser-native Web Speech live transcription with 16 kHz PCM WAV IndexedDB storage and TXT/JSON/SRT/WebVTT exports, plus an optional FastAPI `faster-whisper` `/transcribe` server fallback (audio remains local unless routed to `/transcribe`).
+- **Project Raseed** (`https://rafisbm.com/projects/project-raseed/`): Team Hackathon Project (Team Mugiwara no Ichimi, Google Agentic AI Day) - Flutter + Firebase receipt UI with simulated Google Wallet pass workflows and documented FastAPI endpoints.
+- **DilSeDaan** (`https://rafisbm.com/projects/dilsedaan/`): Experimental Prototype (Tier 3 Archive) - Solidity (`^0.8.19` OpenZeppelin) + Express/MongoDB + Ethers v6 charity milestone prototype deployed on Hardhat testnet (`chainId: 1337`).
+- **Project Phoenix** (`https://rafisbm.com/projects/project-phoenix/`): Public Open-Source Experimental Prototype - 7-module Python autonomous self-healing architecture (EventBus, 4-tier agent memory, Self-Correction Engine, Q-Learning RL, rollback guards) validated against a 5-scenario demo and Docker/K8s CI workflows.
 - **PraKul** (`https://prakul.co.in` | `https://rafisbm.com/projects/prakul/`): Built solely end-to-end - Next.js 16 + Turborepo BAMS medical education platform uniting classical Sanskrit curriculum workspaces, Prisma/PostgreSQL, Clerk auth, Razorpay webhooks, Three.js 3D anatomy labs, and deterministic SM-2 study recommendations.
 - **Yuki Voice AI** (`https://rafisbm.com/projects/yuki-voice-agent/`): Full-duplex multilingual voice AI pipeline using LiveKit WebRTC SFU, Silero VAD v5, Whisper Large v3, Groq LLMs, and localized Kokoro-82M ONNX streaming TTS across 7+ languages with custom Japanese G2P normalization.
 - **Vaidyam** (`https://rafisbm.com/projects/vaidyam/`): Production 0-to-1 Shopify storefront with custom Liquid architecture, localization, referral hub, and subscription flows.

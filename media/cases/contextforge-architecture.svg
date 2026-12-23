@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="ContextForge 8-Stage Reconstructive Agent Memory Architecture">
+  <defs>
+    <linearGradient id="cfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#0d111a"/>
+    </linearGradient>
+    <style>
+      .kicker { font: 700 11px monospace; fill: #38bdf8; letter-spacing: 2px; }
+      .title { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 13px system-ui, sans-serif; fill: #94a3b8; }
+      .boxTitle { font: 700 14px system-ui, sans-serif; fill: #f8fafc; }
+      .boxText { font: 400 11.5px monospace; fill: #cbd5e1; }
+      .pillText { font: 700 10.5px monospace; fill: #4ade80; }
+      .warnText { font: 700 10.5px monospace; fill: #c084fc; }
+    </style>
+  </defs>
+  <rect width="1120" height="560" rx="20" fill="url(#cfBg)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="44" class="kicker">CONTEXTFORGE // RECONSTRUCTIVE AGENT MEMORY</text>
+  <text x="40" y="74" class="title">Retrieve-Critique-Reconstruct Loop vs. Negative Transfer</text>
+  <text x="40" y="96" class="sub">Memories are treated as untrusted historical evidence - compared against live context before guidance is reconstructed.</text>
+
+  <!-- Step Row 1 -->
+  <rect x="40" y="130" width="230" height="106" rx="12" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="58" y="156" class="kicker">01 // OBSERVATION</text>
+  <text x="58" y="180" class="boxTitle">Live Context Capture</text>
+  <text x="58" y="200" class="boxText">Goal + env state + rules</text>
+  <text x="58" y="218" class="boxText">Delimiter isolation</text>
+
+  <line x1="270" y1="183" x2="310" y2="183" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="310" y="130" width="240" height="106" rx="12" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="328" y="156" class="kicker">02 // HYBRID RETRIEVAL</text>
+  <text x="328" y="180" class="boxTitle">Multi-Factor Scoring</text>
+  <text x="328" y="200" class="boxText">Semantic + Context overlap</text>
+  <text x="328" y="218" class="boxText">+ Utility + Recency weights</text>
+
+  <line x1="550" y1="183" x2="590" y2="183" stroke="#c084fc" stroke-width="2"/>
+
+  <rect x="590" y="130" width="235" height="106" rx="12" fill="#141322" stroke="#c084fc" stroke-opacity="0.5"/>
+  <text x="608" y="156" class="warnText">03 // STRUCTURED CRITIQUE</text>
+  <text x="608" y="180" class="boxTitle">Accept / Adapt / Reject</text>
+  <text x="608" y="200" class="boxText">Flag contradictions &amp;</text>
+  <text x="608" y="218" class="boxText">stale env assumptions</text>
+
+  <line x1="825" y1="183" x2="865" y2="183" stroke="#4ade80" stroke-width="2"/>
+
+  <rect x="865" y="130" width="215" height="106" rx="12" fill="#101a18" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="883" y="156" class="pillText">04 // RECONSTRUCTION</text>
+  <text x="883" y="180" class="boxTitle">Actionable Guidance</text>
+  <text x="883" y="200" class="boxText">Reusable principle +</text>
+  <text x="883" y="218" class="boxText">live constraint override</text>
+
+  <!-- Connector down -->
+  <line x1="972" y1="236" x2="972" y2="274" stroke="#4ade80" stroke-width="2"/>
+
+  <!-- Step Row 2 -->
+  <rect x="40" y="274" width="230" height="106" rx="12" fill="#111622" stroke="rgba(255,255,255,0.2)"/>
+  <text x="58" y="300" class="kicker">08 // WRITE-BACK</text>
+  <text x="58" y="324" class="boxTitle">Deduplicated + Redacted</text>
+  <text x="58" y="344" class="boxText">Strip secrets/PII; no CoT</text>
+  <text x="58" y="362" class="boxText">Confidence &amp; pruning gates</text>
+
+  <line x1="310" y1="327" x2="270" y2="327" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="310" y="274" width="240" height="106" rx="12" fill="#111622" stroke="rgba(255,255,255,0.2)"/>
+  <text x="328" y="300" class="kicker">07 // UTILITY UPDATE</text>
+  <text x="328" y="324" class="boxTitle">Outcome Attribution</text>
+  <text x="328" y="344" class="boxText">Reward &amp; utility decay</text>
+  <text x="328" y="362" class="boxText">Inspectable episode trace</text>
+
+  <line x1="590" y1="327" x2="550" y2="327" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="590" y="274" width="235" height="106" rx="12" fill="#111622" stroke="rgba(255,255,255,0.2)"/>
+  <text x="608" y="300" class="kicker">06 // ENVIRONMENT EVAL</text>
+  <text x="608" y="324" class="boxTitle">Room &amp; Tool Sandboxes</text>
+  <text x="608" y="344" class="boxText">Verify actual rule state</text>
+  <text x="608" y="362" class="boxText">(Deterministic or live)</text>
+
+  <line x1="865" y1="327" x2="825" y2="327" stroke="#4ade80" stroke-width="2"/>
+
+  <rect x="865" y="274" width="215" height="106" rx="12" fill="#111622" stroke="rgba(255,255,255,0.2)"/>
+  <text x="883" y="300" class="kicker">05 // VALIDATED ACTION</text>
+  <text x="883" y="324" class="boxTitle">Typed Boundary</text>
+  <text x="883" y="344" class="boxText">Pydantic strict contract</text>
+  <text x="883" y="362" class="boxText">SSE telemetry stream</text>
+
+  <!-- Adapter Strip -->
+  <rect x="40" y="416" width="1040" height="104" rx="14" fill="#0c1018" stroke="rgba(255,255,255,0.14)"/>
+  <text x="62" y="446" class="kicker">PROVIDER-AGNOSTIC STORAGE, AUTH &amp; EVALUATION LAYER</text>
+  <text x="62" y="474" class="boxText">Adapters: In-Memory Store (no-cred default)  |  PostgreSQL + pgvector (Alembic)  |  Optional Milvus  |  Redis Worker + Rate Limits</text>
+  <text x="62" y="498" class="boxText">Runtime: FastAPI + OpenAPI + Prometheus /metrics + OTel OTLP + OIDC/JWKS Tenant Claims + Deterministic SHA-256 Seed-7 Smoke Eval</text>
+</svg>

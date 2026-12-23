@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="DilSeDaan Blockchain Charity Platform Architecture">
+  <defs>
+    <linearGradient id="dsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#111520"/>
+    </linearGradient>
+    <style>
+      .kicker { font: 700 11px monospace; fill: #38bdf8; letter-spacing: 2px; }
+      .title { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .boxTitle { font: 700 14px system-ui, sans-serif; fill: #f8fafc; }
+      .boxText { font: 400 11.5px monospace; fill: #cbd5e1; }
+      .amber { font: 700 10.5px monospace; fill: #fbbf24; }
+    </style>
+  </defs>
+  <rect width="1120" height="470" rx="20" fill="url(#dsBg)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="44" class="kicker">DILSEDAAN // POLYGON CHARITY &amp; MILESTONE ESCROW PROTOTYPE</text>
+  <text x="40" y="74" class="title">Hybrid Web3 Smart Contracts + Express/MongoDB Donation Workflow</text>
+
+  <rect x="40" y="114" width="320" height="210" rx="14" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="58" y="142" class="kicker">REACT + TYPESCRIPT WEB APP</text>
+  <text x="58" y="168" class="boxTitle">Donor &amp; Campaign Portal</text>
+  <text x="58" y="194" class="boxText">- Vite + React 18 + Radix UI</text>
+  <text x="58" y="216" class="boxText">- Ethers v6 / Web3.js wallet connect</text>
+  <text x="58" y="238" class="boxText">- Campaign creation &amp; milestones</text>
+  <text x="58" y="260" class="boxText">- i18next localization + Recharts</text>
+  <text x="58" y="282" class="boxText">- Real-time Socket.io status</text>
+
+  <line x1="360" y1="218" x2="400" y2="218" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="400" y="114" width="320" height="210" rx="14" fill="#111622" stroke="rgba(255,255,255,0.2)"/>
+  <text x="418" y="142" class="kicker">NODE.JS / EXPRESS BACKEND</text>
+  <text x="418" y="168" class="boxTitle">API, Payments &amp; Audit Glue</text>
+  <text x="418" y="194" class="boxText">- Express + MongoDB/Mongoose + Redis</text>
+  <text x="418" y="216" class="boxText">- Razorpay SDK integration hooks</text>
+  <text x="418" y="238" class="boxText">- JWT + Speakeasy 2FA + Helmet</text>
+  <text x="418" y="260" class="boxText">- IPFS document/evidence references</text>
+  <text x="418" y="282" class="boxText">- QR codes &amp; email receipt hooks</text>
+
+  <line x1="720" y1="218" x2="760" y2="218" stroke="#fbbf24" stroke-width="2"/>
+
+  <rect x="760" y="114" width="320" height="210" rx="14" fill="#161410" stroke="#fbbf24" stroke-opacity="0.48"/>
+  <text x="778" y="142" class="amber">SOLIDITY 0.8.19 SMART CONTRACTS</text>
+  <text x="778" y="168" class="boxTitle">4 Modular Contracts (OpenZeppelin)</text>
+  <text x="778" y="194" class="boxText">- DilSeDaanContract (campaigns/fees)</text>
+  <text x="778" y="216" class="boxText">- CharityDonationContract</text>
+  <text x="778" y="238" class="boxText">- MilestoneContract (proof release)</text>
+  <text x="778" y="260" class="boxText">- AuditContract (auditor scores)</text>
+  <text x="778" y="282" class="boxText">- Tested on local/Mumbai (chain 1337)</text>
+
+  <rect x="40" y="352" width="1040" height="80" rx="14" fill="#0c1018" stroke="rgba(255,255,255,0.14)"/>
+  <text x="62" y="382" class="amber">PROTOTYPE STATUS &amp; VERIFICATION BOUNDARY</text>
+  <text x="62" y="406" class="boxText">Archived hackathon/prototype build (`Rafi-SBM/DilSeDaan-Block-Chain`): verified Solidity/Express/React code; no live mainnet deployment claimed.</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="LoadForge AI Control Plane and Execution Plane Reliability Architecture">
+  <defs>
+    <linearGradient id="lfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#0e131b"/>
+    </linearGradient>
+    <style>
+      .kicker { font: 700 11px monospace; fill: #38bdf8; letter-spacing: 2px; }
+      .title { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 13px system-ui, sans-serif; fill: #94a3b8; }
+      .boxTitle { font: 700 14px system-ui, sans-serif; fill: #f8fafc; }
+      .boxText { font: 400 11.5px monospace; fill: #cbd5e1; }
+      .emerald { font: 700 10.5px monospace; fill: #4ade80; }
+      .purple { font: 700 10.5px monospace; fill: #c084fc; }
+    </style>
+  </defs>
+  <rect width="1120" height="560" rx="20" fill="url(#lfBg)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="44" class="kicker">LOADFORGE AI // CONTROL PLANE + EXECUTION PLANE SEPARATION</text>
+  <text x="40" y="74" class="title">Adaptive Load Boundaries, Fault Scenarios &amp; Evidence Validation</text>
+  <text x="40" y="96" class="sub">Secrets and Docker targets stay in the execution plane; control plane receives signed typed events and evidence IDs only.</text>
+
+  <!-- Control Plane -->
+  <rect x="40" y="130" width="420" height="254" rx="14" fill="#101520" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="60" y="158" class="kicker">CLOUDFLARE CONTROL PLANE (ZERO TARGET SECRETS)</text>
+  <rect x="60" y="176" width="380" height="82" rx="10" fill="#151b28" stroke="rgba(255,255,255,0.15)"/>
+  <text x="78" y="200" class="boxTitle">Next.js Static UI + Cloudflare Worker</text>
+  <text x="78" y="220" class="boxText">Turnstile edge guard + demo lease &amp; cooldown</text>
+  <text x="78" y="238" class="boxText">Admin invite-only grants + GitHub PKCE OAuth</text>
+
+  <rect x="60" y="274" width="380" height="90" rx="10" fill="#151b28" stroke="rgba(255,255,255,0.15)"/>
+  <text x="78" y="298" class="boxTitle">Cloudflare D1 Compact Store</text>
+  <text x="78" y="318" class="boxText">Stores typed RunSpec, ordered events &amp; reports</text>
+  <text x="78" y="336" class="boxText">Strips raw k6 payloads &amp; rejects sensitive fields</text>
+  <text x="78" y="352" class="boxText">GitHub ES256 OIDC + jti replay protection</text>
+
+  <!-- Sync Bridge -->
+  <line x1="460" y1="215" x2="520" y2="215" stroke="#c084fc" stroke-width="2"/>
+  <line x1="520" y1="305" x2="460" y2="305" stroke="#4ade80" stroke-width="2"/>
+  <text x="466" y="205" class="purple">RunSpec</text>
+  <text x="466" y="295" class="emerald">OIDC</text>
+
+  <!-- Execution Plane -->
+  <rect x="520" y="130" width="560" height="254" rx="14" fill="#101816" stroke="#4ade80" stroke-opacity="0.48"/>
+  <text x="540" y="158" class="emerald">LOCAL RUNNER / GITHUB ACTIONS EXECUTION PLANE</text>
+  <rect x="540" y="176" width="250" height="92" rx="10" fill="#141e1b" stroke="rgba(255,255,255,0.15)"/>
+  <text x="556" y="200" class="boxTitle">Python Orchestrator</text>
+  <text x="556" y="220" class="boxText">Adaptive SLA binary search</text>
+  <text x="556" y="238" class="boxText">Allowlisted k6 compiler</text>
+  <text x="556" y="254" class="boxText">Optional ADK 2.7.1 graph</text>
+
+  <rect x="810" y="176" width="250" height="92" rx="10" fill="#141e1b" stroke="rgba(255,255,255,0.15)"/>
+  <text x="826" y="200" class="boxTitle">DemoShop Fault Lab</text>
+  <text x="826" y="220" class="boxText">Compose + Toxiproxy</text>
+  <text x="826" y="238" class="boxText">Postgres + Redis telemetry</text>
+  <text x="826" y="254" class="boxText">Always torn down in finally</text>
+
+  <rect x="540" y="284" width="520" height="80" rx="10" fill="#0d1413" stroke="rgba(74,222,128,0.3)"/>
+  <text x="556" y="308" class="emerald">HYPOTHESIS + EVIDENCE INTEGRITY GATE</text>
+  <text x="556" y="328" class="boxText">LLM proposes strict HypothesisProposal objects only (no shell commands).</text>
+  <text x="556" y="346" class="boxText">Unverified evidence IDs are stripped; contradictory runs downgrade to POSSIBLE/INCONCLUSIVE.</text>
+
+  <!-- Scenarios Strip -->
+  <rect x="40" y="410" width="1040" height="110" rx="14" fill="#0c1018" stroke="rgba(255,255,255,0.14)"/>
+  <text x="62" y="440" class="kicker">8 BUNDLED FAULT FIXTURES &amp; VERIFIED LOCAL SUITE</text>
+  <text x="62" y="468" class="boxText">Scenarios: healthy | db_pool | db_query | cpu | payment_latency | redis_down | retry_storm | rate_limit</text>
+  <text x="62" y="494" class="boxText">Safety &amp; Eval: 15 Python test modules (45 tests), Playwright UI smoke, Worker D1 contract tests, redaction + secret guards</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="AuraScribe Local-First Transcription Workspace Architecture">
+  <defs>
+    <linearGradient id="auBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#11141e"/>
+    </linearGradient>
+    <style>
+      .kicker { font: 700 11px monospace; fill: #38bdf8; letter-spacing: 2px; }
+      .title { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .boxTitle { font: 700 14px system-ui, sans-serif; fill: #f8fafc; }
+      .boxText { font: 400 11.5px monospace; fill: #cbd5e1; }
+      .emerald { font: 700 10.5px monospace; fill: #4ade80; }
+    </style>
+  </defs>
+  <rect width="1120" height="470" rx="20" fill="url(#auBg)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="44" class="kicker">AURASCRIBE // LOCAL-FIRST TRANSCRIPTION WORKSPACE</text>
+  <text x="40" y="74" class="title">Browser PCM Capture, IndexedDB History &amp; Optional Faster-Whisper STT</text>
+
+  <rect x="40" y="114" width="320" height="210" rx="14" fill="#111622" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="58" y="142" class="kicker">BROWSER CAPTURE &amp; PLAYBACK</text>
+  <text x="58" y="168" class="boxTitle">Next.js + React Workspace</text>
+  <text x="58" y="194" class="boxText">- Web Audio downsampling to 16 kHz</text>
+  <text x="58" y="216" class="boxText">- Client-side 16-bit WAV encoder</text>
+  <text x="58" y="238" class="boxText">- Local file preview (WAV/MP3/M4A)</text>
+  <text x="58" y="260" class="boxText">- 9 languages + search highlight</text>
+  <text x="58" y="282" class="boxText">- Theme toggle (Dark / Light)</text>
+
+  <line x1="360" y1="218" x2="400" y2="218" stroke="#4ade80" stroke-width="2"/>
+
+  <rect x="400" y="114" width="310" height="210" rx="14" fill="#101816" stroke="#4ade80" stroke-opacity="0.45"/>
+  <text x="418" y="142" class="emerald">ZERO-ACCOUNT LOCAL STORE</text>
+  <text x="418" y="168" class="boxTitle">IndexedDB + Export Engine</text>
+  <text x="418" y="194" class="boxText">- IndexedDB (`aurascribe-audio`)</text>
+  <text x="418" y="216" class="boxText">- localStorage transcript history</text>
+  <text x="418" y="238" class="boxText">- Client Blob downloads:</text>
+  <text x="418" y="260" class="boxText">  TXT | JSON | SRT | WebVTT</text>
+  <text x="418" y="282" class="boxText">- Zero analytics or auth required</text>
+
+  <line x1="710" y1="218" x2="750" y2="218" stroke="#c084fc" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <rect x="750" y="114" width="330" height="210" rx="14" fill="#141322" stroke="#c084fc" stroke-opacity="0.45"/>
+  <text x="768" y="142" class="kicker">OPTIONAL FASTAPI STT SERVICE</text>
+  <text x="768" y="168" class="boxTitle">faster-whisper (CPU INT8)</text>
+  <text x="768" y="194" class="boxText">- Endpoint: POST /transcribe</text>
+  <text x="768" y="216" class="boxText">- Model: tiny (vad_filter=True)</text>
+  <text x="768" y="238" class="boxText">- Bounds: 15 MB &amp; 45s duration cap</text>
+  <text x="768" y="260" class="boxText">- Async Semaphore(2) backpressure</text>
+  <text x="768" y="282" class="boxText">- Temp audio unlinked in finally</text>
+
+  <rect x="40" y="352" width="1040" height="80" rx="14" fill="#0c1018" stroke="rgba(255,255,255,0.14)"/>
+  <text x="62" y="382" class="kicker">DEPLOYMENT TOPOLOGY &amp; FREE-TIER DISCLOSURE</text>
+  <text x="62" y="406" class="boxText">Static Next.js export (Vercel) + optional Render Blueprint CPU STT container (cold-start sleep caveat after 15m idle).</text>
+</svg>
