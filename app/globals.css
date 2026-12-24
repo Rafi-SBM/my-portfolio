@@ -5966,6 +5966,10 @@ button {
   gap: 8px;
 }
 
+.tools-carousel-nav {
+  display: none;
+}
+
 .carousel-arrow-btn {
   width: 38px;
   height: 38px;
@@ -6942,18 +6946,60 @@ button {
     max-width: none;
   }
 
-  .flagship-carousel-track {
-    flex-direction: column;
-    overflow-x: visible;
-    scroll-snap-type: none;
+  .flagship-carousel-track,
+  .tools-grid {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, minmax(0, auto)) !important;
+    grid-auto-columns: calc(100% - 22px) !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
   }
-  .flagship-carousel-item {
-    flex: 1 1 auto;
-    width: 100%;
-    min-width: 0;
+
+  .flagship-carousel-track:has(> :only-child),
+  .tools-grid:has(> :only-child) {
+    grid-template-rows: minmax(0, auto) !important;
+    grid-auto-columns: 100% !important;
   }
-  .flagship-carousel-nav {
-    display: none;
+
+  .flagship-carousel-item,
+  .tools-grid > .tool-card,
+  .tools-grid > .holographic-card-wrapper {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+
+  .flagship-carousel-track .tool-card,
+  .tools-grid .tool-card {
+    padding: 16px 14px;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .flagship-carousel-track .tool-card-inner,
+  .tools-grid .tool-card-inner {
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  .flagship-carousel-nav,
+  .tools-carousel-nav {
+    display: inline-flex;
+  }
+
+  .carousel-arrow-btn {
+    width: 44px;
+    height: 44px;
   }
 
   .flagship-summary-grid,

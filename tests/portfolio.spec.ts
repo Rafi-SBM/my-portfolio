@@ -160,15 +160,35 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     });
     expect(missionIconNextToTitle).toBe(true);
 
-    // Verify Tier 01 sits on a single horizontal row on desktop/tablet and stacks cleanly on <= 768px mobile
+    // Verify Tier 01 & Tier 02 carousels: single horizontal row on >768px, 2 projects per column on <=768px
     const carouselLayoutOk = await page.evaluate(() => {
+      const checkTwoPerColumnCarousel = (trackSel: string, itemSel: string) => {
+        const track = document.querySelector(trackSel);
+        const cards = Array.from(document.querySelectorAll(itemSel));
+        if (!track || cards.length < 3) return false;
+        const r0 = cards[0].getBoundingClientRect();
+        const r1 = cards[1].getBoundingClientRect();
+        const r2 = cards[2].getBoundingClientRect();
+        return (
+          track.scrollWidth > track.clientWidth &&
+          r1.top >= r0.bottom - 2 &&
+          Math.abs(r0.left - r1.left) < 4 &&
+          r2.left >= r0.right - 2 &&
+          Math.abs(r2.top - r0.top) < 8
+        );
+      };
+
+      if (window.innerWidth <= 768) {
+        return (
+          checkTwoPerColumnCarousel('.flagship-carousel-track', '.flagship-carousel-item') &&
+          checkTwoPerColumnCarousel('.tools-grid', '.tools-grid > .tool-card, .tools-grid > .holographic-card-wrapper')
+        );
+      }
+
       const cards = Array.from(document.querySelectorAll('.flagship-carousel-item'));
       if (cards.length < 2) return false;
       const r0 = cards[0].getBoundingClientRect();
       const r1 = cards[1].getBoundingClientRect();
-      if (window.innerWidth <= 768) {
-        return r1.top >= r0.bottom - 2;
-      }
       return Math.abs(r0.top - r1.top) < 8 && r1.left > r0.left;
     });
     expect(carouselLayoutOk).toBe(true);

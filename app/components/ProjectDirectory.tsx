@@ -48,27 +48,44 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
   const [query, setQuery] = useState('');
   const [showArchiveInCompact, setShowArchiveInCompact] = useState(false);
   const carouselRef = useRef<HTMLDivElement | null>(null);
+  const toolsGridRef = useRef<HTMLDivElement | null>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
+  const [canScrollToolsPrev, setCanScrollToolsPrev] = useState(false);
+  const [canScrollToolsNext, setCanScrollToolsNext] = useState(true);
 
   const syncCarouselButtons = useCallback(() => {
     const track = carouselRef.current;
-    if (!track) return;
-    setCanScrollPrev(track.scrollLeft > 12);
-    setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 12);
+    if (track) {
+      setCanScrollPrev(track.scrollLeft > 12);
+      setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 12);
+    }
+    const toolsTrack = toolsGridRef.current;
+    if (toolsTrack) {
+      setCanScrollToolsPrev(toolsTrack.scrollLeft > 12);
+      setCanScrollToolsNext(toolsTrack.scrollLeft + toolsTrack.clientWidth < toolsTrack.scrollWidth - 12);
+    }
   }, []);
 
   useEffect(() => {
     syncCarouselButtons();
     window.addEventListener('resize', syncCarouselButtons);
     return () => window.removeEventListener('resize', syncCarouselButtons);
-  }, [syncCarouselButtons]);
+  }, [syncCarouselButtons, activeTier, selectedCategory, query]);
 
   const scrollCarousel = (dir: -1 | 1) => {
     const track = carouselRef.current;
     if (!track) return;
     sound.click();
-    const step = Math.max(300, Math.round(track.clientWidth * 0.72));
+    const step = Math.max(280, Math.round(track.clientWidth * 0.85));
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  const scrollToolsCarousel = (dir: -1 | 1) => {
+    const track = toolsGridRef.current;
+    if (!track) return;
+    sound.click();
+    const step = Math.max(280, Math.round(track.clientWidth * 0.85));
     track.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
@@ -285,18 +302,40 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
               <span className="tier-overline">TIER 02 // ENGINEERING GALLERY</span>
               <h3 className="tier-heading">Applied Platforms, Developer Tools &amp; Commerce Builds</h3>
             </div>
-            {compact && (
-              <label className="directory-search-box compact-search">
-                <Search size={14} className="text-muted" aria-hidden="true" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Filter tools & stacks..."
-                  aria-label="Filter engineering projects"
-                />
-              </label>
-            )}
+            <div className="tier-header-actions">
+              <div className="flagship-carousel-nav tools-carousel-nav" role="group" aria-label="Engineering gallery carousel controls">
+                <button
+                  type="button"
+                  className="carousel-arrow-btn"
+                  aria-label="Scroll engineering gallery left"
+                  disabled={!canScrollToolsPrev}
+                  onClick={() => scrollToolsCarousel(-1)}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="carousel-arrow-btn"
+                  aria-label="Scroll engineering gallery right"
+                  disabled={!canScrollToolsNext}
+                  onClick={() => scrollToolsCarousel(1)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              {compact && (
+                <label className="directory-search-box compact-search">
+                  <Search size={14} className="text-muted" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Filter tools & stacks..."
+                    aria-label="Filter engineering projects"
+                  />
+                </label>
+              )}
+            </div>
           </div>
 
           <div className="engineering-filter-chips" role="group" aria-label="Engineering categories">
@@ -319,7 +358,12 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
           {filteredEngineering.length === 0 ? (
             <p className="directory-empty-note">No engineering projects match this filter.</p>
           ) : (
-            <div className="tools-grid">
+            <div
+              ref={toolsGridRef}
+              className="tools-grid"
+              onScroll={syncCarouselButtons}
+              aria-label="Engineering gallery carousel"
+            >
               {filteredEngineering.map((p) => {
                 const primaryExt = getLinkBadge(p);
                 const ghLink = p.links.find((l) => l.kind === 'github');
