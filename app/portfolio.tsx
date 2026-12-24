@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { motion, useScroll, useSpring, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
@@ -29,6 +29,7 @@ import HolographicCard from './components/HolographicCard';
 const CustomCursor = dynamic(() => import('./components/CustomCursor'), { ssr: false });
 const FaqSection = dynamic(() => import('./components/FaqSection'));
 import { sound } from './components/AudioEngine';
+import { useCardStack } from './components/useCardStack';
 import { navigateToSection } from './lib/navigation';
 import {
   RESUME_PATH,
@@ -72,6 +73,25 @@ export default function Portfolio() {
   const prefersReducedMotion = useReducedMotion();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [enableHeroScene, setEnableHeroScene] = useState(false);
+  const missionGridRef = useRef<HTMLDivElement>(null);
+  const hackathonsRef = useRef<HTMLDivElement>(null);
+  const capabilitiesRef = useRef<HTMLDivElement>(null);
+
+  useCardStack(missionGridRef, '.mission-card-wrap', [], {
+    maxQuery: '(max-width: 1023px), (pointer: coarse)',
+    equalHeight: true,
+    peekPx: 12
+  });
+
+  useCardStack(hackathonsRef, '.hackathon-spotlight-card', [], {
+    maxQuery: '(max-width: 1023px), (pointer: coarse)',
+    peekPx: 14
+  });
+
+  useCardStack(capabilitiesRef, '.capability-col', [], {
+    maxQuery: '(max-width: 1023px), (pointer: coarse)',
+    peekPx: 12
+  });
 
   useEffect(() => {
     const win = window as Window & {
@@ -409,8 +429,8 @@ export default function Portfolio() {
               </div>
             </div>
 
-            <div className="mission-pillars-grid">
-              <Reveal delay={0.04} y={24} className="mission-card-wrap">
+            <div className="mission-pillars-grid" ref={missionGridRef}>
+              <div className="mission-card-wrap">
                 <div className="mission-card">
                   <div className="mission-card-header-row">
                     <div className="mission-card-icon">
@@ -434,9 +454,9 @@ export default function Portfolio() {
                     </span>
                   </div>
                 </div>
-              </Reveal>
+              </div>
 
-              <Reveal delay={0.12} y={24} className="mission-card-wrap">
+              <div className="mission-card-wrap">
                 <div className="mission-card">
                   <div className="mission-card-header-row">
                     <div className="mission-card-icon">
@@ -452,9 +472,9 @@ export default function Portfolio() {
                     <span className="meta-val">Connectomes Lab, Chimera &amp; ContextForge</span>
                   </div>
                 </div>
-              </Reveal>
+              </div>
 
-              <Reveal delay={0.2} y={24} className="mission-card-wrap">
+              <div className="mission-card-wrap">
                 <div className="mission-card">
                   <div className="mission-card-header-row">
                     <div className="mission-card-icon">
@@ -470,7 +490,7 @@ export default function Portfolio() {
                     <span className="meta-val">Project Phoenix Prototype</span>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             </div>
 
             <div className="mission-quote-box">
@@ -521,13 +541,10 @@ export default function Portfolio() {
               Recognized on the global stage.
             </h2>
 
-            <div className="hackathons-container">
+            <div className="hackathons-container" ref={hackathonsRef}>
               {hackathons.map((h, idx) => (
-                <Reveal
+                <div
                   key={h.id}
-                  y={22}
-                  scale={0.988}
-                  delay={idx * 0.06}
                   className={`hackathon-spotlight-card spotlight-${h.id}`}
                 >
                   <article className="hack-spotlight-inner">
@@ -564,7 +581,7 @@ export default function Portfolio() {
                       </div>
                     </div>
                   </article>
-                </Reveal>
+                </div>
               ))}
             </div>
           </Reveal>
@@ -579,9 +596,9 @@ export default function Portfolio() {
               intelligent architectures.
             </h2>
 
-            <div className="capabilities-columns">
-              {Object.entries(skills).map(([category, items], colIdx) => (
-                <Reveal key={category} delay={colIdx * 0.06} y={20} className="capability-col">
+            <div className="capabilities-columns" ref={capabilitiesRef}>
+              {Object.entries(skills).map(([category, items]) => (
+                <div key={category} className="capability-col">
                   <div className="cap-col-header">
                     <Cpu size={16} />
                     <h3>{category}</h3>
@@ -594,7 +611,7 @@ export default function Portfolio() {
                       </div>
                     ))}
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
           </Reveal>

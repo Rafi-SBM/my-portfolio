@@ -534,12 +534,37 @@ export interface JourneyTrack {
 
 export const journeyTracks: JourneyTrack[] = [
   { id: 'experience', label: 'Work Experience', tagline: 'Founding Engineering, Applied AI & Research', badge: '01 // Industry & Research', count: 3 },
-  { id: 'freelance', label: 'Freelancing', tagline: 'Full-Stack Platforms & Scaled Data Engineering', badge: '02 // Client Delivery & Big Data', count: 2 },
+  { id: 'freelance', label: 'Freelancing', tagline: 'Full-Stack Platforms & Scaled Data Engineering', badge: '02 // Client Delivery & Big Data', count: 3 },
   { id: 'leadership', label: 'Leadership', tagline: 'Organizing Teams & Driving Innovation', badge: '03 // Leadership & Impact', count: 4 },
   { id: 'mentors', label: 'Learnings from Mentors', tagline: 'Mastery & First-Principles CS Training', badge: '04 // Mentorship & Mastery', count: 1 }
 ];
 
 export const freelanceExperience: FreelanceClientItem[] = [
+  {
+    clientName: 'PraKul (Atharva Ayurtech)',
+    role: 'Sole Software Engineer (End-to-End Architecture)',
+    period: '2026',
+    badge: 'Live BAMS & Ayurveda EdTech Platform',
+    summary:
+      'Engineered solely end-to-end as a Turborepo + Next.js 16 platform uniting classical Sanskrit workspaces, deterministic spaced repetition, and Three.js 3D anatomy labs.',
+    skills: ['Next.js 16', 'React 19', 'TypeScript', 'Turborepo', 'Prisma 6', 'PostgreSQL', 'Three.js'],
+    workStreams: [
+      {
+        title: 'PraKul BAMS Web Platform & Monorepo Architecture',
+        description:
+          'Built @prakul/web alongside internal workspace packages (@prakul/design-tokens, @prakul/chanting, @prakul/shloka-sagara), Prisma/PostgreSQL schema scoping, Clerk auth, and Razorpay learning-pass webhooks.',
+        link: 'https://prakul.co.in/',
+        linkText: 'Visit PraKul',
+        skills: ['Next.js 16', 'Turborepo', 'Prisma 6', 'PostgreSQL']
+      },
+      {
+        title: 'Deterministic Learning Engine & Three.js 3D Labs',
+        description:
+          'Implemented pure SM-2 recommendation logic tied to verified NCISM competencies and rebuilt interactive /anat-physio and /sharira-darshana Three.js 3D anatomical labs behind explicit safety gates.',
+        skills: ['SM-2 Spaced Repetition', 'Three.js 3D Labs', 'Vitest', 'Playwright']
+      }
+    ]
+  },
   {
     clientName: 'AI & MetaWeb Technologies',
     role: 'Lead Full-Stack Web Architect',

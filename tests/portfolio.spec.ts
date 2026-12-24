@@ -160,15 +160,18 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     });
     expect(missionIconNextToTitle).toBe(true);
 
-    // Verify Tier 01 carousel sits on a single horizontal row
-    const carouselSingleRow = await page.evaluate(() => {
+    // Verify Tier 01 sits on a single horizontal row on desktop/tablet and stacks cleanly on <= 768px mobile
+    const carouselLayoutOk = await page.evaluate(() => {
       const cards = Array.from(document.querySelectorAll('.flagship-carousel-item'));
       if (cards.length < 2) return false;
       const r0 = cards[0].getBoundingClientRect();
       const r1 = cards[1].getBoundingClientRect();
+      if (window.innerWidth <= 768) {
+        return r1.top >= r0.bottom - 2;
+      }
       return Math.abs(r0.top - r1.top) < 8 && r1.left > r0.left;
     });
-    expect(carouselSingleRow).toBe(true);
+    expect(carouselLayoutOk).toBe(true);
 
     // Verify desktop FeaturedSystemsStack header clears the fixed header cleanly
     const isWide = await page.evaluate(() => window.innerWidth >= 1100);
@@ -547,8 +550,48 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     await expect(systemsSection.locator('.launch-system-card')).toHaveCount(4);
 
     if ((viewport?.width ?? 1280) <= 1100) {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('');
+      await page.locator('#page-loading-overlay[data-ready="true"]').waitFor({ state: 'attached' });
+      await page.keyboard.press('Escape');
+      await dismissPreloaderIfVisible(page);
+
+      const sysBoxCheck = await page.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll<HTMLElement>('#systems .launch-system-card'));
+        const missionCards = Array.from(document.querySelectorAll<HTMLElement>('#mission .mission-card-wrap'));
+        const capCards = Array.from(document.querySelectorAll<HTMLElement>('#capabilities .capability-col'));
+        const journeyCards = Array.from(document.querySelectorAll<HTMLElement>('#journey .launch-lemonade-compact-row'));
+        const checkStack = (els: HTMLElement[]) =>
+          els.length >= 2 &&
+          els.every((el, idx) => {
+            const cs = getComputedStyle(el);
+            return (
+              cs.position === 'sticky' &&
+              parseFloat(el.style.getPropertyValue('--stack-top')) > 0 &&
+              Number(cs.zIndex) === idx + 1
+            );
+          });
+        return {
+          systems: checkStack(cards),
+          mission: checkStack(missionCards),
+          capabilities: checkStack(capCards),
+          journey: checkStack(journeyCards),
+        };
+      });
+      expect(sysBoxCheck.systems).toBe(true);
+      expect(sysBoxCheck.mission).toBe(true);
+      expect(sysBoxCheck.capabilities).toBe(true);
+      expect(sysBoxCheck.journey).toBe(true);
+
       await systemsSection.getByRole('button', { name: /02/ }).click();
+      await page.waitForTimeout(450);
       await expect(page.locator('#system-02')).toBeVisible();
+
+      const swCheck = await page.evaluate(() => ({
+        vw: window.innerWidth,
+        sw: document.documentElement.scrollWidth,
+      }));
+      expect(swCheck.sw).toBeLessThanOrEqual(swCheck.vw);
     } else {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.setViewportSize({ width: 1280, height: 760 });

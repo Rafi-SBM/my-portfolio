@@ -21,6 +21,7 @@ import {
   FreelanceWorkStream
 } from '../data';
 import { sound } from './AudioEngine';
+import { useCardStack } from './useCardStack';
 const KalWorksModal = dynamic(() => import('./KalWorksModal'), { ssr: false });
 
 interface ScrollableWorkstreamsProps {
@@ -106,7 +107,14 @@ export default function FeaturedJourneyStack() {
   const [showWorksModal, setShowWorksModal] = useState<boolean>(false);
   const [isCompact, setIsCompact] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const compactListRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useCardStack(compactListRef, '.launch-lemonade-compact-row', [], {
+    maxQuery: '(max-width: 1100px), (pointer: coarse)',
+    peekPx: 12,
+    deps: [activeTrack, isCompact]
+  });
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1100px), (pointer: coarse), (prefers-reduced-motion: reduce)');
@@ -441,7 +449,7 @@ export default function FeaturedJourneyStack() {
             >
               {isCurrent &&
                 (isCompact ? (
-                  <div className="launch-journey-compact-list">
+                  <div className="launch-journey-compact-list" ref={compactListRef}>
                     {activeList.map((_, idx) => (
                       <div
                         key={`${track.id}-${idx}`}

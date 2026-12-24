@@ -12,6 +12,7 @@ import {
 import SystemPlayground from './SystemPlayground';
 import { featured, FeaturedSystem } from '../data';
 import { sound } from './AudioEngine';
+import { useCardStack } from './useCardStack';
 
 const VISUAL_TO_CASE_SLUG: Record<FeaturedSystem['visual'], string> = {
   chimera: 'project-chimera',
@@ -126,8 +127,16 @@ function SystemStackCard({ system, style }: SystemCardProps) {
 
 export default function FeaturedSystemsStack() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [isCompact, setIsCompact] = useState(false);
+
+  useCardStack(deckRef, '.launch-system-card', [], {
+    maxQuery: '(max-width: 1100px), (pointer: coarse)',
+    peekPx: 12,
+    onActiveChange: (idx) => setActiveStep(idx),
+    deps: [isCompact]
+  });
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1100px), (pointer: coarse), (prefers-reduced-motion: reduce)');
@@ -187,6 +196,24 @@ export default function FeaturedSystemsStack() {
     sound.click();
     setActiveStep(index);
     if (isCompact) {
+      const deckEl = deckRef.current;
+      if (deckEl) {
+        const cards = Array.from(deckEl.querySelectorAll<HTMLElement>('.launch-system-card'));
+        const targetCard = cards[index];
+        if (targetCard) {
+          const stackTop = parseFloat(targetCard.style.getPropertyValue('--stack-top'));
+          if (stackTop) {
+            const gap = parseFloat(getComputedStyle(deckEl).rowGap || getComputedStyle(deckEl).gap) || 16;
+            const deckDocTop = deckEl.getBoundingClientRect().top + window.scrollY;
+            let offset = 0;
+            for (let i = 0; i < index; i += 1) {
+              offset += cards[i].offsetHeight + gap;
+            }
+            window.scrollTo({ top: Math.max(0, Math.round(deckDocTop + offset - stackTop)), behavior: 'smooth' });
+            return;
+          }
+        }
+      }
       const cardEl = document.getElementById(`system-${featured[index]?.index}`);
       if (cardEl) {
         const headerOffset = 90;
@@ -217,7 +244,12 @@ export default function FeaturedSystemsStack() {
             </h2>
           </div>
 
-          <div className="launch-systems-nav-pills" role="group" aria-label="Featured system architectures">
+          <div
+            className="launch-systems-nav-pills"
+            id="systemsTop"
+            role="group"
+            aria-label="Featured system architectures"
+          >
             {featured.map((sys, idx) => {
               const isActive = activeStep === idx;
               return (
@@ -236,7 +268,7 @@ export default function FeaturedSystemsStack() {
           </div>
         </div>
 
-        <div className="launch-cards-deck-container">
+        <div className="launch-cards-deck-container" ref={deckRef}>
           {featured.map((sys, idx) => (
             <SystemStackCard
               key={sys.index}
