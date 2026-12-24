@@ -748,7 +748,7 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     expect(pageHtml).not.toContain('192.168.32.150');
 
     const newRoutes = [
-      { slug: 'contextforge', heading: 'ContextForge', snippet: 'Private Research Project' },
+      { slug: 'contextforge', heading: 'ContextForge', snippet: 'Public Research Project' },
       { slug: 'project-aether', heading: 'Project Aether', snippet: '73 #[test]' },
       { slug: 'loadforge-ai', heading: 'LoadForge AI', snippet: '45 pytest' },
       { slug: 'universal-browser-search-api', heading: 'Universal Search & Browser API', snippet: '47.94 RPS' },

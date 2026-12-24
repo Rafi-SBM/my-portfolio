@@ -5,6 +5,8 @@ export type ProjectTier = 'flagship' | 'engineering' | 'archive';
 export type ProjectClassification =
   | 'Private Research Project'
   | 'Private Engineering Project'
+  | 'Public Research Project'
+  | 'Public Engineering Project'
   | 'Proprietary Production System'
   | 'Experimental Prototype'
   | 'Team Hackathon Project'
@@ -335,15 +337,15 @@ export const curatedProjects: CuratedProject[] = [
     title: 'ContextForge - Reconstructive Memory Runtime',
     shortTitle: 'ContextForge',
     tier: 'flagship',
-    classification: 'Private Research Project',
-    classificationLabel: 'Private Research Project - Independent Author',
+    classification: 'Public Research Project',
+    classificationLabel: 'Public Research Project - Independent Author',
     category: 'Memory & GraphRAG',
-    status: 'Research Prototype',
+    status: 'Open Source - Live',
     timeframe: '2026',
     tagline:
       'Eight-stage reconstructive memory runtime replacing raw transcript replay with utility-scored retrieval, structured critique, bounded reconstruction, and Chain-of-Thought-free redacted write-back.',
     summary:
-      'Private research and systems engineering platform exploring how autonomous agents preserve reusable procedural and episodic context without suffering negative transfer from stale trajectories or leaking private reasoning traces.',
+      'Public research and systems engineering platform, now deployed as a live interactive demo (Next.js dashboard + FastAPI, with persistent Postgres/pgvector memory), exploring how autonomous agents preserve reusable procedural and episodic context without suffering negative transfer from stale trajectories or leaking private reasoning traces.',
     role: 'Sole Architect & Researcher-Engineer',
     problem:
       'Concatenating raw prior execution traces into an agent context window causes negative transfer when schemas or environments shift, increases token burn, and risks persisting raw Chain-of-Thought reasoning or sensitive intermediate values.',
@@ -354,7 +356,7 @@ export const curatedProjects: CuratedProject[] = [
       'Built dual runtime profiles: a deterministic SHA-256 token-bucket embedding & in-memory backend for zero-key CI repeatability, alongside Alembic-migrated PostgreSQL/pgvector, Redis/Celery queues, Prometheus /metrics, SSE event streaming, and OIDC/JWKS authentication.',
       'Authored strict mypy + pytest CI suites (9 test modules, 34 automated tests with an 85% core package coverage gate) and a deterministic seed-7 context-switch smoke harness comparing no_memory, raw_replay, and reconstructive_memory.'
     ],
-    teamContext: 'Solo engineering and memory-architecture research system (private repository).',
+    teamContext: 'Solo engineering and memory-architecture research system (public repository with a live hosted demo).',
     architectureSummary:
       'Observation -> 4-Signal Hybrid Retrieval (pgvector / Milvus / Hash Embeddings) -> Structured Critique (Accept / Adapt / Reject) -> Bounded Context Reconstruction -> Typed Pydantic Action -> Utility Update & Redacted Deduplicated Write-back.',
     architectureModules: [
@@ -480,15 +482,15 @@ export const curatedProjects: CuratedProject[] = [
     title: 'Project Aether - Transactional Local-First Rust Runtime',
     shortTitle: 'Project Aether',
     tier: 'flagship',
-    classification: 'Private Engineering Project',
-    classificationLabel: 'Private Engineering Project - Independent Author',
+    classification: 'Public Engineering Project',
+    classificationLabel: 'Public Engineering Project - Independent Author',
     category: 'Distributed AI & Production',
-    status: 'Research Prototype',
+    status: 'Open Source - Live',
     timeframe: '2026',
     tagline:
       'Single-crate Rust package (aeth / aether) providing restrictive policy merge, canonical path brokering, SHA-256 hash-chained SQLite WAL journals, quarantine undo/redo, and stdio worker isolation.',
     summary:
-      'Independent private systems project building a deterministic, auditable local execution runtime in Rust so automated workflows and AI-assisted operators cannot mutate local files or run subprocesses outside verified policy and rollback invariants.',
+      'Independent, public (Apache-2.0) systems project building a deterministic, auditable local execution runtime in Rust so automated workflows and AI-assisted operators cannot mutate local files or run subprocesses outside verified policy and rollback invariants. Distributed as downloadable cross-platform binaries with a hosted landing page.',
     role: 'Sole Systems Engineer',
     problem:
       'Unconstrained scripting agents execute shell commands and mutate local files without atomic rollback, policy enforcement, or tamper-evident audit trails.',
@@ -499,7 +501,7 @@ export const curatedProjects: CuratedProject[] = [
       'Engineered transactional file mutation checkpoints with tar quarantine archives and SQLite WAL SHA-256 hash-chained fsync journals supporting undo, redo, verify-journal, and dry-run replay.',
       'Implemented a lexical SQLite guard blocking ATTACH/PRAGMA/VACUUM/load_extension, a length-prefixed JSON stdio worker (aeth-worker, 1 MiB frame cap), and readiness checks via aeth doctor --strict.'
     ],
-    teamContext: 'Independent Rust systems engineering project (private repository audited at Oct 2026 revision).',
+    teamContext: 'Independent Rust systems engineering project (public Apache-2.0 repository with downloadable binary releases).',
     architectureSummary:
       'CLI / Workflow Manifest (TOML/JSON) -> Restrictive Policy Engine (allow/ask/deny + Digest Pin) -> Transactional Staging & Tar Quarantine -> SQLite WAL SHA-256 Hash-Chained Journal -> Length-Prefixed Stdio Worker (aeth-worker).',
     architectureModules: [
@@ -578,15 +580,15 @@ export const curatedProjects: CuratedProject[] = [
     title: 'LoadForge AI - Fault Injection & Adaptive Load Testing',
     shortTitle: 'LoadForge AI',
     tier: 'flagship',
-    classification: 'Private Engineering Project',
-    classificationLabel: 'Private Engineering Project - Independent Author',
+    classification: 'Public Engineering Project',
+    classificationLabel: 'Public Engineering Project - Independent Author',
     category: 'Distributed AI & Production',
-    status: 'Research Prototype',
+    status: 'Open Source - Live',
     timeframe: '2026',
     tagline:
       'Dual-plane reliability testing suite pairing a Next.js + Cloudflare Worker/D1 control plane with a Python/Compose fault laboratory running 8 deterministic scenarios, allowlisted k6 compilation, and Toxiproxy.',
     summary:
-      'Private reliability experimentation workbench built to move performance tuning away from blind guesswork: injects reproducible infrastructure faults, validates LLM-proposed load hypotheses against strict target allowlists, and verifies latency/error recovery with structured evidence.',
+      'Public reliability experimentation workbench, deployed live on Cloudflare (Worker + D1) with an interactive demo-run that dispatches a real GitHub-Actions investigation: injects reproducible infrastructure faults, validates LLM-proposed load hypotheses against strict target allowlists, and verifies latency/error recovery with structured evidence.',
     role: 'Sole Reliability & Systems Architect',
     problem:
       'Teams often run uncalibrated load tests or follow speculative AI tuning advice without isolating whether bottlenecks come from DB connection pooling, retry storms, Redis loss, or downstream payment jitter.',
@@ -597,7 +599,7 @@ export const curatedProjects: CuratedProject[] = [
       'Built Pydantic v2 schema validators (including HypothesisProposal verification that strips unknown or out-of-scope target identifiers) and optional google-adk planning adapters.',
       'Secured control-plane webhooks and runs with GitHub ES256 OIDC verification, jti replay defense, Cloudflare Turnstile checks, a DEMO_MODE=disabled kill switch, and 45 automated pytest cases across 15 test files.'
     ],
-    teamContext: 'Solo engineering across Cloudflare control plane and Python/Compose fault execution lab (private repo).',
+    teamContext: 'Solo engineering across Cloudflare control plane and Python/Compose fault execution lab (public repository with a live hosted control plane).',
     architectureSummary:
       'Next.js Static Dashboard -> Cloudflare Worker + D1 Control Plane (OIDC + Turnstile) -> Execution Plane (FastAPI + Allowlisted k6 Compiler + Toxiproxy + Postgres/Redis Targets + 8 Fault Fixtures).',
     architectureModules: [
