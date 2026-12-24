@@ -442,7 +442,10 @@ export const curatedProjects: CuratedProject[] = [
           'Dark-mode run inspection interface displaying retrieved candidates, critique verdicts, and reconstruction trace without live sensitive credentials.'
       }
     ],
-    links: [],
+    links: [
+      { label: 'Open the live demo', url: 'https://contextforge-ui.vercel.app', kind: 'live' },
+      { label: 'Inspect GitHub repository', url: 'https://github.com/Rafi-SBM/contextforge', kind: 'github' }
+    ],
     relatedProjectSlugs: ['know-your-parents', 'project-aether', 'project-chimera'],
     researchConnections: [
       {
@@ -562,7 +565,10 @@ export const curatedProjects: CuratedProject[] = [
           'Project Aether Rust runtime architecture separating policy/digest verification, tar quarantine transactions, WAL hash-chain storage, and Level-C stdio workers.'
       }
     ],
-    links: [],
+    links: [
+      { label: 'Download the CLI', url: 'https://rafi-sbm.github.io/project-aether/', kind: 'live' },
+      { label: 'Inspect GitHub repository', url: 'https://github.com/Rafi-SBM/project-aether', kind: 'github' }
+    ],
     relatedProjectSlugs: ['contextforge', 'loadforge-ai', 'project-phoenix'],
     keywords: ['aether', 'rust', 'wal', 'sqlite', 'transactional', 'sandbox', 'policy', 'rollback']
   },
@@ -652,7 +658,10 @@ export const curatedProjects: CuratedProject[] = [
           'LoadForge AI split control/execution plane connecting Cloudflare Workers + D1, OIDC/Turnstile guards, allowlisted k6 compiler, and Toxiproxy fault fixtures.'
       }
     ],
-    links: [],
+    links: [
+      { label: 'Open the control plane', url: 'https://loadforge-control.loadforge-control.workers.dev', kind: 'live' },
+      { label: 'Inspect GitHub repository', url: 'https://github.com/Rafi-SBM/loadforge-ai', kind: 'github' }
+    ],
     relatedProjectSlugs: ['jaithraya', 'project-aether'],
     keywords: ['loadforge', 'k6', 'toxiproxy', 'fault injection', 'cloudflare', 'd1', 'oidc', 'reliability']
   },
