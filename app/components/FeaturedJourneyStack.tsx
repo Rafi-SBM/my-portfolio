@@ -426,19 +426,6 @@ export default function FeaturedJourneyStack() {
             })}
           </div>
 
-          {(() => {
-            const currentTrack = journeyTracks.find((t) => t.id === activeTrack);
-            return (
-              <div className="journey-track-info-strip">
-                <span className="track-focus-text">
-                  TRACK FOCUS // <b>{currentTrack?.tagline}</b>
-                </span>
-                <span className="track-active-counter">
-                  {isCompact ? `${itemCount} ROLES IN TRACK` : `ROLE ${currentIdx + 1} OF ${itemCount}`}
-                </span>
-              </div>
-            );
-          })()}
         </div>
 
         {journeyTracks.map((track) => {
