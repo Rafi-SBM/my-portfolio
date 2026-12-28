@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { sound } from './AudioEngine';
+import { DataTable, VersionDriftChart } from './ResearchFigures';
 import type { JournalEntry } from '../content/research';
 import { getProjectBySlug } from '../content/projects';
 
@@ -89,6 +90,9 @@ export default function JournalArticleView({
                   {sec.paragraphs.map((p, idx) => (
                     <p key={idx}>{p}</p>
                   ))}
+
+                  {sec.table && <DataTable {...sec.table} />}
+                  {sec.figure === 'version-drift' && <VersionDriftChart />}
 
                   {sec.bullets && sec.bullets.length > 0 && (
                     <ul className="article-bullet-list">

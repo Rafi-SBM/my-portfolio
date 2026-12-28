@@ -1,9 +1,18 @@
-export type VerificationStatus = 'PROPOSED' | 'IN PROGRESS' | 'EXPLORATORY';
+import { DRIFT_DOC_URL, PAPER_URL, RELEASE_URL, REPO_URL, RESULTS_URL, driftTable } from './versionDrift';
+
+export type VerificationStatus =
+  | 'COMPLETED'
+  | 'IN PROGRESS'
+  | 'BLOCKED'
+  | 'PROPOSED'
+  | 'EXPLORATORY';
 
 export interface ResearchObjective {
   id: string;
   title: string;
   description: string;
+  soFar: string;
+  missing: string;
   status: VerificationStatus;
 }
 
@@ -41,6 +50,7 @@ export interface ExperimentLogEntry {
   status: VerificationStatus;
   observation: string;
   relatedJournalSlug?: string;
+  evidence?: { label: string; url: string };
 }
 
 export const activeResearchProgram = {
@@ -63,6 +73,9 @@ export const activeResearchProgram = {
       title: 'Content-Addressed Connectome Snapshot & Diff Layer',
       description:
         'Represent connectome releases as immutable graph snapshots with deterministic root-ID lineage diffs (splits, merges, synapse deltas) so every downstream metric carries cryptographic version provenance.',
+      soFar:
+        "IDs can be mapped between FlyWire releases 630 and 783 from public files, and the cost of not doing it is measured.",
+      missing: "Split and merge history. That needs access to CAVE, so for now the map shows where a neuron went but not what kind of edit moved it.",
       status: 'IN PROGRESS'
     },
     {
@@ -70,13 +83,19 @@ export const activeResearchProgram = {
       title: 'Contract-Guarded Circuit Analysis DAGs',
       description:
         'Express motif extraction, pathway traversal, and cell-type aggregation as typed DAG stages carrying explicit pre/post numerical invariants (degree conservation, neurotransmitter sign bounds).',
-      status: 'PROPOSED'
+      soFar:
+        "Queries run from a typed plan, and separate code checks the IDs, filters and synapse sums afterwards.",
+      missing: "Motif extraction, and rules about the network itself such as limits on how far a neuron's connection count may move between releases.",
+      status: 'IN PROGRESS'
     },
     {
       id: 'RO-03',
       title: 'Bounded Self-Healing Pipeline Remediation',
       description:
         'Adapt AST fault-localization and sandboxed rollback gates (explored earlier in Project Phoenix) so broken analysis operators across connectome schema shifts can propose, test, and verify localized repairs without mutating ground-truth data.',
+      soFar:
+        "Nothing for connectomes yet. The current tool stops and reports the problem.",
+      missing: "The repair step, and a way to prove a repair is right. Phoenix showed that a fix can look correct and still be wrong.",
       status: 'PROPOSED'
     },
     {
@@ -84,6 +103,9 @@ export const activeResearchProgram = {
       title: 'Connection to Lifelong Digital Immortality & Personal Archives',
       description:
         'Contrast biological structural connectomics with personal semantic archives (Know Your Parents) and reconstructive critique-gated agent memory (ContextForge): establishing formal boundaries between high-integrity memory substrates, reproducible cognitive abstractions, and subjective consciousness.',
+      soFar:
+        "One shared problem is written down: a reference has to survive edits to the thing it points at.",
+      missing: "Any experiment on the memory side. So far this is an argument, not a result.",
       status: 'EXPLORATORY'
     }
   ] as ResearchObjective[],
@@ -150,13 +172,22 @@ export const activeResearchProgram = {
       phase: 'Phase I · Literature & Lineage Formalism',
       title: 'Formalize version-delta taxonomy & invariant suites over FlyWire release schemas',
       status: 'IN PROGRESS',
-      deliverable: 'Reproducible schema diff specification & failure-mode catalog'
+      deliverable:
+        'Reproducible schema diff specification & failure-mode catalog. The first failure mode, stale IDs, is measured.'
     },
     {
       phase: 'Phase II · Proof-of-Concept DAG Runner',
       title: 'Build deterministic Python/NetworkX subgraph invalidation & provenance hash engine',
-      status: 'PROPOSED',
-      deliverable: 'Open-source CLI & reproducible benchmark notebooks on public subgraphs'
+      status: 'IN PROGRESS',
+      deliverable:
+        'Open-source CLI & reproducible benchmark. The CLI is released as flywire-agent 0.2.0. Rerunning only the changed parts is not built.'
+    },
+    {
+      phase: 'Phase II-b · Check Against Live CAVE',
+      title: 'Compare the public-file ID map with the real edit history',
+      status: 'BLOCKED',
+      deliverable:
+        'Waiting for a CAVE access token. Then: pull the edit history of the 21,957 stale IDs, label each as split or merge, and count where the public-file map was wrong.'
     },
     {
       phase: 'Phase III · Bounded Self-Healing Operator Gate',
@@ -179,25 +210,61 @@ export const activeResearchProgram = {
   ],
   references: [
     {
-      authors: 'Dorkenwald, S., Matsliah, A., Yu, S.C., McKellar, C. et al. (FlyWire Consortium)',
+      authors: 'Dorkenwald, S., Matsliah, A., Sterling, A.R., Schlegel, P. et al.',
       year: '2024',
       title: 'Neuronal wiring diagram of an adult brain',
-      venue: 'Nature',
-      roleInLab: 'Primary open whole-brain versioned connectome benchmark.'
+      venue: 'Nature 634, 124-138',
+      roleInLab: 'The FlyWire connectome. All results on this page use it.',
+      url: 'https://doi.org/10.1038/s41586-024-07558-y'
     },
     {
-      authors: 'Shapson-Coe, A., Januszewski, M., Berger, D.R., Pope, A., Wu, Y., Blakely, T., Lichtman, J.W. et al.',
+      authors: 'Schlegel, P., Yin, Y., Bates, A.S., Dorkenwald, S. et al.',
+      year: '2024',
+      title: 'Whole-brain annotation and multi-connectome cell typing of Drosophila',
+      venue: 'Nature 634, 139-152',
+      roleInLab: 'Cell types, and the public ID tables for releases 630 and 783.',
+      url: 'https://doi.org/10.1038/s41586-024-07686-5'
+    },
+    {
+      authors: 'Shiu, P.K., Sterne, G.R., Spiller, N. et al.',
+      year: '2024',
+      title: 'A Drosophila computational brain model reveals sensorimotor processing',
+      venue: 'Nature 634, 210-219',
+      roleInLab: 'Source of the synapse counts for release 630.',
+      url: 'https://doi.org/10.1038/s41586-024-07763-9'
+    },
+    {
+      authors: 'Dorkenwald, S., Schneider-Mizell, C.M., Brittain, D., Halageri, A. et al.',
+      year: '2025',
+      title: 'CAVE: Connectome Annotation Versioning Engine',
+      venue: 'Nature Methods 22, 1112-1120',
+      roleInLab: 'How neuron IDs and edit history work behind FlyWire, MICrONS and H01.',
+      url: 'https://doi.org/10.1038/s41592-024-02426-z'
+    },
+    {
+      authors: 'Yad, M.A.A., Nabila, N.T.',
+      year: '2026',
+      title:
+        'Predictable drift and limits of stability prediction in connectome-constrained models of the fly compass',
+      venue: 'arXiv:2610.29205 (preprint)',
+      roleInLab: 'The closest related work: how real differences between reconstructions change a model.',
+      url: 'https://arxiv.org/abs/2610.29205'
+    },
+    {
+      authors: 'Shapson-Coe, A., Januszewski, M., Berger, D.R., Pope, A. et al.',
       year: '2024',
       title: 'A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution',
-      venue: 'Science',
-      roleInLab: 'Reference baseline for petabyte-scale human cortical structure & multi-synaptic motifs.'
+      venue: 'Science 384, eadk4858',
+      roleInLab: 'The H01 human cortex dataset.',
+      url: 'https://doi.org/10.1126/science.adk4858'
     },
     {
-      authors: 'MICrONS Consortium (Bae, J.A., Baptiste, M., Bishop, C.A., Bodor, A.L. et al.)',
-      year: '2021 / Ongoing',
+      authors: 'The MICrONS Consortium',
+      year: '2025',
       title: 'Functional connectomics spanning multiple areas of mouse visual cortex',
-      venue: 'Allen Institute / bioRxiv / Nature Package',
-      roleInLab: 'Motivation for co-versioning anatomical edits alongside functional physiological models.'
+      venue: 'Nature 640, 435-447',
+      roleInLab: 'The MICrONS mouse cortex dataset.',
+      url: 'https://doi.org/10.1038/s41586-025-08790-w'
     },
     {
       authors: 'Bell, G., Gemmell, J.',
@@ -223,19 +290,21 @@ export const activeResearchProgram = {
         'Replacing naive raw trajectory replay with utility-scored hybrid retrieval, accept/adapt/reject critique, and CoT-free redacted write-back prevents stale negative transfer after context shifts.',
       status: 'EXPLORATORY',
       observation:
-        'In a deterministic seed-7 smoke harness across 34 pytest checks, raw_replay dropped to 50% completion with 2 negative transfers while reconstructive_memory preserved 100% completion with 0 negative transfers (scoped as an engineering smoke test, not brain-scale validation).',
-      relatedJournalSlug: 'graphrag-citation-guardrails-personal-memory-archives'
+        'In a deterministic seed-7 smoke harness across 34 pytest checks, raw_replay dropped to 50% completion with 2 negative transfers while reconstructive_memory preserved 100% completion with 0 negative transfers. The run with no memory at all also reached 100%, so this shows that bad memory hurts, not yet that good memory helps (scoped as an engineering smoke test, not brain-scale validation).',
+      relatedJournalSlug: 'graphrag-citation-guardrails-personal-memory-archives',
+      evidence: { label: 'Benchmark results in the repo', url: 'https://github.com/Rafi-SBM/contextforge/blob/main/benchmarks/context-switch-results.html' }
     },
     {
       id: 'EXP-003',
-      date: '2026-12-18',
+      date: '2026-12-28',
       title: 'Taxonomy of Analysis Breakages Across Connectome Materialization Deltas',
       hypothesis:
         'Structural splits and merges across public connectome snapshots invalidate cell-type lookup joins silently before raising explicit runtime exceptions.',
-      status: 'IN PROGRESS',
+      status: 'COMPLETED',
       observation:
-        'Drafted invariance checklist comparing hard schema crashes vs silent motif count shifts under split/merge root-ID remapping; benchmark runner spec in design.',
-      relatedJournalSlug: 'why-versioned-connectomes-break-circuit-pipelines'
+        "Tested on FlyWire releases 630 and 783. The hypothesis held. 17.1% of the old IDs are dead, the join raises no error, and 68.8% of the connections between cell types then look more than 10% different. With mapped IDs it is 0.6%. Of 4,515 cell types with two or more neurons, 1,673 lose some of them and still return a normal-looking answer.",
+      relatedJournalSlug: 'old-neuron-ids-flywire-630-783',
+      evidence: { label: 'Results file', url: RESULTS_URL }
     },
     {
       id: 'EXP-002',
@@ -246,7 +315,8 @@ export const activeResearchProgram = {
       status: 'EXPLORATORY',
       observation:
         'Evaluated bounded remediation and rollback strategies in Python simulation harnesses (Project Phoenix); confirmed explicit invariant checks and rollback safety are mandatory before adapting self-healing to scientific pipelines.',
-      relatedJournalSlug: 'postmortem-why-self-healing-ast-needs-sandbox-gates'
+      relatedJournalSlug: 'postmortem-why-self-healing-ast-needs-sandbox-gates',
+      evidence: { label: 'Code in the repo (no saved results)', url: 'https://github.com/Rafi-SBM/project-phoenix' }
     },
     {
       id: 'EXP-001',
@@ -257,7 +327,8 @@ export const activeResearchProgram = {
       status: 'EXPLORATORY',
       observation:
         'Local-first prototype validated structured refusal boundaries on out-of-scope sensitive queries while preserving direct verbatim transcript provenance.',
-      relatedJournalSlug: 'graphrag-citation-guardrails-personal-memory-archives'
+      relatedJournalSlug: 'graphrag-citation-guardrails-personal-memory-archives',
+      evidence: { label: 'Code in the repo (no saved results)', url: 'https://github.com/Rafi-SBM/Know-your-Parents' }
     }
   ] as ExperimentLogEntry[]
 };
@@ -285,6 +356,8 @@ export interface JournalSectionBlock {
   paragraphs: string[];
   bullets?: string[];
   links?: JournalLinkRef[];
+  figure?: 'version-drift';
+  table?: { caption: string; head: string[]; rows: string[][] };
   subsections?: JournalSubsection[];
 }
 
@@ -302,6 +375,196 @@ export interface JournalEntry {
 }
 
 export const journalEntries: JournalEntry[] = [
+  {
+    slug: 'old-neuron-ids-flywire-630-783',
+    title: 'I Used Old Neuron IDs on a New Connectome. Most of the Brain Looked Rewired.',
+    category: 'Research Note',
+    publishedAt: '2026-12-28',
+    readingTime: '5 min read',
+    summary:
+      'A list of FlyWire neuron IDs goes out of date with every release. I measured what happens if you use it anyway: no error, and 68.8% of the connections between cell types look changed.',
+    tags: ['Connectomics', 'FlyWire', 'Reproducibility', 'Data Versioning'],
+    relatedProjectSlugs: ['project-phoenix', 'know-your-parents'],
+    takeaways: [
+      '17.1% of the neuron IDs from release 630 no longer exist in release 783.',
+      'With the old IDs, 68.8% of connections between cell types look more than 10% different. With mapped IDs, 0.6% do.',
+      'The wiring barely changed. Almost all of the difference is a broken join.'
+    ],
+    sections: [
+      {
+        heading: '1. The problem',
+        paragraphs: [
+          'FlyWire is a map of every neuron in a fruit fly brain. People keep correcting it, and each time a neuron is edited it gets a new ID. So a list of IDs belongs to one release.',
+          "Now take a script from last year, with a file of IDs next to it, and point it at the new data. The dead IDs match nothing and their rows disappear. There is no error. You get a table that looks fine.",
+          'I wrote about this risk ten days ago without a number. This is the number.'
+        ]
+      },
+      {
+        heading: '2. What I compared',
+        paragraphs: [
+          'There are two public releases, 630 and 783. I counted synapses between every pair of cell types three ways: old IDs on the old data, old IDs on the new data, and IDs mapped to the new release on the new data.',
+          'The mapping uses supervoxels. A supervoxel is a small piece of the image that never changes, and the public tables list one for each neuron. If the same piece shows up in both releases, it is the same neuron under a new name.'
+        ]
+      },
+      {
+        heading: '3. The result',
+        paragraphs: [
+          'These are the 28,354 connections that have at least 100 synapses in both releases.'
+        ],
+        table: driftTable,
+        figure: 'version-drift'
+      },
+      {
+        heading: '4. Why 17% dead IDs breaks 69% of the answers',
+        paragraphs: [
+          'Edits are not spread evenly. Big neurons get corrected more often, and big neurons carry most of the synapses. In the top tenth by output, 26% of the IDs changed.',
+          'Many fly cell types are also small. Of the types with two or more neurons, 68% have exactly two, nearly always one on each side. Lose one ID and about half of the count is gone.'
+        ]
+      },
+      {
+        heading: '5. How I checked it',
+        paragraphs: [
+          'I computed everything a second time with separate code and got the same numbers. I also used the cell nucleus as an outside test. It plays no part in the mapping, and it matched for 17,576 of 17,578 moved neurons.',
+          'My first version was wrong. The IDs have 18 digits, a join turned them into decimals, and 105,895 of them were rounded without a warning. I only noticed because the script checks that an unchanged ID maps to itself. If you work with these IDs, add that check.'
+        ]
+      },
+      {
+        heading: '6. What it does not show',
+        paragraphs: [
+          'This is one brain and one pair of releases. Only neurons with a cell type in the old release are counted, and most of the optic lobe had none yet. Good tools for updating IDs already exist, fafbseg for example. The result is about what it costs to skip that step.',
+          'I did not find this measured anywhere for these two releases. If you know a paper that did it, please send it to me and I will link it here.'
+        ],
+        links: [
+          { label: 'Full method and limits', url: DRIFT_DOC_URL },
+          { label: 'Working paper', url: PAPER_URL },
+          { label: 'Results file', url: RESULTS_URL },
+          { label: 'Code, release 0.2.0', url: RELEASE_URL }
+        ]
+      },
+      {
+        heading: '7. If you have an old list',
+        paragraphs: [
+          'The tool I built for this has one command for it. It takes your list and two public tables, and marks every ID as unchanged, moved, not found, ambiguous or unknown. It never guesses, and it needs no account.',
+          'Even without the tool: write the release number next to every list of IDs, save the supervoxel too, and count how many IDs matched before you trust the answer.'
+        ],
+        links: [{ label: 'flywire-agent on GitHub', url: REPO_URL }]
+      }
+    ]
+  },
+  {
+    slug: 'flywire-microns-h01-versioning-compared',
+    title: 'FlyWire, MICrONS and H01: The Same ID Problem in Three Sizes',
+    category: 'Research Note',
+    publishedAt: '2026-12-28',
+    readingTime: '4 min read',
+    summary:
+      'All three big connectomes give a neuron a new ID when it is edited. They publish releases very differently, and that decides how fast your saved IDs go bad.',
+    tags: ['Connectomics', 'FlyWire', 'MICrONS', 'H01', 'Data Versioning'],
+    relatedProjectSlugs: [],
+    takeaways: [
+      'FlyWire has two public releases, MICrONS lists fourteen, and H01 has had very little proofreading so far.',
+      'I have only measured FlyWire. For the other two I describe what they publish, not a test.',
+      'Saving a release number is not enough for MICrONS, because old versions expire. Save the date as well.'
+    ],
+    sections: [
+      {
+        heading: '1. One rule, three habits',
+        paragraphs: [
+          'FlyWire, MICrONS and H01 all use CAVE for proofreading, so they share a rule: edit a neuron and its ID changes. What differs is how often they publish, and how long an old version stays available.'
+        ],
+        table: {
+          caption: 'What each project publishes, checked on 28 December 2026',
+          head: ['', 'FlyWire', 'MICrONS', 'H01'],
+          rows: [
+            ['Tissue', 'Whole brain, female fruit fly', 'About 1 mm³ of mouse visual cortex', 'About 1 mm³ of human temporal cortex'],
+            ['Public versions', '2 (630 and 783)', '14 listed, from 117 (June 2021) to 1926 (September 2026)', 'One main release'],
+            ['How much is proofread', '139,255 neurons', 'Selected cells, more in each version', '100 cells listed on the release page'],
+            ['Old versions', 'Both stay downloadable', 'Expire. 117, 343, 943 and 1300 are kept as static files', 'Static files']
+          ]
+        }
+      },
+      {
+        heading: '2. What that means for saved IDs',
+        paragraphs: [
+          'FlyWire makes one big jump. Between 630 and 783, 17.1% of the IDs went dead. Map them once and you are done until the next release.',
+          'MICrONS moves in small steps. Each step should break fewer IDs, but there are many, and a version number can stop working when that version expires. Its own guide says to query by timestamp in that case. So the date matters as much as the version.',
+          'H01 looks the most stable, but that is because little of it has been corrected yet. When proofreading speeds up, today\'s IDs will be the ones that break.'
+        ]
+      },
+      {
+        heading: '3. What I have not done',
+        paragraphs: [
+          'I have not run the drift test on MICrONS or H01. MICrONS is the better one to try next. It has static files for several versions, so the same test should be possible, and with more than two versions I could see whether the damage adds up steadily or comes in jumps.',
+          'My tool does not support either dataset today. It refuses them instead of mixing their IDs with FlyWire ones.'
+        ],
+        links: [
+          { label: 'MICrONS versions', url: 'https://tutorial.microns-explorer.org/materialization-version.html' },
+          { label: 'MICrONS static files', url: 'https://tutorial.microns-explorer.org/static-repositories.html' },
+          { label: 'H01 release page', url: 'https://h01-release.storage.googleapis.com/landing.html' },
+          { label: 'FlyWire annotation releases', url: 'https://github.com/flyconnectome/flywire_annotations/releases' },
+          { label: 'CAVE paper', url: 'https://doi.org/10.1038/s41592-024-02426-z' }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'what-neuron-ids-taught-me-about-family-archives',
+    title: 'What Dead Neuron IDs Taught Me About Family Archives',
+    category: 'Research Note',
+    publishedAt: '2026-12-28',
+    readingTime: '4 min read',
+    summary:
+      'A brain map and a family archive share one engineering problem: a reference has to survive edits to the thing it points at. I checked my own archive app against that rule. It passes in some places and fails in others.',
+    tags: ['Memory Systems', 'Data Versioning', 'Digital Immortality', 'Reproducibility'],
+    relatedProjectSlugs: ['know-your-parents', 'contextforge'],
+    takeaways: [
+      'Point at the part that never changes. For a neuron that is a supervoxel, for a memory it is the original recording.',
+      'Know Your Parents already does this for quotes from recordings. It has no answer yet for quotes from written text, or for a change of file format.',
+      'This is about keeping records honest. It says nothing about preserving a mind.'
+    ],
+    sections: [
+      {
+        heading: '1. The same problem twice',
+        paragraphs: [
+          'My research page puts connectomes and family memories side by side. After measuring the FlyWire releases I can say exactly what they share.',
+          'In FlyWire, an ID points at a neuron, someone corrects the neuron, and the ID dies. The saved list still looks fine. In a family archive, a citation points at a sentence in a story, someone fixes the transcript, and the sentence is no longer there. The citation still looks fine.',
+          'Both fail quietly, and both get worse the longer you keep them.'
+        ]
+      },
+      {
+        heading: '2. What fixed it for neurons',
+        paragraphs: [
+          'The ID map works because each neuron is also tied to something that is never edited, a small piece of the original image. Names change around it and it stays.',
+          'A family archive has the same kind of anchor. The recording does not change. The transcript is only an interpretation of it, and a better speech model may write a different one in ten years.'
+        ]
+      },
+      {
+        heading: '3. Checking my own app',
+        paragraphs: ['I went through the data format of Know Your Parents with this in mind.'],
+        bullets: [
+          'Good: a quote saved from a recording keeps the words, the ID of the recording, and the start and end time. If the transcript is redone, the quote can still be found in the audio.',
+          'Good: an import is refused if a quote points at a recording that is not in the archive. That is the check that would have caught the dead neuron IDs.',
+          'Good: every archive has a SHA-256 fingerprint, and the last 100 versions are kept, so a change can be seen and undone.',
+          'Missing: the format has a version number, but the app only accepts version 1. If I ever change the format, old backups will be refused until I write a converter. For something meant to last decades, that converter is not optional.',
+          'Missing: a quote saved from written text has no recording behind it. If the story is edited later, nothing notices that the quoted words are gone from it.'
+        ]
+      },
+      {
+        heading: '4. Where the comparison stops',
+        paragraphs: [
+          'A connectome is a wiring diagram and an archive is a set of records. Keeping either one intact for a hundred years would not keep a person. I use the words digital immortality for the long goal, and this note is about the plain part: whether something you save today will still mean the same thing later.',
+          'The next step is small. Write the format converter, warn when a quoted sentence disappears from its story, and test both on an edited archive.'
+        ],
+        links: [
+          {
+            label: 'Know Your Parents data format',
+            url: 'https://github.com/Rafi-SBM/Know-your-Parents/blob/main/src/lib/archive-schema.ts'
+          },
+          { label: 'The FlyWire measurement', url: DRIFT_DOC_URL }
+        ]
+      }
+    ]
+  },
   {
     slug: 'digital-immortality-lifelong-mission-and-research-charter',
     title: 'Digital Immortality: Lifelong Mission, Scientific Baseline & Nine Limitations (Charter v1.0)',
@@ -585,7 +848,12 @@ export const journalEntries: JournalEntry[] = [
       {
         heading: '3. Bringing Self-Healing Verification Into Scientific DAGs',
         paragraphs: [
-          'In earlier prototype work on Project Phoenix, we saw that unbounded self-healing is unsafe - rule, ML, and AST/code-modification candidates require explicit rollback mechanisms and strict verification invariants before mutating live state. Applying that principle carefully to versioned connectome workflows offers a pragmatic path: localize breakage to affected subgraphs, resolve lineage IDs transparently, and refuse promotion unless scientific assertions pass.'
+          'In earlier prototype work on Project Phoenix, we saw that unbounded self-healing is unsafe - rule, ML, and AST/code-modification candidates require explicit rollback mechanisms and strict verification invariants before mutating live state. Applying that principle carefully to versioned connectome workflows offers a pragmatic path: localize breakage to affected subgraphs, resolve lineage IDs transparently, and refuse promotion unless scientific assertions pass.',
+          "Update, 28 December 2026: I tested this on two FlyWire releases. Old IDs made 68.8% of the connections between cell types look changed, and the join never raised an error. The write-up is in the newest note."
+        ],
+        links: [
+          { label: 'Measured result', url: DRIFT_DOC_URL },
+          { label: 'flywire-agent on GitHub', url: REPO_URL }
         ]
       }
     ]
@@ -649,6 +917,9 @@ export const journalEntries: JournalEntry[] = [
         heading: '2. Respecting Privacy Boundaries & Philosophical Limits',
         paragraphs: [
           'Good retrieval is only half the system; explicit refusal rules blocking private credentials, financial details, or speculative fabrication matter just as much. Equally important is intellectual honesty: building enduring memory preservation infrastructure is deeply worthwhile without ever pretending an archive possesses conscious experience.'
+        ],
+        links: [
+          { label: 'Know Your Parents on GitHub', url: 'https://github.com/Rafi-SBM/Know-your-Parents' }
         ]
       }
     ]
@@ -680,6 +951,9 @@ export const journalEntries: JournalEntry[] = [
         heading: '2. The Architectural Fix: Narrow Blast Radius + Mandatory Rollback',
         paragraphs: [
           'Combining bounded remediation strategies, isolated verification harnesses, explicit rollback mechanisms, and structured audit logging reframed self-healing around verifiable safety guarantees - a lesson now extending into scientific DAG validation for versioned connectomes.'
+        ],
+        links: [
+          { label: 'Project Phoenix on GitHub', url: 'https://github.com/Rafi-SBM/project-phoenix' }
         ]
       }
     ]
@@ -711,6 +985,9 @@ export const journalEntries: JournalEntry[] = [
         heading: '2. Cleaning Context Before It Reaches the Prompt',
         paragraphs: [
           'Scanned treatises bring volume headers, OCR noise, and publisher footers inside chunks. Stripping structural noise right before prompt assembly boosted citation signal-to-noise cleanly while lowering unnecessary context tokens.'
+        ],
+        links: [
+          { label: 'Project Chimera on GitHub', url: 'https://github.com/Rafi-SBM/Project-Chimera' }
         ]
       }
     ]

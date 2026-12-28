@@ -17,13 +17,34 @@ import {
 } from 'lucide-react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { sound } from './AudioEngine';
+import { CopyBlock, DataTable, PipelineFigure, VersionDriftChart } from './ResearchFigures';
 import {
   activeResearchProgram,
   type VerificationStatus
 } from '../content/research';
+import {
+  BIBTEX,
+  DRIFT_DOC_URL,
+  PAPER_URL,
+  RELEASE_URL,
+  REPO_URL,
+  RESULTS_URL,
+  SAMPLE_RUN_URL,
+  driftTable
+} from '../content/versionDrift';
+
+const RESULT_LINKS = [
+  { label: 'Method and limits', url: DRIFT_DOC_URL },
+  { label: 'Working paper', url: PAPER_URL },
+  { label: 'Results file (JSON)', url: RESULTS_URL },
+  { label: 'One saved run (ZIP)', url: SAMPLE_RUN_URL },
+  { label: 'Code', url: REPO_URL }
+];
 
 const STATUS_CLASS: Record<VerificationStatus, string> = {
+  COMPLETED: 'status-badge-completed',
   'IN PROGRESS': 'status-badge-progress',
+  BLOCKED: 'status-badge-blocked',
   PROPOSED: 'status-badge-proposed',
   EXPLORATORY: 'status-badge-exploratory'
 };
@@ -62,6 +83,16 @@ export default function ResearchLabView() {
             </div>
 
             <div className="case-hero-actions">
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-secondary-btn"
+                onClick={() => sound.click()}
+              >
+                <span>Code: flywire-agent</span>
+                <ArrowUpRight size={14} />
+              </a>
               <Link
                 href="/journal/"
                 className="launch-card-btn launch-primary-btn"
@@ -118,9 +149,51 @@ export default function ResearchLabView() {
             </article>
           </section>
 
+          {/* MEASURED RESULT */}
+          <section className="case-panel case-wide-panel" aria-label="Result" id="result">
+            <span className="case-section-kicker">03 // RESULT</span>
+            <h2>Old neuron IDs make the brain look rewired. It was not.</h2>
+            <p>
+              Every FlyWire release retires some neuron IDs. I took the IDs from release 630, used them
+              on release 783, and compared the connections between cell types. Nothing failed. But 17.1%
+              of the IDs were dead, and most connections looked changed. After mapping the IDs to the new
+              release, almost none did.
+            </p>
+            <VersionDriftChart />
+            <DataTable {...driftTable} />
+            <p>
+              I ran it twice with separate code, and tested the mapping against cell nuclei: 17,576 of
+              17,578 matched. It covers one brain and one pair of releases, and only neurons that already
+              had a cell type.
+            </p>
+            <div className="article-refs-row" aria-label="Result files">
+              {RESULT_LINKS.map((l) => (
+                <a
+                  key={l.url}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="article-ref-link"
+                  onClick={() => sound.click()}
+                >
+                  <span>{l.label}</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              ))}
+              <Link
+                href="/journal/old-neuron-ids-flywire-630-783/"
+                className="article-ref-link"
+                onClick={() => sound.click()}
+              >
+                <span>Read the note</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </section>
+
           {/* RESEARCH OBJECTIVES */}
           <section className="case-panel case-wide-panel" aria-label="Research Objectives">
-            <span className="case-section-kicker">03 // RESEARCH OBJECTIVES</span>
+            <span className="case-section-kicker">04 // RESEARCH OBJECTIVES</span>
             <h2>Formal Sub-Problems &amp; Maturity Status</h2>
             <div className="research-objectives-grid">
               {activeResearchProgram.objectives.map((obj) => (
@@ -133,6 +206,12 @@ export default function ResearchLabView() {
                   </div>
                   <h3>{obj.title}</h3>
                   <p>{obj.description}</p>
+                  <p className="objective-detail">
+                    <strong>Done:</strong> {obj.soFar}
+                  </p>
+                  <p className="objective-detail">
+                    <strong>Missing:</strong> {obj.missing}
+                  </p>
                 </article>
               ))}
             </div>
@@ -140,8 +219,9 @@ export default function ResearchLabView() {
 
           {/* PROPOSED METHODOLOGY */}
           <section className="case-panel case-wide-panel" aria-label="Proposed Methodology">
-            <span className="case-section-kicker">04 // PROPOSED METHODOLOGY (PROPOSED PIPELINE ARCHITECTURE)</span>
+            <span className="case-section-kicker">05 // METHOD</span>
             <h2>Four-Stage Self-Healing Circuit DAG</h2>
+            <PipelineFigure />
             <div className="case-modules-grid">
               {activeResearchProgram.methodology.map((m) => (
                 <article key={m.step} className="case-module-card">
@@ -158,7 +238,7 @@ export default function ResearchLabView() {
 
           {/* RELEVANT DATASETS */}
           <section className="case-panel case-wide-panel" aria-label="Reference Connectome Datasets">
-            <span className="case-section-kicker">05 // RELEVANT PUBLIC DATASETS</span>
+            <span className="case-section-kicker">06 // RELEVANT PUBLIC DATASETS</span>
             <h2>External Open Connectomics Benchmarks (Consortium-Published)</h2>
             <div className="datasets-grid">
               {activeResearchProgram.datasets.map((ds) => (
@@ -197,7 +277,7 @@ export default function ResearchLabView() {
           {/* ROADMAP & OPEN QUESTIONS */}
           <section className="case-grid-two" aria-label="Roadmap and Limitations">
             <article className="case-panel">
-              <span className="case-section-kicker">06 // RESEARCH ROADMAP &amp; CURRENT PROGRESS</span>
+              <span className="case-section-kicker">07 // RESEARCH ROADMAP &amp; CURRENT PROGRESS</span>
               <h2>Phased Investigation Plan</h2>
               <div className="roadmap-stack">
                 {activeResearchProgram.roadmap.map((r) => (
@@ -216,7 +296,7 @@ export default function ResearchLabView() {
             </article>
 
             <article className="case-panel">
-              <span className="case-section-kicker">07 // OPEN QUESTIONS &amp; LIMITATIONS</span>
+              <span className="case-section-kicker">08 // OPEN QUESTIONS &amp; LIMITATIONS</span>
               <h2>Scientific Boundaries &amp; Skepticism</h2>
               <ul className="case-check-list">
                 {activeResearchProgram.openQuestions.map((q) => (
@@ -233,12 +313,12 @@ export default function ResearchLabView() {
           <section className="case-panel case-wide-panel" aria-label="Experiment Logs">
             <div className="tier-header-row">
               <div>
-                <span className="case-section-kicker">08 // EXPERIMENT LOGS &amp; EXPLORATORY NOTES</span>
+                <span className="case-section-kicker">09 // EXPERIMENT LOGS &amp; EXPLORATORY NOTES</span>
                 <h2>Lab Notebook Tracking</h2>
               </div>
 
               <div className="engineering-filter-chips" role="group" aria-label="Filter experiment logs">
-                {(['ALL', 'IN PROGRESS', 'PROPOSED', 'EXPLORATORY'] as const).map((status) => (
+                {(['ALL', 'COMPLETED', 'IN PROGRESS', 'PROPOSED', 'EXPLORATORY'] as const).map((status) => (
                   <button
                     key={status}
                     type="button"
@@ -275,6 +355,17 @@ export default function ResearchLabView() {
                   <p className="text-muted">
                     <strong>Current Status &amp; Observation:</strong> {log.observation}
                   </p>
+                  {log.evidence && (
+                    <a
+                      href={log.evidence.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="case-study-cta-link"
+                      onClick={() => sound.click()}
+                    >
+                      <ExternalLink size={13} /> {log.evidence.label}
+                    </a>
+                  )}
                   {log.relatedJournalSlug && (
                     <Link
                       href={`/journal/${log.relatedJournalSlug}/`}
@@ -291,7 +382,7 @@ export default function ResearchLabView() {
 
           {/* LITERATURE REFERENCES */}
           <section className="case-panel case-wide-panel" aria-label="References and Literature">
-            <span className="case-section-kicker">09 // FOUNDATIONAL REFERENCES</span>
+            <span className="case-section-kicker">10 // REFERENCES</span>
             <h2>Peer-Reviewed Papers &amp; Systems Lineage</h2>
             <div className="references-list">
               {activeResearchProgram.references.map((ref) => (
@@ -300,12 +391,40 @@ export default function ResearchLabView() {
                   <div>
                     <p className="reference-citation">
                       <strong>{ref.authors}</strong> ({ref.year}). <em>{ref.title}</em>. {ref.venue}.
+                      {ref.url && (
+                        <>
+                          {' '}
+                          <a
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="reference-link"
+                          >
+                            {ref.url.replace('https://', '')}
+                          </a>
+                        </>
+                      )}
                     </p>
                     <p className="text-muted">{ref.roleInLab}</p>
                   </div>
                 </article>
               ))}
             </div>
+          </section>
+
+          {/* CITATION */}
+          <section className="case-panel case-wide-panel" aria-label="How to cite" id="cite">
+            <span className="case-section-kicker">11 // CITE THIS WORK</span>
+            <h2>How to Cite</h2>
+            <p>
+              For the result or the tool, cite the software{' '}
+              <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" className="reference-link">
+                release 0.2.0
+              </a>
+              . Please also cite the FlyWire papers in the list above, because all the data is theirs. The
+              working paper has not been peer reviewed.
+            </p>
+            <CopyBlock text={BIBTEX} label="BibTeX entry" />
           </section>
         </div>
       </main>
