@@ -48,6 +48,9 @@
 - **Program**: *Self-Healing, Reproducible Circuit Analysis for Versioned Connectomes*
 - **Mission**: Bridging fault-tolerant distributed software systems and computational neuroscience toward long-horizon structural circuit reproducibility, ethical personal memory preservation, and Digital Immortality foundations (strictly distinguishing verifiable memory abstractions from subjective consciousness).
 - **Details**: https://rafisbm.com/research/
+- **Result (28 December 2026)**: FlyWire neuron IDs from release 630, used unchanged on release 783, are 17.1% stale and raise no error. 68.8% of 28,354 connections between cell types then look more than 10% different; after mapping the IDs, 0.6% do. Not peer reviewed.
+- **Code**: https://github.com/Rafi-SBM/flywire-agent (MIT, release 0.2.0)
+- **Write-up**: https://rafisbm.com/journal/old-neuron-ids-flywire-630-783/
 
 ### Selected Systems & Projects
 - **ContextForge** (`https://rafisbm.com/projects/contextforge/`, live demo: `https://contextforge-ui.vercel.app`): Public Research Project - 8-stage reconstructive memory runtime (`Observation -> Hybrid Retrieval -> Critique -> Reconstruction -> Typed Action -> Utility Update -> CoT-free Redacted Write-back`) with Postgres/pgvector, Redis, optional Milvus, 34 `pytest` tests across 9 files (audited Oct 2026 revision), and a deterministic Seed-7 smoke benchmark.

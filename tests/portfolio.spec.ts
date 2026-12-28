@@ -739,6 +739,19 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     await expect(page.locator('body')).toContainText('FlyWire');
     await page.getByRole('button', { name: 'PROPOSED', exact: true }).click();
 
+    // Measured result, its evidence links, and the citation
+    const result = page.locator('#result');
+    await expect(result).toContainText('68.8%');
+    await expect(result.getByRole('img')).toHaveCount(2);
+    await expect(result.getByRole('link', { name: 'Results file (JSON)' })).toHaveAttribute(
+      'href',
+      /flywire-agent\/releases\/download\/v[\d.]+\/version_drift_630_783\.json$/
+    );
+    await expect(page.locator('#cite')).toContainText('@software{rafi2026flywireagent');
+    await page.getByRole('button', { name: 'COMPLETED', exact: true }).click();
+    await expect(page.locator('.experiment-log-card')).toHaveCount(1);
+    await expect(page.locator('.experiment-log-card')).toContainText('EXP-003');
+
     await page.setViewportSize({ width: 320, height: 700 });
     await page.waitForTimeout(100);
     const researchOverflow = await page.evaluate(() => ({
@@ -775,6 +788,14 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
     });
     await expect(page.locator('h1')).toContainText('Digital Immortality');
     await expect(page.locator('body')).toContainText('Limitation 9 - Long-Term Digital Survival and Governance');
+
+    await page.goto('journal/old-neuron-ids-flywire-630-783/', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('Old Neuron IDs');
+    await expect(page.locator('.data-table').first()).toContainText('Mapped IDs');
+    const noteAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(noteAxe.violations, JSON.stringify(noteAxe.violations, null, 2)).toEqual([]);
 
     await page.goto('journal/why-versioned-connectomes-break-circuit-pipelines/', { waitUntil: 'networkidle' });
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);

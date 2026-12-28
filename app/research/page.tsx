@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import ResearchLabView from '../components/ResearchLabView';
 import { OG_COVER_PATH, SITE_ORIGIN } from '../content/assets';
 import { activeResearchProgram } from '../content/research';
+import { REPO_URL } from '../content/versionDrift';
 
 export const metadata: Metadata = {
   title: 'Research Lab - Self-Healing Circuit Analysis for Versioned Connectomes',
   description:
-    'Computational neuroscience and digital memory research lab by Shaik Balaji Mahammad Rafi: versioned connectome reproducibility, FlyWire/H01/MICrONS benchmarks, and ethical digital continuity.',
+    'What happens when old neuron IDs meet a new FlyWire release: no error, and 68.8% of cell type connections look changed. Results, code and working paper by Shaik Balaji Mahammad Rafi.',
   alternates: {
     canonical: `${SITE_ORIGIN}/research/`
   },
@@ -36,6 +37,14 @@ export default function ResearchLabPage() {
       '@type': 'Person',
       name: 'Shaik Balaji Mahammad Rafi',
       url: SITE_ORIGIN
+    },
+    subjectOf: {
+      '@type': 'SoftwareSourceCode',
+      name: 'flywire-agent',
+      codeRepository: REPO_URL,
+      programmingLanguage: 'Python',
+      license: 'https://opensource.org/licenses/MIT',
+      version: '0.2.0'
     }
   };
 

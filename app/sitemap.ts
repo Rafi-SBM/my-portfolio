@@ -11,8 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const coreRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_ORIGIN}/`, lastModified: staticDate },
     { url: `${SITE_ORIGIN}/projects/`, lastModified: staticDate },
-    { url: `${SITE_ORIGIN}/research/`, lastModified: staticDate },
-    { url: `${SITE_ORIGIN}/journal/`, lastModified: staticDate }
+    { url: `${SITE_ORIGIN}/research/`, lastModified: '2026-12-28' },
+    { url: `${SITE_ORIGIN}/journal/`, lastModified: '2026-12-28' }
   ];
 
   const caseRoutes: MetadataRoute.Sitemap = CASE_STUDY_SLUGS.map((slug) => ({
