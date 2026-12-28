@@ -206,7 +206,7 @@ export const kalProjects: KalProjectItem[] = [
     id: 'yoga-app',
     num: '01',
     title: 'Intelligent Yoga & Pranayama Recommendation Platform',
-    tagline: 'Real-Time Therapeutic Sequence Synthesis with 100% Medical Safety Guardrails',
+    tagline: 'Real-Time Therapeutic Sequence Synthesis with Clinical Safety Guardrails',
     category: 'Clinical AI & Biomechanics Engine',
     badge: 'Flagship Clinical AI • Production Live',
     metrics: [
@@ -220,7 +220,7 @@ export const kalProjects: KalProjectItem[] = [
     architecture: [
       {
         title: 'Database & Knowledge Modeling',
-        desc: 'Structured database schema of 220+ classical asanas, pranayamas, and mudras mapped to anatomical focus points (lumbar, thoracic, cervical, pelvic, hamstring), doshic impact (Vata/Pitta/Kapha pacification), and classical contraindications.'
+        desc: 'Structured database schema of 242 classical asanas, pranayamas, and mudras mapped to anatomical focus points (lumbar, thoracic, cervical, pelvic, hamstring), doshic impact (Vata/Pitta/Kapha pacification), and classical contraindications.'
       },
       {
         title: 'Multi-Condition Safety Guardrail Matrix',
@@ -248,13 +248,13 @@ export const kalProjects: KalProjectItem[] = [
     category: 'Enterprise LLMs & Dual-Index Hybrid RAG',
     badge: 'OpenAI-Compatible API • Dense + Sparse BM25',
     metrics: [
-      '35+ Ayurvedic Texts & References',
+      '35+ Classical Treatises + 27 Clinical Texts',
       'DeepEval / Ragas Groundedness Scoring',
       'OpenAI SSE Streaming + Tool Call Traces',
       'Opik Tracing Telemetry (Latency & Cost)'
     ],
     summary:
-      'High-precision OpenAI-compatible intelligence API combining 33 classical Ayurvedic treatises and 27 modern clinical medical textbooks with dual-index hybrid search (Dense embeddings + BM25 sparse vectors) ranked via Reciprocal Rank Fusion (RRF).',
+      'High-precision OpenAI-compatible intelligence API combining 35+ classical Ayurvedic treatises and 27 modern clinical medical textbooks with dual-index hybrid search (Dense embeddings + BM25 sparse vectors) ranked via Reciprocal Rank Fusion (RRF).',
     architecture: [
       {
         title: 'FastAPI / OpenAI-Compatible Core (src/app.py)',
@@ -262,7 +262,7 @@ export const kalProjects: KalProjectItem[] = [
       },
       {
         title: 'Dual-Index Hybrid Retrieval Pipeline (src/retrieval.py)',
-        desc: 'Parallel semantic dense retrieval (Upstash Vector with OpenRouter embeddings) and sparse lexical retrieval (BM25 keyword search) across 33 classical treatises (Charaka, Sushruta, Ashtanga Hridaya) and 27 modern clinical medicine textbooks.'
+        desc: 'Parallel semantic dense retrieval (Upstash Vector with OpenRouter embeddings) and sparse lexical retrieval (BM25 keyword search) across 35+ classical treatises (Charaka, Sushruta, Ashtanga Hridaya) and 27 modern clinical medicine textbooks.'
       },
       {
         title: 'Reciprocal Rank Fusion (RRF)',
@@ -543,7 +543,7 @@ export const freelanceExperience: FreelanceClientItem[] = [
   {
     clientName: 'PraKul (Atharva Ayurtech)',
     role: 'Sole Software Engineer (End-to-End Architecture)',
-    period: '2026',
+    period: 'Oct 2026 - Present',
     badge: 'Live BAMS & Ayurveda EdTech Platform',
     summary:
       'Engineered solely end-to-end as a Turborepo + Next.js 16 platform uniting classical Sanskrit workspaces, deterministic spaced repetition, and Three.js 3D anatomy labs.',
@@ -568,7 +568,7 @@ export const freelanceExperience: FreelanceClientItem[] = [
   {
     clientName: 'AI & MetaWeb Technologies',
     role: 'Lead Full-Stack Web Architect',
-    period: '2024 - Present',
+    period: 'Jul 2026 - Sep 2026',
     badge: 'Production Web & AI Systems',
     summary:
       'Engineered and delivered bespoke digital platforms with focus on reactive architectures, modern animation systems, and production reliability.',
@@ -593,7 +593,7 @@ export const freelanceExperience: FreelanceClientItem[] = [
   {
     clientName: 'EdTech & Enterprise Data Engineering',
     role: 'Lead Data Engineer & Quantitative Analyst',
-    period: '2024 - Present',
+    period: 'Apr 2026 - Present',
     badge: '53K+ Scaled Datasets & Analytics',
     summary:
       'Engineered end-to-end data acquisition pipelines, legal compliance scrapers, and demographic workforce analytics for institutional decision support.',
@@ -652,11 +652,11 @@ export const workExperience: ExperienceItem[] = [
     type: 'Internship',
     badge: 'Enterprise AI & Healthcare',
     summary:
-      'Combined Commerce & Product Engineering with Applied AI & Intelligent Systems across production Shopify PDPs, Vaidyam 0->1 storefront, neural read-aloud blogs, clinical RAG, and deterministic wellness tools.',
+      'Combined Commerce & Product Engineering with Applied AI & Intelligent Systems across production Shopify PDPs, Vaidyam 0->1 storefront, edge TTS read-aloud blogs, clinical RAG, and deterministic wellness tools.',
     achievements: [
       'Shipped redesigned production Shopify PDPs that supported quarter-over-quarter PDP-attributed revenue growth in 2026.',
-      'Built and launched the Vaidyam Shopify storefront from 0 -> 1 alongside an end-to-end production blog featuring synchronized highlighting, CDN-cached neural audio, and auto-regeneration on article updates.',
-      'Re-engineered a practitioner-designed Dosha assessment from ~300 questions to 40 with senior Ayurvedic doctors, and built an agentic RAG system over 35+ Ayurvedic texts evaluated with DeepEval/Ragas.',
+      'Built and launched the Vaidyam Shopify storefront from 0 -> 1 alongside an end-to-end production blog featuring synchronized highlighting, CDN-cached edge TTS audio, and auto-regeneration on article updates.',
+      'Re-engineered a practitioner-designed Dosha assessment from ~300 questions to 40 with senior Ayurvedic doctors, and built an agentic RAG system over 35+ classical treatises and 27 clinical texts evaluated with DeepEval/Ragas.',
       'Designed a personalized Ashtanga yoga platform powered by a 10-step deterministic engine spanning 242 asanas and 32 contraindication categories.'
     ],
     skills: ['Next.js', 'Agentic RAG', 'DeepEval / Ragas', 'Shopify Liquid', 'Edge TTS', 'Product R&D']

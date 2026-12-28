@@ -340,16 +340,20 @@ export default function Portfolio() {
             <div className="about-bio-column">
               <Reveal delay={0.08} y={24} className="about-bio-text">
                 <p>
-                  <strong>Shaik Balaji Mahammad Rafi</strong> (commonly known as{' '}
-                  <strong>Rafi S.B.M.</strong> or <strong>Rafi SBM</strong>) is Founding AI Engineer
-                  at <strong className="text-highlight">Jaithraya</strong> and a 2026 B.Tech Computer
-                  Science and Engineering graduate of Vasireddy Venkatadri International Technological
-                  University (VVIT, <strong>8.97/10 CGPA</strong>). Previously an Agentic AI Intern
-                  at Kerala Ayurveda Ltd., a Summer Intern at IIT Ropar - VLED Labs, and sole software
-                  engineer of PraKul, he has been recognized as a Google Cloud Agentic AI Day Grand
-                  Finalist, selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc
-                  research project <em>&ldquo;Memory, Media, and Affect in an Age of Artificial
-                  Intelligence&rdquo;</em>, and honored as an NPTEL Discipline Star.
+                  I&apos;m <strong>Shaik Balaji Mahammad Rafi</strong> - also known as{' '}
+                  <strong>Rafi S.B.M.</strong> or <strong>Rafi SBM</strong> - an AI engineer who ships
+                  production systems: distributed worker pipelines, multi-agent AI workflows, and
+                  grounded retrieval that stays reliable and cost-aware at scale.
+                </p>
+                <p>
+                  I graduated in 2026 with a B.Tech in Computer Science and Engineering from Vasireddy
+                  Venkatadri International Technological University (VVIT, <strong>8.97/10 CGPA</strong>).
+                  Along the way I worked as an Agentic AI Intern at Kerala Ayurveda Ltd. and a Summer
+                  Intern at IIT Ropar - VLED Labs, and built <strong className="text-highlight">PraKul</strong>{' '}
+                  as its sole engineer. I&apos;ve been named a Google Cloud Agentic AI Day Grand Finalist,
+                  selected by Prof. Avishek Parui for the 2026 IIT Madras NPTEL Pre-Doc research project{' '}
+                  <em>&ldquo;Memory, Media, and Affect in an Age of Artificial Intelligence&rdquo;</em>,
+                  and recognized as an NPTEL Discipline Star.
                 </p>
                 <p>
                   At <strong className="text-highlight">Jaithraya</strong>, I lead distributed job
