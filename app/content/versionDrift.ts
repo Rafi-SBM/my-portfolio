@@ -3,7 +3,8 @@
 export const REPO_URL = 'https://github.com/Rafi-SBM/flywire-agent';
 export const RELEASE_URL = `${REPO_URL}/releases/tag/v0.2.0`;
 export const DRIFT_DOC_URL = `${REPO_URL}/blob/v0.2.0/docs/VERSION_DRIFT.md`;
-export const PAPER_URL = `${REPO_URL}/blob/v0.2.0/docs/manuscript/paper.md`;
+// The draft keeps changing, so this one follows main instead of the release tag.
+export const PAPER_URL = `${REPO_URL}/blob/main/docs/manuscript/paper.md`;
 export const RESULTS_URL = `${REPO_URL}/releases/download/v0.2.0/version_drift_630_783.json`;
 export const SAMPLE_RUN_URL = `${REPO_URL}/releases/download/v0.2.0/flywire-run-LC4-v783.zip`;
 
@@ -27,7 +28,7 @@ export const driftTable = {
 };
 
 export const BIBTEX = `@software{rafi2026flywireagent,
-  author  = {Rafi, Shaik Balaji Mahammad},
+  author  = {{Rafi.S.B.M}},
   title   = {flywire-agent: version-aware circuit queries on the FlyWire connectome},
   version = {0.2.0},
   year    = {2026},

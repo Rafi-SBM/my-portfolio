@@ -747,7 +747,7 @@ test.describe('Restored Portfolio V2.1 - Functional, Responsive & A11y Verificat
       'href',
       /flywire-agent\/releases\/download\/v[\d.]+\/version_drift_630_783\.json$/
     );
-    await expect(page.locator('#cite')).toContainText('@software{rafi2026flywireagent');
+    await expect(page.locator('#cite')).toContainText('author  = {{Rafi.S.B.M}}');
     await page.getByRole('button', { name: 'COMPLETED', exact: true }).click();
     await expect(page.locator('.experiment-log-card')).toHaveCount(1);
     await expect(page.locator('.experiment-log-card')).toContainText('EXP-003');
