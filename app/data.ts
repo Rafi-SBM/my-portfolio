@@ -1009,45 +1009,36 @@ export const certifications = [
 ];
 
 export const skills = {
-  'Agentic Systems & AI': [
-    'LangGraph & Multi-Agent Swarms',
-    'GraphRAG & Semantic Knowledge Graphs',
-    'FastAPI & Pydantic Validation',
-    'Hybrid Dense + Sparse BM25 & RRF Retrieval',
-    'OpenAI Whisper & Streaming Audio AI',
+  'Distributed AI & Agentic Pipelines': [
+    'LangGraph & Multi-Agent Orchestration',
+    'GraphRAG & Hybrid Dense + Sparse (BM25 / RRF) Retrieval',
+    'Concurrent LLM Pipelines & Cost Optimization',
     'Autonomous Self-Correction & RL Loops',
+    'Whisper & Real-Time Streaming Audio AI',
     'Local LLMs (Ollama, HuggingFace)'
   ],
-  'Full-Stack Architecture': [
+  'Full-Stack Engineering (TS & Python)': [
     'Next.js 15 (App Router, SSR/SSG) & React 19',
-    'TypeScript & Web Workers / Streams',
+    'TypeScript, Web Workers & Streams',
+    'FastAPI & Pydantic Validation',
+    'Turborepo Monorepos & Real-Time WebSockets',
     'Shopify Liquid, Hydrogen & Storefront APIs',
-    'Turborepo Monorepo Architecture',
-    'WebSockets & Real-time Event Loops',
-    'Python Static Analysis & Code Safety (PySan / libcst)',
-    'TanStack Query & State Architecture',
-    'Vanilla CSS System & Glassmorphism'
+    'Python Static Analysis (libcst / PySan)'
   ],
-  'Cloud, DevOps & Data': [
-    'AWS (EC2)',
-    'Google Cloud Platform (GCP & Vertex AI)',
-    'PostgreSQL, MongoDB & SQLite',
-    'Redis (Caching, Rate Limiting & Queues)',
-    'BullMQ Background Jobs & Retry Design',
-    'Render Deployment & PostgreSQL Operations',
+  'Infrastructure, Cloud & Data': [
+    'PostgreSQL, Redis & MongoDB',
+    'BullMQ Background Jobs, Queues & Retry Design',
+    'AWS (EC2) & Google Cloud (Vertex AI)',
     'CI/CD Pipelines & GitHub Actions',
     'Vercel Edge Network & Serverless',
-    'Core Web Vitals (CWV) & LCP Optimization'
+    'Core Web Vitals & LCP Optimization'
   ],
-  'Languages & Methodologies': [
-    'Python & TypeScript / JavaScript',
-    'Java & C',
-    'SQL, Bash & Shell Scripting',
-    'Kaizen Incremental Engineering',
-    'RESTful & GraphQL API Standards',
-    'Git Version Control & PR Workflows',
+  'Connectomics, Graphs & CS Foundations': [
+    'Versioned Connectomes & Content-Addressed Lineage',
+    'Neo4j & Semantic Knowledge Graphs',
+    'Graph Algorithms, DP & Complexity Analysis',
     'System Design & Technical Architecture',
     'Engineering Leadership & Code Review',
-    'Production Reliability & LLM Cost Optimization'
+    'Kaizen Incremental Engineering'
   ]
 };

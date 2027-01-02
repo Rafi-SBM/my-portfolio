@@ -29,6 +29,16 @@ interface ProjectDirectoryProps {
   compact?: boolean;
 }
 
+// Projects already showcased in the FeaturedSystemsStack above the directory on
+// the homepage. Hidden from the compact (homepage) tiers to avoid duplication;
+// the full /projects/ directory still lists them.
+const FEATURED_ABOVE_SLUGS = new Set([
+  'project-chimera',
+  'know-your-parents',
+  'live-poll-automation',
+  'project-phoenix'
+]);
+
 const ENGINEERING_CATEGORIES: ('All' | ProjectCategory)[] = [
   'All',
   'E-Commerce & Web Systems',
@@ -112,17 +122,21 @@ export default function ProjectDirectory({ compact = false }: ProjectDirectoryPr
   );
 
   const filteredFlagships = useMemo(
-    () => flagshipProjects.filter(matchesSearch),
-    [matchesSearch]
+    () =>
+      flagshipProjects
+        .filter((p) => !compact || !FEATURED_ABOVE_SLUGS.has(p.slug))
+        .filter(matchesSearch),
+    [matchesSearch, compact]
   );
 
   const filteredEngineering = useMemo(
     () =>
       engineeringProjects.filter((p) => {
+        if (compact && FEATURED_ABOVE_SLUGS.has(p.slug)) return false;
         const catMatch = selectedCategory === 'All' || p.category === selectedCategory;
         return catMatch && matchesSearch(p);
       }),
-    [selectedCategory, matchesSearch]
+    [selectedCategory, matchesSearch, compact]
   );
 
   const filteredArchive = useMemo(
